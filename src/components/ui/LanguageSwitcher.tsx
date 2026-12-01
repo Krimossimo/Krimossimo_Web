@@ -21,7 +21,7 @@ export function LanguageSwitcher({ className = 'inline-flex' }: { className?: st
             lang={lng}
             aria-pressed={active}
             onClick={() => void i18n.changeLanguage(lng)}
-            className={`h-full min-w-10 rounded-lg px-2 text-sm font-semibold transition-colors duration-150 ${
+            className={`h-full min-w-10 rounded-lg px-2 font-display text-[0.78rem] font-semibold transition-colors duration-150 ${
               active ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
             }`}
           >

@@ -61,7 +61,7 @@ export function MobileMenu({ open, onClose, toggleRef }: Props) {
       id="mobile-menu"
       ref={panelRef}
       hidden={!open}
-      className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-bg lg:hidden"
+      className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-bg xl:hidden"
     >
       <div className="swap-in mx-auto flex min-h-full max-w-[76rem] flex-col px-4 pb-8 pt-4 sm:px-6">
         <nav aria-label={t('a11y.mainNav')}>

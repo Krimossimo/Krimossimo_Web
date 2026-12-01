@@ -50,7 +50,7 @@ export function Header() {
 
   // Ferme le menu mobile si l'écran repasse en grand format.
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 1024px)')
+    const media = window.matchMedia('(min-width: 1280px)')
     const onChange = () => media.matches && setOpen(false)
     media.addEventListener('change', onChange)
     return () => media.removeEventListener('change', onChange)
@@ -70,20 +70,21 @@ export function Header() {
           scrolled && !open ? 'bg-bg/75 backdrop-blur-xl backdrop-saturate-150' : 'bg-bg'
         }`}
       />
-      <div className="mx-auto flex h-[4.5rem] max-w-[76rem] items-center gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[4.5rem] max-w-[76rem] items-center gap-3 px-4 sm:px-6 lg:px-8 xl:gap-4">
         <Link to="/" aria-label={t('a11y.home')} onClick={onLogoClick} className="flex shrink-0 rounded-xl">
           <BrandLogo spin={logoSpin} />
         </Link>
 
-        <nav aria-label={t('a11y.mainNav')} className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-1">
+        {/* Liens et commandes regroupés à droite, séparés par un fin trait vertical. */}
+        <nav aria-label={t('a11y.mainNav')} className="ml-auto hidden xl:block">
+          <ul className="flex items-center gap-0.5">
             {navItems.map((item) =>
               item.key === 'contact' ? null : (
                 <li key={item.key}>
                   <NavLink
                     to={item.path}
                     className={({ isActive }) =>
-                      `group relative inline-flex h-11 items-center rounded-lg px-3 text-[0.95rem] font-medium transition-colors duration-150 ${
+                      `group relative inline-flex h-11 items-center rounded-lg px-3 font-display text-[0.84rem] font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-150 ${
                         isActive ? 'text-ink' : 'text-muted hover:text-ink'
                       }`
                     }
@@ -106,11 +107,13 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <span aria-hidden="true" className="hidden h-6 w-px bg-line xl:block" />
+
+        <div className="ml-auto flex items-center gap-2 xl:ml-0">
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `hidden h-11 items-center rounded-xl border px-4 text-[0.95rem] font-medium transition-colors duration-150 lg:inline-flex ${
+              `hidden h-11 items-center rounded-xl border px-4 font-display text-[0.84rem] font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-150 xl:inline-flex ${
                 isActive
                   ? 'border-blue bg-blue-tint text-ink'
                   : 'border-line-strong text-ink hover:border-ink'
@@ -126,7 +129,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
