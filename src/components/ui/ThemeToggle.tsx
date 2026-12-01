@@ -15,7 +15,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={`relative inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink transition-colors duration-150 hover:border-line-strong hover:text-blue ${className}`}
+      className={`relative inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors duration-150 hover:bg-surface hover:text-ink ${className}`}
     >
       <SunIcon
         className={`absolute transition-[opacity,transform] duration-200 ease-snap ${isDark ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`}

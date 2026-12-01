@@ -17,7 +17,7 @@ const needsNewOrder: PaymentErrorCode[] = ['price-changed', 'order-expired', 'en
 const tone: Record<OrderStatus, string> = {
   created: 'border-blue bg-blue-tint text-ink',
   payment_pending: 'border-blue bg-blue-tint text-ink',
-  paid: 'border-blue bg-blue text-on-blue',
+  paid: 'border-blue bg-blue-fill text-on-blue',
   payment_failed: 'border-danger bg-danger-tint text-danger',
   cancelled: 'border-line-strong bg-surface text-ink-soft',
 }

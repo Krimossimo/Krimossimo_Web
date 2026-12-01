@@ -50,7 +50,7 @@ function MessageCard({ message, onStatus }: { message: AdminMessage; onStatus: (
         <div className="mt-5 flex flex-wrap gap-2">
           <a
             href={mailtoHref(message.email, `Re: ${subject}`)}
-            className="inline-flex min-h-11 items-center rounded-xl bg-blue px-4 text-[0.95rem] font-medium text-on-blue transition-colors hover:bg-blue-hover"
+            className="inline-flex min-h-11 items-center rounded-xl bg-blue-fill px-4 text-[0.95rem] font-medium text-on-blue transition-colors hover:bg-blue-fill-hover"
           >
             {t('admin.messages.reply')}
           </a>

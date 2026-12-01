@@ -37,7 +37,7 @@ export function Field({ id, label, hint, error, children }: { id: string; label:
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'ghost'; busy?: boolean }
 
 const buttonVariants = {
-  primary: 'bg-blue text-on-blue hover:bg-blue-hover',
+  primary: 'bg-blue-fill text-on-blue hover:bg-blue-fill-hover',
   secondary: 'border border-line-strong bg-raised text-ink hover:border-ink',
   danger: 'border border-danger bg-danger-tint text-danger hover:bg-bg',
   ghost: 'text-ink hover:text-blue',
@@ -253,7 +253,7 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
     neutral: 'border-line-strong bg-surface text-ink-soft',
     blue: 'border-blue bg-blue-tint text-ink',
     danger: 'border-danger bg-danger-tint text-danger',
-    solid: 'border-blue bg-blue text-on-blue',
+    solid: 'border-blue bg-blue-fill text-on-blue',
   }
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8rem] font-semibold ${styles[tone]}`}>

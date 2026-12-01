@@ -40,8 +40,7 @@
     "demoNotice": "Items marked “Demo” are fictional examples, shown until the real content is added."
   },
   "hero": {
-    "titleLine1": "Precise code.",
-    "titleLine2": "Gamer spirit.",
+    "title": "Let’s create together.",
     "intro": "I’m Krimossimo: content creator, website and app maker, UX/UI designer and streamer. I help you create whatever you want with the help of generative AI.",
     "primaryCta": "See my projects",
     "secondaryCta": "Get in touch",
@@ -113,7 +112,8 @@
     "personalTitle": "Personal projects",
     "personalLead": "My own projects, from idea to launch.",
     "clientTitle": "Work for others",
-    "clientLead": "Projects made for others, at a glance."
+    "clientLead": "Projects made for others, at a glance.",
+    "gamesTitle": "My video games"
   },
   "categories": {
     "website": "Website",
@@ -897,6 +897,10 @@
     "close": "Close achievements"
   },
   "home": {
-    "marqueeLabel": "What I do"
+    "marqueeLabel": "What I do",
+    "scroll": "Explore",
+    "shopAll": "Visit the shop",
+    "activitiesAll": "All my activities",
+    "aboutMore": "Learn more"
   }
 }

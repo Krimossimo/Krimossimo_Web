@@ -246,7 +246,7 @@ function Shell() {
     <div className={`min-h-dvh ${signedIn ? 'bg-surface lg:flex' : 'bg-bg'}`}>
       <a
         href="#admin-main"
-        className="sr-only z-50 rounded-lg bg-blue px-4 py-2 text-on-blue focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded-lg bg-blue-fill px-4 py-2 text-on-blue focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {t('a11y.skipToContent')}
       </a>

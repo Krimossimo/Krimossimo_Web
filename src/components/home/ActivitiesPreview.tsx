@@ -1,0 +1,80 @@
+import { useEffect, useState, type CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
+import { contentService } from '../../content'
+import { socials, youtubeChannels } from '../../config/site'
+import { isYouTubeConfigured, loadYouTubeFeed } from '../../lib/youtube'
+import type { Video } from '../../types/content'
+import { VideoCard } from '../activities/VideoCard'
+import { buttonClass } from '../ui/buttonStyles'
+import { SocialIcon } from '../ui/Icons'
+import { HomeSection } from './HomeSection'
+
+/**
+ * Accueil, niveau 3 : les trois dernières vidéos (toutes chaînes confondues) et les liens
+ * YouTube / Twitch. Les vidéos YouTube passent par le même cache que la page Activités
+ * (6 h dans le navigateur) : afficher l'accueil ne multiplie pas les appels à l'API.
+ * Sans vidéo disponible (ou en cas d'erreur), seuls les liens vers les chaînes restent.
+ */
+export function ActivitiesPreview() {
+  const { t } = useTranslation()
+  const [videos, setVideos] = useState<Video[]>([])
+
+  useEffect(() => {
+    let active = true
+    const load = isYouTubeConfigured
+      ? loadYouTubeFeed(youtubeChannels).then((feed) =>
+          feed.channels.flatMap((c) => (c.status === 'ok' ? c.videos : [])),
+        )
+      : contentService.videos()
+    load.then(
+      (list) => {
+        if (!active) return
+        const latest = [...list].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3)
+        setVideos(latest)
+      },
+      () => active && setVideos([]),
+    )
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const youtube = socials.find((s) => s.id === 'youtube')
+  const twitch = socials.find((s) => s.id === 'twitch')
+
+  return (
+    <HomeSection
+      id="activites"
+      tone="tint"
+      title={t('activities.title')}
+      lead={t('activities.lead')}
+      more={{ to: '/activities', label: t('home.activitiesAll') }}
+    >
+      {videos.length > 0 && (
+        <ul className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {videos.map((video, i) => (
+            <li key={video.youtubeId} data-reveal style={{ '--i': i } as CSSProperties}>
+              <VideoCard video={video} headingLevel="h3" />
+            </li>
+          ))}
+        </ul>
+      )}
+      <div data-reveal className="flex flex-col gap-3 sm:flex-row">
+        {youtube && (
+          <a href={youtube.url} target="_blank" rel="noopener noreferrer" data-burst="" className={buttonClass('primary')}>
+            <SocialIcon id="youtube" className="size-[18px]" />
+            {t('activities.youtube')}
+            <span className="sr-only">{t('a11y.external')}</span>
+          </a>
+        )}
+        {twitch && (
+          <a href={twitch.url} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary')}>
+            <SocialIcon id="twitch" className="size-[18px]" />
+            {t('activities.twitch')}
+            <span className="sr-only">{t('a11y.external')}</span>
+          </a>
+        )}
+      </div>
+    </HomeSection>
+  )
+}

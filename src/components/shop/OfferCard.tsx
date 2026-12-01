@@ -19,7 +19,8 @@ import { PixelMark } from '../ui/PixelMark'
  * - Indisponible : visible, sans action d'achat.
  * Le prix affiché est indicatif : il n'est jamais utilisé pour encaisser un paiement.
  */
-export function OfferCard({ offer, catalog }: { offer: Offer; catalog: readonly Offer[] }) {
+export function OfferCard({ offer, catalog, headingLevel = 'h2' }: { offer: Offer; catalog: readonly Offer[]; headingLevel?: 'h2' | 'h3' }) {
+  const Heading = headingLevel
   const { t } = useTranslation()
   const locale = useLocale()
   const cart = useCart()
@@ -57,7 +58,7 @@ export function OfferCard({ offer, catalog }: { offer: Offer; catalog: readonly 
         <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
         {offer.isDemo && <DemoBadge />}
       </div>
-      <h2 className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{title}</h2>
+      <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{title}</Heading>
       <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
 
       <div className="mt-auto pt-8">

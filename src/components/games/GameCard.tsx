@@ -10,7 +10,8 @@ import { ArrowUpRightIcon, DownloadIcon } from '../ui/Icons'
  * Carte de jeu : couverture, titre, description, tag Gratuit / prix / Payant,
  * et lien vers le téléchargement ou la boutique officielle.
  */
-export function GameCard({ game }: { game: Game }) {
+export function GameCard({ game, headingLevel = 'h2' }: { game: Game; headingLevel?: 'h2' | 'h3' }) {
+  const Heading = headingLevel
   const { t } = useTranslation()
   const locale = useLocale()
   const title = pick(game.title, locale)
@@ -39,7 +40,7 @@ export function GameCard({ game }: { game: Game }) {
         />
         <span
           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-sm font-semibold ${
-            game.pricing.type === 'free' ? 'bg-blue text-on-blue' : 'bg-bg text-ink'
+            game.pricing.type === 'free' ? 'bg-blue-fill text-on-blue' : 'bg-bg text-ink'
           }`}
         >
           {priceLabel}
@@ -47,7 +48,7 @@ export function GameCard({ game }: { game: Game }) {
         {game.isDemo && <DemoBadge className="absolute right-3 top-3" />}
       </div>
       <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-        <h2 className="text-[1.25rem] font-semibold tracking-[-0.025em]">{title}</h2>
+        <Heading className="text-[1.25rem] font-semibold tracking-[-0.025em]">{title}</Heading>
         <p className="mt-2 line-clamp-3 text-[0.97rem] text-muted">{pick(game.description, locale)}</p>
         <div className="mt-auto pt-5">
           <a

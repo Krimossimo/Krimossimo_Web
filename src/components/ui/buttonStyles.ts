@@ -9,7 +9,7 @@ const base =
   'select-none [-webkit-tap-highlight-color:transparent]'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'btn-key btn-primary bg-blue text-on-blue hover:bg-blue-hover',
+  primary: 'btn-key btn-primary bg-blue-fill text-on-blue hover:bg-blue-fill-hover',
   secondary: 'btn-key border border-line-strong bg-raised text-ink hover:border-ink',
   ghost: 'text-ink transition-colors hover:text-blue',
 }

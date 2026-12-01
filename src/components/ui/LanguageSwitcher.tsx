@@ -10,7 +10,7 @@ export function LanguageSwitcher({ className = 'inline-flex' }: { className?: st
     <div
       role="group"
       aria-label={t('a11y.language')}
-      className={`h-11 items-center rounded-xl border border-line p-1 ${className}`}
+      className={`h-10 items-center gap-0.5 rounded-lg p-0.5 ${className}`}
     >
       {languages.map((lng) => {
         const active = lng === current
@@ -21,8 +21,8 @@ export function LanguageSwitcher({ className = 'inline-flex' }: { className?: st
             lang={lng}
             aria-pressed={active}
             onClick={() => void i18n.changeLanguage(lng)}
-            className={`h-full min-w-10 rounded-lg px-2 font-display text-[0.78rem] font-semibold transition-colors duration-150 ${
-              active ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
+            className={`h-full min-w-9 rounded-md px-1.5 font-nav text-[0.85rem] font-semibold transition-colors duration-150 ${
+              active ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
             }`}
           >
             {lng.toUpperCase()}

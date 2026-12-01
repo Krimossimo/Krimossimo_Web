@@ -63,7 +63,7 @@ export function MobileMenu({ open, onClose, toggleRef }: Props) {
       hidden={!open}
       className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-bg xl:hidden"
     >
-      <div className="swap-in mx-auto flex min-h-full max-w-[76rem] flex-col px-4 pb-8 pt-4 sm:px-6">
+      <div className="swap-in flex min-h-full w-full flex-col px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         <nav aria-label={t('a11y.mainNav')}>
           <ul className="divide-y divide-line border-b border-line">
             {navItems.map((item) => (
@@ -72,7 +72,7 @@ export function MobileMenu({ open, onClose, toggleRef }: Props) {
                   to={item.path}
                   onClick={() => onClose(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between py-4 font-display text-[1.6rem] font-medium tracking-[-0.02em] transition-colors sm:text-[2rem] ${
+                    `flex items-center justify-between py-4 font-nav text-[1.7rem] font-medium tracking-[-0.02em] transition-colors sm:text-[2.1rem] ${
                       isActive ? 'text-blue' : 'text-ink hover:text-blue'
                     }`
                   }

@@ -6,7 +6,7 @@ import { AchievementsPanel } from './AchievementsPanel'
 import { TrophyIcon } from './GameIcons'
 
 /**
- * Trophée du header : compteur de succès, qui ouvre le panneau des succès.
+ * Trophée du pied de page : compteur de succès, qui ouvre le panneau des succès (vers le haut).
  * Fermeture : Échap, clic à l'extérieur, bouton de fermeture ou changement de page.
  */
 export function AchievementChip({ className = '' }: { className?: string }) {
@@ -72,16 +72,17 @@ export function AchievementChip({ className = '' }: { className?: string }) {
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={() => setOpen((v) => !v)}
-        className={`group inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-ink transition-colors duration-150 ${
-          open ? 'border-blue bg-blue-tint' : 'border-line hover:border-line-strong'
+        className={`group inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 transition-colors duration-150 ${
+          open ? 'bg-surface text-ink' : 'text-muted hover:bg-surface hover:text-ink'
         }`}
       >
         <TrophyIcon
-          className={`size-[18px] text-blue transition-transform duration-300 ease-snap group-hover:-rotate-12 ${bump ? 'scale-125' : ''}`}
+          className={`size-4 transition-[transform,color] duration-300 ease-snap group-hover:-rotate-12 group-hover:text-blue ${
+            open || bump ? 'text-blue' : ''
+          } ${bump ? 'scale-125' : ''}`}
         />
-        <span aria-hidden="true" className="hud-chip text-sm font-semibold max-[379px]:hidden">
-          {game.count}
-          <span className="text-muted">/{game.total}</span>
+        <span aria-hidden="true" className="hud-chip font-nav text-[0.85rem] font-medium max-[379px]:hidden">
+          {game.count}/{game.total}
         </span>
       </button>
 
@@ -92,7 +93,7 @@ export function AchievementChip({ className = '' }: { className?: string }) {
           role="dialog"
           aria-labelledby={`${id}-title`}
           tabIndex={-1}
-          className="panel-in fixed inset-x-3 top-[4.75rem] z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.5rem] border border-line bg-raised p-5 shadow-lift outline-none sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.6rem)] sm:w-[26rem]"
+          className="panel-in fixed inset-x-3 bottom-3 z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.5rem] border border-line bg-raised p-5 text-left shadow-lift outline-none sm:absolute sm:inset-x-auto sm:bottom-[calc(100%+0.6rem)] sm:right-0 sm:w-[26rem]"
         >
           <AchievementsPanel
             titleId={`${id}-title`}

@@ -1,54 +1,58 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { navItems, socials } from '../../config/site'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ButtonLink } from '../ui/ButtonLink'
-import { ArrowUpRightIcon, MailIcon, SocialIcon } from '../ui/Icons'
+import { MailIcon, SocialIcon } from '../ui/Icons'
+import { AchievementChip } from '../game/AchievementChip'
 
+/**
+ * Pied de page compact :
+ * - (hors accueil) une ligne d'appel au contact ;
+ * - une rangée : logo, pages du site, réseaux sociaux en icônes ;
+ * - une rangée basse : mentions et trophée des succès (le panneau s'ouvre vers le haut).
+ */
 export function Footer() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-24 border-t border-line sm:mt-32">
+    <footer className={pathname === '/' ? 'border-t border-line' : 'mt-24 border-t border-line sm:mt-32'}>
       <div className="mx-auto max-w-[76rem] px-4 sm:px-6 lg:px-8">
-        {/* Appel à l'action de contact */}
-        <div
-          data-reveal
-          className="flex flex-col gap-6 border-b border-line py-12 sm:py-16 md:flex-row md:items-end md:justify-between"
-        >
-          <div className="max-w-2xl">
-            <h2 className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
-              {t('footer.ctaTitle')}
-              <span
-                aria-hidden="true"
-                className="blink ml-2 inline-block h-[0.8em] w-[0.42em] translate-y-[0.08em] rounded-[2px] bg-blue"
-              />
-            </h2>
-            <p className="mt-3 text-muted">{t('footer.ctaText')}</p>
+        {/* Appel au contact (l'accueil a déjà le formulaire juste au-dessus) */}
+        {pathname !== '/' && (
+          <div
+            data-reveal
+            className="flex flex-col gap-5 border-b border-line py-10 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <h2 className="text-[clamp(1.35rem,2.6vw,1.8rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+                {t('footer.ctaTitle')}
+                <span
+                  aria-hidden="true"
+                  className="blink ml-2 inline-block h-[0.8em] w-[0.42em] translate-y-[0.08em] rounded-[2px] bg-blue"
+                />
+              </h2>
+              <p className="mt-1.5 text-[0.95rem] text-muted">{t('footer.ctaText')}</p>
+            </div>
+            <ButtonLink to="/contact" className="shrink-0 self-start sm:self-auto">
+              <MailIcon className="size-[18px]" />
+              {t('footer.ctaButton')}
+            </ButtonLink>
           </div>
-          <ButtonLink to="/contact" className="self-start md:self-auto">
-            <MailIcon className="size-[18px]" />
-            {t('footer.ctaButton')}
-          </ButtonLink>
-        </div>
+        )}
 
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <Link to="/" aria-label={t('a11y.home')} className="inline-flex rounded-xl">
-              <BrandLogo size="md" />
-            </Link>
-            <p className="mt-3 max-w-xs text-[0.95rem] text-muted">{t('meta.tagline')}</p>
-          </div>
+        <div className="flex flex-col gap-7 py-9 lg:flex-row lg:items-center lg:justify-between">
+          <Link to="/" aria-label={t('a11y.home')} className="inline-flex shrink-0 self-start rounded-xl lg:self-auto">
+            <BrandLogo />
+          </Link>
 
-          <nav aria-labelledby="footer-explore">
-            <h2 id="footer-explore" className="font-sans text-[0.95rem] font-semibold text-ink">
-              {t('footer.explore')}
-            </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+          <nav aria-label={t('footer.explore')}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {navItems.map((item) => (
                 <li key={item.key}>
-                  <Link to={item.path} className="text-[0.95rem] text-muted transition-colors hover:text-ink">
+                  <Link to={item.path} className="font-nav text-[0.98rem] font-medium text-muted transition-colors hover:text-ink">
                     {t(`nav.${item.key}`)}
                   </Link>
                 </li>
@@ -56,35 +60,31 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <h2 className="font-sans text-[0.95rem] font-semibold text-ink">{t('footer.follow')}</h2>
-            <ul aria-label={t('a11y.socials')} className="mt-4 grid gap-2.5">
-              {socials.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-3 text-[0.95rem] text-muted transition-colors hover:text-ink"
-                  >
-                    <SocialIcon
-                      id={s.icon}
-                      className="size-[18px] transition-[color,transform] duration-200 ease-snap group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-blue"
-                    />
-                    {s.label}
-                    <ArrowUpRightIcon className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                    <span className="sr-only">{t('a11y.external')}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul aria-label={t('a11y.socials')} className="-ml-2 flex flex-wrap items-center gap-0.5 lg:ml-0 lg:-mr-2">
+            {socials.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.label}
+                  className="inline-flex size-10 items-center justify-center rounded-lg text-muted transition-[color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-surface hover:text-blue"
+                >
+                  <SocialIcon id={s.icon} className="size-[18px]" />
+                  <span className="sr-only">
+                    {s.label} {t('a11y.external')}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between">
+        <div className="flex items-center justify-between gap-4 border-t border-line py-4 text-sm text-muted">
           <p>
             © {year} Krimossimo. {t('footer.rights')}
           </p>
+          <AchievementChip />
         </div>
       </div>
     </footer>

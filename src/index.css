@@ -20,6 +20,9 @@
   --k-blue-hover: #0f3aa8;
   --k-blue-tint: #e9effd;
   --k-on-blue: #ffffff;
+  /* Fonds bleus pleins (boutons, badges, bande de contact) : texte blanc dans les deux thèmes. */
+  --k-blue-fill: #1748d0;
+  --k-blue-fill-hover: #0f3aa8;
   /* Erreurs de formulaire. */
   --k-danger: #b42318;
   --k-danger-tint: #fef3f2;
@@ -43,7 +46,10 @@
   --k-blue: #5b8cff;
   --k-blue-hover: #86aaff;
   --k-blue-tint: #0a1838;
-  --k-on-blue: #000000;
+  --k-on-blue: #ffffff;
+  /* Le bleu des liens (#5b8cff) est trop clair pour du texte blanc : les fonds pleins sont plus soutenus. */
+  --k-blue-fill: #2b5ce6;
+  --k-blue-fill-hover: #2350cc;
   --k-danger: #ff8a7a;
   --k-danger-tint: #2a0f0d;
   --k-shadow: 0 0 0 1px rgb(91 140 255 / 0.1), 0 12px 32px -16px rgb(0 0 0 / 0.9);
@@ -63,6 +69,8 @@
   --color-blue-hover: var(--k-blue-hover);
   --color-blue-tint: var(--k-blue-tint);
   --color-on-blue: var(--k-on-blue);
+  --color-blue-fill: var(--k-blue-fill);
+  --color-blue-fill-hover: var(--k-blue-fill-hover);
   --color-danger: var(--k-danger);
   --color-danger-tint: var(--k-danger-tint);
   --shadow-lift: var(--k-shadow);
@@ -71,6 +79,8 @@
 @theme {
   --font-display: 'Unbounded Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Barre de navigation et menu mobile. */
+  --font-nav: 'Space Grotesk Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -103,7 +113,7 @@
   }
 
   ::selection {
-    background: var(--k-blue);
+    background: var(--k-blue-fill);
     color: var(--k-on-blue);
   }
 
@@ -279,7 +289,7 @@
   --k-grid: rgb(23 72 208 / 0.07);
 }
 .dark {
-  --k-blue-depth: #2a4fb8;
+  --k-blue-depth: #183a9e;
   --k-shine: rgb(255 255 255 / 0.22);
   --k-glow: rgb(91 140 255 / 0.14);
   --k-grid: rgb(91 140 255 / 0.09);
@@ -531,16 +541,32 @@
 /* Ouverture du panneau des succès. */
 .panel-in {
   animation: k-panel 260ms var(--ease-snap) both;
-  transform-origin: top right;
+  transform-origin: bottom right;
 }
 @keyframes k-panel {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.97);
+    transform: translateY(6px) scale(0.97);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Invitation à défiler (hero) : la flèche descend doucement, puis revient. */
+.scroll-cue svg {
+  animation: k-cue 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes k-cue {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
   }
 }
 
@@ -654,6 +680,7 @@
   }
   /* Animations en boucle : arrêtées net plutôt qu'accélérées. */
   .glow-frame::after,
+  .scroll-cue svg,
   .marquee-track,
   .blink,
   .glitch::before,

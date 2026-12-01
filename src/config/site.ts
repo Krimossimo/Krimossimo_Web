@@ -1,9 +1,9 @@
+/** Pages du site, dans l'ordre de la navigation (les jeux vidéo sont dans la page Projets). */
 export const navItems = [
-  { key: 'about', path: '/about' },
   { key: 'projects', path: '/projects' },
   { key: 'shop', path: '/shop' },
-  { key: 'games', path: '/games' },
   { key: 'activities', path: '/activities' },
+  { key: 'about', path: '/about' },
   { key: 'contact', path: '/contact' },
 ] as const
 

@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react'
-import { useSearchParams } from 'react-router'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
   containsDemo,
@@ -12,6 +12,7 @@ import {
 } from '../content'
 import { projectCategories, type Project } from '../types/content'
 import { ProjectCard } from '../components/projects/ProjectCard'
+import { GameCard } from '../components/games/GameCard'
 import { ProjectRow } from '../components/projects/ProjectRow'
 import { ContentError, ContentLoading, DemoNotice } from '../components/ui/ContentStates'
 import { EmptyState } from '../components/ui/EmptyState'
@@ -34,12 +35,13 @@ export default function ProjectsPage() {
           <ContentError onRetry={state.retry} />
         </div>
       )}
-      {state.status === 'ready' && <ProjectGallery projects={state.data} />}
+      {state.status === 'ready' && <ProjectGallery projects={state.data} games={<GamesSection />} />}
     </PageSection>
   )
 }
 
-function ProjectGallery({ projects }: { projects: Project[] }) {
+/** `games` : section des jeux vidéo, affichée entre les projets perso et les projets pour des tiers. */
+function ProjectGallery({ projects, games }: { projects: Project[]; games: ReactNode }) {
   const { t } = useTranslation()
 
   // Le filtre actif vit dans l'URL (?category=website) : lien partageable, bouton Précédent fonctionnel.
@@ -51,9 +53,12 @@ function ProjectGallery({ projects }: { projects: Project[] }) {
 
   if (projects.length === 0) {
     return (
-      <div className="mt-12">
-        <EmptyState seed="projects-empty" title={t('projectsPage.emptyAllTitle')} text={t('projectsPage.emptyAllText')} />
-      </div>
+      <>
+        <div className="mt-12">
+          <EmptyState seed="projects-empty" title={t('projectsPage.emptyAllTitle')} text={t('projectsPage.emptyAllText')} />
+        </div>
+        {games}
+      </>
     )
   }
 
@@ -123,6 +128,8 @@ function ProjectGallery({ projects }: { projects: Project[] }) {
       ) : (
         <>
           {personal.length > 0 && <PersonalProjects projects={personal} />}
+          {/* Les jeux n'ont pas de catégorie : ils s'affichent avec « Tous ». */}
+          {active === 'all' && games}
           {client.length > 0 && <ClientProjects projects={client} separated={personal.length > 0} />}
         </>
       )}
@@ -176,6 +183,40 @@ function ClientProjects({ projects, separated }: { projects: Project[]; separate
         {projects.map((project, i) => (
           <li key={project.id} data-reveal="fade" style={{ '--i': i } as CSSProperties} className="min-w-0">
             <ProjectRow project={project} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Jeux vidéo : créations perso, présentées comme une section de la page Projets (ancre #games). */
+function GamesSection() {
+  const { t } = useTranslation()
+  const state = useContent(contentService.games)
+  const { hash } = useLocation()
+  const ref = useRef<HTMLElement>(null)
+  const ready = state.status === 'ready' && state.data.length > 0
+
+  // Arrivée par /games ou un lien #games : on descend jusqu'à la section une fois chargée.
+  useEffect(() => {
+    if (ready && hash === '#games') ref.current?.scrollIntoView({ block: 'start' })
+  }, [ready, hash])
+
+  if (state.status !== 'ready' || state.data.length === 0) return null
+
+  return (
+    <section ref={ref} id="games" aria-labelledby="games-title" className="mt-20">
+      <div data-reveal>
+        <h2 id="games-title" className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.035em]">
+          {t('projectsPage.gamesTitle')}
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted">{t('games.lead')}</p>
+      </div>
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {state.data.map((game, i) => (
+          <li key={game.id} data-reveal style={{ '--i': i } as CSSProperties}>
+            <GameCard game={game} headingLevel="h3" />
           </li>
         ))}
       </ul>

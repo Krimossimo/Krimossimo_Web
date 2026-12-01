@@ -16,7 +16,7 @@ export function RolesMarquee() {
       {roles.map((role, i) => (
         <li key={role} className="flex items-center">
           <span
-            className={`whitespace-nowrap px-7 font-sans text-[clamp(1.45rem,3vw,2.35rem)] font-semibold leading-none tracking-[-0.04em] sm:px-10 ${
+            className={`whitespace-nowrap px-7 font-sans text-[clamp(1.3rem,min(3vw,4.2svh),2.35rem)] font-semibold leading-none tracking-[-0.04em] sm:px-10 ${
               i % 2 ? 'text-muted' : 'text-ink'
             }`}
           >
@@ -29,7 +29,7 @@ export function RolesMarquee() {
   )
 
   return (
-    <section aria-label={t('home.marqueeLabel')} className="marquee overflow-hidden border-y border-line py-7 sm:py-9">
+    <section aria-label={t('home.marqueeLabel')} className="marquee overflow-hidden border-y border-line bg-bg py-[min(2rem,2.8svh)]">
       <div className="marquee-track">
         {row(false)}
         {row(true)}

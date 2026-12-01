@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { navItems } from '../../config/site'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ThemeToggle } from '../ui/ThemeToggle'
-import { LanguageSwitcher } from '../ui/LanguageSwitcher'
-import { CloseIcon, MenuIcon } from '../ui/Icons'
+import { LanguageToggle } from '../ui/LanguageToggle'
+import { CloseIcon, MailIcon, MenuIcon } from '../ui/Icons'
+import { buttonClass } from '../ui/buttonStyles'
 import { MobileMenu } from './MobileMenu'
 import { CartLink } from '../cart/CartLink'
-import { AchievementChip } from '../game/AchievementChip'
 import { useGame } from '../../game/game-context'
 import { prefersReducedMotion } from '../../motion/effects'
 
@@ -70,21 +70,47 @@ export function Header() {
           scrolled && !open ? 'bg-bg/75 backdrop-blur-xl backdrop-saturate-150' : 'bg-bg'
         }`}
       />
-      <div className="mx-auto flex h-[4.5rem] max-w-[76rem] items-center gap-3 px-4 sm:px-6 lg:px-8 xl:gap-4">
+      <div className="flex h-[4.5rem] w-full items-center gap-1.5 px-4 sm:gap-2 sm:px-6 lg:px-8">
+        {/* À gauche : logo, appel à l'action Contact, succès, langue, panier et thème. */}
         <Link to="/" aria-label={t('a11y.home')} onClick={onLogoClick} className="flex shrink-0 rounded-xl">
           <BrandLogo spin={logoSpin} />
         </Link>
 
-        {/* Liens et commandes regroupés à droite, séparés par un fin trait vertical. */}
+        <span aria-hidden="true" className="mx-1.5 hidden h-6 w-px bg-line md:block" />
+
+        <div className="flex items-center gap-1">
+          <span className="mr-1.5 hidden md:inline-flex">
+            <NavLink
+              to="/contact"
+              data-burst=""
+              className={({ isActive }) =>
+                buttonClass(
+                  'primary',
+                  `px-4 font-nav text-[0.95rem] font-semibold ${isActive ? 'ring-2 ring-blue ring-offset-2 ring-offset-bg' : ''}`,
+                )
+              }
+            >
+              <MailIcon className="size-[17px]" />
+              {t('nav.contact')}
+            </NavLink>
+          </span>
+          <span className="hidden sm:inline-flex">
+            <LanguageToggle />
+          </span>
+          <CartLink />
+          <ThemeToggle />
+        </div>
+
+        {/* À droite : les pages du site. */}
         <nav aria-label={t('a11y.mainNav')} className="ml-auto hidden xl:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="-mr-3 flex items-center gap-0.5">
             {navItems.map((item) =>
               item.key === 'contact' ? null : (
                 <li key={item.key}>
                   <NavLink
                     to={item.path}
                     className={({ isActive }) =>
-                      `group relative inline-flex h-11 items-center rounded-lg px-3 font-display text-[0.84rem] font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-150 ${
+                      `group relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
                         isActive ? 'text-ink' : 'text-muted hover:text-ink'
                       }`
                     }
@@ -107,37 +133,17 @@ export function Header() {
           </ul>
         </nav>
 
-        <span aria-hidden="true" className="hidden h-6 w-px bg-line xl:block" />
-
-        <div className="ml-auto flex items-center gap-2 xl:ml-0">
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              `hidden h-11 items-center rounded-xl border px-4 font-display text-[0.84rem] font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-150 xl:inline-flex ${
-                isActive
-                  ? 'border-blue bg-blue-tint text-ink'
-                  : 'border-line-strong text-ink hover:border-ink'
-              }`
-            }
-          >
-            {t('nav.contact')}
-          </NavLink>
-          <AchievementChip />
-          <LanguageSwitcher className="hidden sm:inline-flex" />
-          <CartLink />
-          <ThemeToggle />
-          <button
-            ref={toggleRef}
-            type="button"
-            className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong xl:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        </div>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong xl:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </div>
 
       <MobileMenu open={open} onClose={close} toggleRef={toggleRef} />

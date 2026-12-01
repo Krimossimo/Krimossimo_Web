@@ -20,7 +20,7 @@ export function VideoCard({ video, headingLevel = 'h2' }: { video: Video; headin
         <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[1.1rem]" />
         <span
           aria-hidden="true"
-          className="absolute bottom-3 left-3 inline-flex size-11 items-center justify-center rounded-full bg-bg text-ink transition-colors duration-150 group-hover:bg-blue group-hover:text-on-blue"
+          className="absolute bottom-3 left-3 inline-flex size-11 items-center justify-center rounded-full bg-bg text-ink transition-colors duration-150 group-hover:bg-blue-fill group-hover:text-on-blue"
         >
           <PlayIcon className="size-[18px] translate-x-px" />
         </span>

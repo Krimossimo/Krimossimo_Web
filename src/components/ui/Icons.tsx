@@ -37,6 +37,13 @@ export const MoonIcon = (p: IconProps) => (
   </Base>
 )
 
+export const GlobeIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.7 3.75 5.7 3.75 9S14.5 18.3 12 21c-2.5-2.7-3.75-5.7-3.75-9S9.5 5.7 12 3Z" />
+  </Base>
+)
+
 export const MenuIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M4 7h16M4 12h16M4 17h10" />
