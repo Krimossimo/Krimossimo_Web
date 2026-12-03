@@ -140,6 +140,64 @@ export function pixelBurst(x: number, y: number, count = 14, spread = 70) {
   window.setTimeout(() => host.remove(), 700)
 }
 
+/* ------------------------------------------------------------------
+   Halo bleu flouté qui suit la souris sur les fonds [data-glow].
+   Le halo est peint SOUS le contenu : il se voit sur le fond et autour
+   des cartes, jamais par-dessus le texte. Souris uniquement (pas au doigt).
+   ------------------------------------------------------------------ */
+export function startGlow(): () => void {
+  if (!finePointer()) return () => {}
+  let active: HTMLElement | null = null
+  let x = -1
+  let y = -1
+  let raf = 0
+
+  const setActive = (el: HTMLElement | null) => {
+    if (el === active) return
+    active?.removeAttribute('data-glow-on')
+    active = el
+    // Laisse le navigateur placer le halo avant de l'allumer (pas de glissement depuis l'ancienne position).
+    if (el) requestAnimationFrame(() => el === active && el.setAttribute('data-glow-on', ''))
+  }
+
+  const update = () => {
+    raf = 0
+    if (x < 0) return setActive(null)
+    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-glow]') ?? null
+    if (el) {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--gx', `${x - r.left}px`)
+      el.style.setProperty('--gy', `${y - r.top}px`)
+    }
+    setActive(el)
+  }
+  const schedule = () => {
+    if (!raf) raf = requestAnimationFrame(update)
+  }
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return
+    x = e.clientX
+    y = e.clientY
+    schedule()
+  }
+  const onLeave = () => {
+    x = -1
+    schedule()
+  }
+
+  document.addEventListener('pointermove', onMove, { passive: true })
+  document.documentElement.addEventListener('pointerleave', onLeave)
+  // Au défilement, le fond bouge sous la souris : on recale le halo.
+  window.addEventListener('scroll', schedule, { passive: true })
+  return () => {
+    document.removeEventListener('pointermove', onMove)
+    document.documentElement.removeEventListener('pointerleave', onLeave)
+    window.removeEventListener('scroll', schedule)
+    cancelAnimationFrame(raf)
+    active?.removeAttribute('data-glow-on')
+  }
+}
+
 export function startBurstOnClick(): () => void {
   const onClick = (e: MouseEvent) => {
     const el = (e.target as Element | null)?.closest<HTMLElement>('[data-burst]')

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { navItems } from '../../config/site'
@@ -8,9 +8,10 @@ import { LanguageToggle } from '../ui/LanguageToggle'
 import { CloseIcon, MailIcon, MenuIcon } from '../ui/Icons'
 import { buttonClass } from '../ui/buttonStyles'
 import { MobileMenu } from './MobileMenu'
+import { NavRoll } from './NavRoll'
 import { CartLink } from '../cart/CartLink'
 import { useGame } from '../../game/game-context'
-import { prefersReducedMotion } from '../../motion/effects'
+import { pixelBurst, prefersReducedMotion } from '../../motion/effects'
 
 export function Header() {
   const { t } = useTranslation()
@@ -22,8 +23,11 @@ export function Header() {
   const unlock = useGame()?.unlock
 
   // Clic sur le logo : petite rotation du logo ; déjà sur l'accueil, remontée douce en haut de page.
-  const onLogoClick = () => {
+  const onLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     setLogoSpin((n) => n + 1)
+    // Gerbe de pixels depuis le centre du logo.
+    const r = e.currentTarget.querySelector('img')?.getBoundingClientRect()
+    if (r) window.setTimeout(() => pixelBurst(r.left + r.width / 2, r.top + r.height / 2, 22, 62), 300)
     unlock?.('spawn')
     if (location.pathname === '/') {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
@@ -109,21 +113,18 @@ export function Header() {
                 <li key={item.key}>
                   <NavLink
                     to={item.path}
+                    data-burst=""
                     className={({ isActive }) =>
-                      `group relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
+                      `nav-link relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
                         isActive ? 'text-ink' : 'text-muted hover:text-ink'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        {t(`nav.${item.key}`)}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute bottom-1.5 left-1/2 size-1.5 -translate-x-1/2 rounded-[2px] bg-blue transition-[opacity,transform] duration-200 ${
-                            isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0 group-hover:scale-75 group-hover:opacity-60'
-                          }`}
-                        />
+                        <NavRoll label={t(`nav.${item.key}`)} />
+                        {/* Barre de pixels : se dessine au survol, pleine sur la page en cours. */}
+                        <span aria-hidden="true" className={`nav-bar ${isActive ? 'is-on' : ''}`} />
                       </>
                     )}
                   </NavLink>

@@ -19,6 +19,14 @@ export function Layout() {
 
   return (
     <GameProvider>
+      {/* Lumières d'ambiance (bleu, indigo, ciel) derrière toutes les pages. */}
+      <div aria-hidden="true" className="k-ambient">
+        <div className="k-ambient-inner">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
       <div className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -27,7 +35,7 @@ export function Layout() {
           {t('a11y.skipToContent')}
         </a>
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <main id="main" tabIndex={-1} data-glow className="flex-1 outline-none">
           {/* La clé rejoue l'entrée de page à chaque navigation. */}
           <div key={pathname} className="page-enter">
             <Outlet />

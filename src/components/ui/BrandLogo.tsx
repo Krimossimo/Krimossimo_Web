@@ -5,13 +5,16 @@
  * - En mode sombre, un liseré discret détache le coin noir du logo du fond noir.
  * - Le nom est masqué sous 360 px de large pour garder le header sur une ligne.
  */
+import type { CSSProperties } from 'react'
+
 const base = import.meta.env.BASE_URL
+const name = 'Krimossimo'
 
 type Props = {
   /** Taille du logo : header (sm) ou footer (md). */
   size?: 'sm' | 'md'
   className?: string
-  /** Incrémenté à chaque clic : rejoue la petite rotation du logo (0 = aucune). */
+  /** Incrémenté à chaque clic : rejoue l'animation de réapparition du logo (0 = aucune). */
   spin?: number
 }
 
@@ -21,22 +24,36 @@ export function BrandLogo({ size = 'sm', className = '', spin = 0 }: Props) {
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <img
-        key={`img-${spin}`}
-        src={`${base}images/krimossimo-logo-128.webp`}
-        srcSet={`${base}images/krimossimo-logo-128.webp 128w, ${base}images/krimossimo-logo-256.webp 256w`}
-        sizes={size === 'md' ? '44px' : '40px'}
-        width={128}
-        height={128}
-        alt=""
-        decoding="async"
-        className={`${box} shrink-0 object-contain dark:ring-1 dark:ring-line-strong ${spin ? 'logo-flip' : ''}`}
-      />
+      <span key={`img-${spin}`} className={`relative shrink-0 ${box}`}>
+        <img
+          src={`${base}images/krimossimo-logo-128.webp`}
+          srcSet={`${base}images/krimossimo-logo-128.webp 128w, ${base}images/krimossimo-logo-256.webp 256w`}
+          sizes={size === 'md' ? '44px' : '40px'}
+          width={128}
+          height={128}
+          alt=""
+          decoding="async"
+          className={`${box} object-contain dark:ring-1 dark:ring-line-strong ${spin ? 'logo-respawn' : ''}`}
+        />
+        {spin > 0 && (
+          <>
+            <span aria-hidden="true" className="logo-wave" />
+            <span aria-hidden="true" className="logo-wave" />
+          </>
+        )}
+      </span>
       <span
         key={`word-${spin}`}
-        className={`font-display font-semibold leading-none tracking-[-0.03em] text-ink max-[359px]:hidden ${text} ${spin ? 'logo-word' : ''}`}
+        className={`font-display font-semibold leading-none tracking-[-0.03em] text-ink max-[359px]:hidden ${text}`}
       >
-        Krimossimo
+        {spin > 0
+          ? // Chaque lettre rebondit à son tour (la vague).
+            [...name].map((letter, i) => (
+              <span key={i} className="logo-letter" style={{ '--i': i } as CSSProperties}>
+                {letter}
+              </span>
+            ))
+          : name}
       </span>
     </span>
   )

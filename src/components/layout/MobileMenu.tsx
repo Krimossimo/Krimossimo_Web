@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { navItems, socials } from '../../config/site'
@@ -66,21 +66,26 @@ export function MobileMenu({ open, onClose, toggleRef }: Props) {
       <div className="swap-in flex min-h-full w-full flex-col px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         <nav aria-label={t('a11y.mainNav')}>
           <ul className="divide-y divide-line border-b border-line">
-            {navItems.map((item) => (
-              <li key={item.key}>
+            {navItems.map((item, i) => (
+              <li key={item.key} className="menu-in" style={{ '--i': i } as CSSProperties}>
                 <NavLink
                   to={item.path}
                   onClick={() => onClose(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between py-4 font-nav text-[1.7rem] font-medium tracking-[-0.02em] transition-colors sm:text-[2.1rem] ${
+                    `menu-link group flex items-center justify-between py-4 font-nav text-[1.7rem] font-medium tracking-[-0.02em] transition-colors sm:text-[2.1rem] ${
                       isActive ? 'text-blue' : 'text-ink hover:text-blue'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      {t(`nav.${item.key}`)}
-                      {isActive && <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-blue" />}
+                      <span className="transition-transform duration-300 ease-out group-hover:translate-x-2">{t(`nav.${item.key}`)}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`size-2.5 rounded-[3px] bg-blue transition-[opacity,transform] duration-300 ${
+                          isActive ? 'opacity-100' : 'scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-100'
+                        }`}
+                      />
                     </>
                   )}
                 </NavLink>

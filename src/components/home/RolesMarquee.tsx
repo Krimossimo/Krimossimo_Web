@@ -29,7 +29,7 @@ export function RolesMarquee() {
   )
 
   return (
-    <section aria-label={t('home.marqueeLabel')} className="marquee overflow-hidden border-y border-line bg-bg py-[min(2rem,2.8svh)]">
+    <section aria-label={t('home.marqueeLabel')} className="marquee overflow-hidden border-y border-line bg-bg/70 py-[min(2rem,2.8svh)]">
       <div className="marquee-track">
         {row(false)}
         {row(true)}

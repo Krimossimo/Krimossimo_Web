@@ -508,30 +508,114 @@
   }
 }
 
-/* Clic sur le logo (retour à l'accueil) : la pièce K fait un tour, le nom suit d'un léger glissement. */
-.logo-flip {
-  animation: k-logo-flip 700ms var(--ease-snap) both;
+/* Halo bleu flouté qui suit la souris (voir startGlow). Peint sous le contenu de l'élément. */
+:root {
+  --k-glow: rgb(23 72 208 / 0.24);
+  --k-glow-soft: rgb(23 72 208 / 0.09);
 }
-@keyframes k-logo-flip {
-  0% {
-    transform: perspective(300px) rotateY(0deg) scale(1);
+.dark {
+  --k-glow: rgb(80 125 255 / 0.34);
+  --k-glow-soft: rgb(80 125 255 / 0.11);
+}
+[data-glow='on-blue'] {
+  --k-glow: rgb(255 255 255 / 0.26);
+  --k-glow-soft: rgb(255 255 255 / 0.06);
+}
+@layer base {
+  [data-glow] {
+    position: relative;
+    overflow-x: clip;
   }
-  35% {
-    transform: perspective(300px) rotateY(200deg) scale(0.9);
+  [data-glow]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    width: 44rem;
+    height: 44rem;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--k-glow), var(--k-glow-soft) 55%, transparent);
+    filter: blur(24px);
+    opacity: 0;
+    transform: translate(calc(var(--gx, -100rem) - 50%), calc(var(--gy, -100rem) - 50%));
+    transition: opacity 500ms ease;
+    will-change: transform;
+  }
+  [data-glow][data-glow-on]::before {
+    opacity: 1;
+  }
+}
+
+/* Clic sur le logo : « réapparition » façon jeu vidéo.
+   La pièce se charge (compression), rebondit avec un éclat, deux ondes bleues partent,
+   une gerbe de pixels jaillit, puis les lettres du nom font la vague. */
+.logo-respawn {
+  animation: k-logo-respawn 820ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes k-logo-respawn {
+  0% {
+    transform: none;
+    filter: none;
+  }
+  16% {
+    transform: scale(0.74) rotate(-14deg);
+    filter: brightness(0.85);
+  }
+  40% {
+    transform: scale(1.2) rotate(9deg) translateY(-3px);
+    filter: brightness(1.3) drop-shadow(0 0 10px var(--k-blue));
+  }
+  60% {
+    transform: scale(0.94) rotate(-4deg);
+    filter: brightness(1.05);
+  }
+  78% {
+    transform: scale(1.04) rotate(1deg);
   }
   100% {
-    transform: perspective(300px) rotateY(360deg) scale(1);
+    transform: none;
+    filter: none;
   }
 }
-.logo-word {
-  animation: k-logo-word 600ms var(--ease-snap) both;
+.logo-wave {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--k-blue);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: k-logo-wave 720ms cubic-bezier(0.1, 0.7, 0.3, 1) 110ms both;
 }
-@keyframes k-logo-word {
+.logo-wave + .logo-wave {
+  animation-delay: 240ms;
+}
+@keyframes k-logo-wave {
   0% {
-    transform: translateX(0);
+    transform: scale(0.9);
+    opacity: 0.9;
   }
-  30% {
-    transform: translateX(3px);
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+.logo-letter {
+  display: inline-block;
+  animation: k-logo-letter 560ms var(--ease-snap) both;
+  animation-delay: calc(140ms + var(--i) * 38ms);
+}
+@keyframes k-logo-letter {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-7px);
+    color: var(--k-blue);
+  }
+  65% {
+    transform: translateY(1.5px);
   }
   100% {
     transform: none;
@@ -607,6 +691,264 @@
     to {
       transform: translateY(-30px);
     }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Fond d'ambiance : trois lumières floues (bleu, indigo, ciel) fixées
+   derrière toutes les pages. Elles respirent lentement et glissent
+   au fil du défilement : les couleurs changent d'une section à l'autre.
+   ------------------------------------------------------------------ */
+:root {
+  --k-amb-1: rgb(23 72 208 / 0.26);
+  --k-amb-2: rgb(91 76 230 / 0.2);
+  --k-amb-3: rgb(14 165 233 / 0.2);
+}
+.dark {
+  --k-amb-1: rgb(43 92 230 / 0.36);
+  --k-amb-2: rgb(96 70 235 / 0.28);
+  --k-amb-3: rgb(14 140 220 / 0.2);
+}
+.k-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.k-ambient-inner {
+  position: absolute;
+  inset: 0 0 -70vh 0;
+}
+.k-ambient-inner > span {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.k-ambient-inner > span:nth-child(1) {
+  left: -18vw;
+  top: -22vh;
+  width: max(62vw, 34rem);
+  height: max(62vw, 34rem);
+  background: radial-gradient(closest-side, var(--k-amb-1), transparent);
+  animation: k-amb-a 26s ease-in-out infinite alternate;
+}
+.k-ambient-inner > span:nth-child(2) {
+  right: -20vw;
+  top: 38vh;
+  width: max(56vw, 30rem);
+  height: max(56vw, 30rem);
+  background: radial-gradient(closest-side, var(--k-amb-2), transparent);
+  animation: k-amb-b 32s ease-in-out infinite alternate;
+}
+.k-ambient-inner > span:nth-child(3) {
+  left: 4vw;
+  top: 95vh;
+  width: max(52vw, 28rem);
+  height: max(52vw, 28rem);
+  background: radial-gradient(closest-side, var(--k-amb-3), transparent);
+  animation: k-amb-c 29s ease-in-out infinite alternate;
+}
+@keyframes k-amb-a {
+  to {
+    transform: translate(14vw, 10vh) scale(1.12);
+  }
+}
+@keyframes k-amb-b {
+  to {
+    transform: translate(-12vw, -8vh) scale(0.9);
+  }
+}
+@keyframes k-amb-c {
+  to {
+    transform: translate(18vw, -12vh) scale(1.15);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Liens de la navigation : les lettres roulent une à une vers leur copie
+   bleue, et une barre de pixels se dessine en 6 paliers.
+   ------------------------------------------------------------------ */
+.nav-roll {
+  display: inline-flex;
+}
+.nav-roll-l {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.35em;
+  overflow: hidden;
+  line-height: 1.35em;
+}
+.nav-roll-l > span {
+  display: block;
+  transition: transform 420ms var(--ease-snap);
+  transition-delay: calc(var(--i, 0) * 22ms);
+}
+.nav-roll-copy {
+  color: var(--k-blue);
+}
+.nav-link:hover .nav-roll-l > span,
+.nav-link:focus-visible .nav-roll-l > span {
+  transform: translateY(-100%);
+}
+.nav-link:active .nav-roll {
+  transform: scale(0.94);
+}
+.nav-bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.4rem;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--k-blue) 0 4px, transparent 4px 6px);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 360ms steps(6, end);
+}
+.nav-bar.is-on {
+  background: var(--k-blue);
+  clip-path: inset(0);
+}
+.nav-link:hover .nav-bar,
+.nav-link:focus-visible .nav-bar {
+  clip-path: inset(0);
+}
+
+/* Menu mobile : les liens arrivent en cascade. */
+.menu-in {
+  animation: k-menu-in 420ms var(--ease-snap) both;
+  animation-delay: calc(60ms + var(--i, 0) * 45ms);
+}
+@keyframes k-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scrollytelling de l'accueil (Scroll-driven animations).
+   Chaque animation est liée à la position de défilement, pas au temps :
+   on avance, ça avance ; on remonte, ça revient.
+   Navigateurs sans support : les apparitions classiques [data-reveal] restent.
+   ------------------------------------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Les lumières d'ambiance remontent doucement au fil de la page. */
+    .k-ambient-inner {
+      animation: k-amb-scroll linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Héros : trois couches qui partent à des vitesses différentes (profondeur). */
+    .story-hero {
+      view-timeline: --hero block;
+    }
+    .story-hero .hero-pill {
+      animation: k-hero-pill linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 35%;
+    }
+    .story-hero .hero-title {
+      animation: k-hero-title linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 90%;
+    }
+    .story-hero .hero-rest {
+      animation: k-hero-rest linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 55%;
+    }
+
+    /* Chaque bande s'ouvre comme une carte qui prend toute la largeur. */
+    .home-story .story-band {
+      animation: k-band linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    /* Les titres de section se dévoilent de gauche à droite en montant. */
+    .home-story .story-band h2 {
+      animation: k-sd-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 32%;
+    }
+    /* Les blocs remplacent l'apparition classique par une montée liée au défilement. */
+    .home-story [data-reveal]:not(#_) {
+      clip-path: none;
+      transition: none;
+      animation: k-sd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* Les cartes basculent en place, en cascade (--i). */
+    .home-story li[data-reveal]:not(#_) {
+      animation-name: k-sd-card;
+      animation-range: entry calc(var(--i, 0) * 6%) cover calc(28% + var(--i, 0) * 6%);
+    }
+  }
+}
+@keyframes k-amb-scroll {
+  to {
+    transform: translateY(-70vh);
+  }
+}
+@keyframes k-hero-pill {
+  to {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+@keyframes k-hero-title {
+  to {
+    opacity: 0.05;
+    transform: translateY(-70px) scale(0.84);
+    filter: blur(6px);
+  }
+}
+@keyframes k-hero-rest {
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes k-band {
+  from {
+    clip-path: inset(0 6% 0 6% round 3rem 3rem 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+@keyframes k-sd-wipe {
+  from {
+    clip-path: inset(-20% 100% -30% 0);
+    transform: translateY(24px);
+  }
+  to {
+    clip-path: inset(-20% -10% -30% 0);
+    transform: none;
+  }
+}
+@keyframes k-sd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes k-sd-card {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(110px) rotateX(22deg) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -686,7 +1028,8 @@
   .glitch::before,
   .glitch::after,
   .scroll-drift,
-  .scroll-drift-slow {
+  .scroll-drift-slow,
+  .k-ambient-inner > span {
     animation: none !important;
   }
   .marquee {

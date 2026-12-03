@@ -10,7 +10,8 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="home-contact-title"
-      className="bg-blue-fill py-20 text-on-blue sm:py-28"
+      data-glow="on-blue"
+      className="story-band isolate overflow-clip bg-blue-fill py-20 text-on-blue sm:py-28"
     >
       <div className="mx-auto grid max-w-[76rem] gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:px-8">
         <div data-reveal>

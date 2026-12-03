@@ -40,7 +40,7 @@
     "demoNotice": "Items marked “Demo” are fictional examples, shown until the real content is added."
   },
   "hero": {
-    "title": "Let’s create together.",
+    "title": "Let’s create together",
     "intro": "I’m Krimossimo: content creator, website and app maker, UX/UI designer and streamer. I help you create whatever you want with the help of generative AI.",
     "primaryCta": "See my projects",
     "secondaryCta": "Get in touch",
@@ -897,6 +897,7 @@
     "close": "Close achievements"
   },
   "home": {
+    "chapters": "Page chapters",
     "marqueeLabel": "What I do",
     "scroll": "Explore",
     "shopAll": "Visit the shop",

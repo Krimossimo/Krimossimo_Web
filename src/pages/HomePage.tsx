@@ -5,6 +5,7 @@ import { ShopPreview } from '../components/home/ShopPreview'
 import { ActivitiesPreview } from '../components/home/ActivitiesPreview'
 import { AboutPreview } from '../components/home/AboutPreview'
 import { ContactSection } from '../components/home/ContactSection'
+import { StoryRail } from '../components/home/StoryRail'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 /**
@@ -16,13 +17,15 @@ export default function HomePage() {
   useDocumentTitle(t('meta.tagline'))
 
   return (
-    <>
+    // .home-story : active le scrollytelling (animations liées au défilement, voir index.css).
+    <div className="home-story">
+      <StoryRail />
       <Hero />
       <ProjectsPreview />
       <ShopPreview />
       <ActivitiesPreview />
       <AboutPreview />
       <ContactSection />
-    </>
+    </div>
   )
 }
