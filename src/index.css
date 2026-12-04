@@ -766,6 +766,115 @@
 }
 
 /* ------------------------------------------------------------------
+   Barre de navigation : pleine largeur et transparente en haut de page,
+   elle se resserre en capsule vitrée au centre dès qu'on défile.
+   ------------------------------------------------------------------ */
+.nav-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 4.5rem;
+  max-width: 100%;
+  margin-top: 0;
+  padding-inline: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    max-width 700ms var(--ease-snap),
+    height 500ms var(--ease-snap),
+    margin-top 500ms var(--ease-snap),
+    padding 600ms var(--ease-snap),
+    border-radius 500ms var(--ease-snap),
+    border-color 400ms ease,
+    box-shadow 500ms ease;
+}
+@media (min-width: 640px) {
+  .nav-shell {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .nav-shell {
+    padding-inline: 2rem;
+  }
+}
+.nav-shell-bg {
+  background: transparent;
+  transition:
+    background-color 400ms ease,
+    backdrop-filter 400ms ease;
+}
+.nav-shell.is-open .nav-shell-bg {
+  background: var(--k-bg);
+}
+.nav-shell.is-floating {
+  max-width: min(66rem, calc(100% - 1.25rem));
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  padding-inline: 0.5rem;
+  border-color: var(--k-line);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(8 24 64 / 0.06),
+    0 18px 40px -22px rgb(8 24 64 / 0.45);
+}
+.nav-shell.is-floating .nav-shell-bg {
+  background: color-mix(in srgb, var(--k-bg) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.nav-shell.is-floating .nav-link {
+  padding-inline: 0.6rem;
+}
+
+/* ------------------------------------------------------------------
+   « Retour en haut » : monte du bas de l'écran avec un rebond en fin de page,
+   la flèche sautille ; au clic, la pastille décolle vers le haut.
+   ------------------------------------------------------------------ */
+.back-top .back-top-btn {
+  opacity: 0;
+  transform: translateY(140%) scale(0.9);
+  transition:
+    opacity 300ms ease,
+    transform 600ms cubic-bezier(0.2, 1.5, 0.4, 1),
+    border-color 150ms ease;
+}
+.back-top.is-shown .back-top-btn {
+  opacity: 1;
+  transform: none;
+}
+.back-top:not(.is-shown) .back-top-btn {
+  pointer-events: none;
+}
+.back-top.is-shown .back-top-arrow {
+  animation: k-arrow-hop 1.6s 700ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes k-arrow-hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+}
+.back-top-launch {
+  animation: k-launch 650ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes k-launch {
+  0% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(3px) scale(1.08, 0.86);
+  }
+  100% {
+    transform: translateY(-60vh) scale(0.7, 1.5);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
    Liens de la navigation : les lettres roulent une à une vers leur copie
    bleue, et une barre de pixels se dessine en 6 paliers.
    ------------------------------------------------------------------ */
@@ -1029,7 +1138,8 @@
   .glitch::after,
   .scroll-drift,
   .scroll-drift-slow,
-  .k-ambient-inner > span {
+  .k-ambient-inner > span,
+  .back-top-arrow {
     animation: none !important;
   }
   .marquee {

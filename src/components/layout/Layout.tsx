@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { BackToTop } from './BackToTop'
 import { GameProvider } from '../../game/GameProvider'
 import { AchievementToasts } from '../game/AchievementToasts'
 import { useMotionEffects } from '../../motion/useMotionEffects'
@@ -43,6 +44,7 @@ export function Layout() {
         </main>
         <Footer />
       </div>
+      <BackToTop />
       <AchievementToasts />
     </GameProvider>
   )

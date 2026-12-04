@@ -53,6 +53,7 @@
     "featured": "À la une"
   },
   "footer": {
+    "backToTop": "Retour en haut",
     "ctaTitle": "Un projet, une collaboration ou une idée ?",
     "ctaText": "Envoyez-moi un message depuis la page Contact.",
     "ctaButton": "Écrire un message",

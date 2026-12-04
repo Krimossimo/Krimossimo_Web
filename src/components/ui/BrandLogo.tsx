@@ -16,9 +16,11 @@ type Props = {
   className?: string
   /** Incrémenté à chaque clic : rejoue l'animation de réapparition du logo (0 = aucune). */
   spin?: number
+  /** Header : masque le nom sous 380 px pour laisser la place aux boutons de chaque côté. */
+  compact?: boolean
 }
 
-export function BrandLogo({ size = 'sm', className = '', spin = 0 }: Props) {
+export function BrandLogo({ size = 'sm', className = '', spin = 0, compact = false }: Props) {
   const box = size === 'md' ? 'size-11 rounded-[11px]' : 'size-9 rounded-[9px] sm:size-10 sm:rounded-[10px]'
   const text = size === 'md' ? 'text-[1.3rem]' : 'text-[1.15rem] sm:text-[1.25rem]'
 
@@ -44,7 +46,7 @@ export function BrandLogo({ size = 'sm', className = '', spin = 0 }: Props) {
       </span>
       <span
         key={`word-${spin}`}
-        className={`font-display font-semibold leading-none tracking-[-0.03em] text-ink max-[359px]:hidden ${text}`}
+        className={`font-display font-semibold leading-none tracking-[-0.03em] text-ink ${compact ? 'max-[379px]:hidden' : 'max-[359px]:hidden'} ${text}`}
       >
         {spin > 0
           ? // Chaque lettre rebondit à son tour (la vague).

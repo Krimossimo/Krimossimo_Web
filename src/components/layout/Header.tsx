@@ -44,9 +44,9 @@ export function Header() {
     setOpen(false)
   }, [location.pathname])
 
-  // Bordure du header seulement après défilement.
+  // Capsule flottante seulement après un petit défilement.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -60,91 +60,89 @@ export function Header() {
     return () => media.removeEventListener('change', onChange)
   }, [])
 
+  // Après défilement, la barre se resserre en capsule flottante au centre (pas quand le menu mobile est ouvert).
+  const floating = scrolled && !open
+
   return (
-    <header
-      className={`sticky top-0 z-40 isolate transition-[border-color] duration-200 ${
-        scrolled || open ? 'border-b border-line' : 'border-b border-transparent'
-      }`}
-    >
-      {/* Fond vitré après défilement. Calque séparé : un flou posé sur le header lui-même
-          deviendrait le repère des éléments fixes (menu mobile). */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 -z-10 transition-colors duration-300 ${
-          scrolled && !open ? 'bg-bg/75 backdrop-blur-xl backdrop-saturate-150' : 'bg-bg'
-        }`}
-      />
-      <div className="flex h-[4.5rem] w-full items-center gap-1.5 px-4 sm:gap-2 sm:px-6 lg:px-8">
-        {/* À gauche : logo, appel à l'action Contact, succès, langue, panier et thème. */}
-        <Link to="/" aria-label={t('a11y.home')} onClick={onLogoClick} className="flex shrink-0 rounded-xl">
-          <BrandLogo spin={logoSpin} />
-        </Link>
+    <header className="sticky top-0 z-40 h-[4.5rem]">
+      <div className={`nav-shell isolate mx-auto ${floating ? 'is-floating' : ''} ${open ? 'is-open' : ''}`}>
+        {/* Fond de la barre : transparent en haut de page, vitré en capsule. Calque séparé : un flou
+            posé sur la barre elle-même deviendrait le repère des éléments fixes (menu mobile). */}
+        <div aria-hidden="true" className="nav-shell-bg absolute inset-0 -z-10 rounded-[inherit]" />
 
-        <span aria-hidden="true" className="mx-1.5 hidden h-6 w-px bg-line md:block" />
+        <div className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+          {/* À gauche : appel à l'action Contact, langue, panier et thème. */}
+          <div className="flex items-center gap-1 justify-self-start">
+            <span className="mr-1 hidden md:inline-flex">
+              <NavLink
+                to="/contact"
+                data-burst=""
+                className={({ isActive }) =>
+                  buttonClass(
+                    'primary',
+                    `px-4 font-nav text-[0.95rem] font-semibold ${isActive ? 'ring-2 ring-blue ring-offset-2 ring-offset-bg' : ''}`,
+                  )
+                }
+              >
+                <MailIcon className="size-[17px]" />
+                {t('nav.contact')}
+              </NavLink>
+            </span>
+            <span className="hidden sm:inline-flex">
+              <LanguageToggle />
+            </span>
+            <CartLink />
+            <ThemeToggle />
+          </div>
 
-        <div className="flex items-center gap-1">
-          <span className="mr-1.5 hidden md:inline-flex">
-            <NavLink
-              to="/contact"
-              data-burst=""
-              className={({ isActive }) =>
-                buttonClass(
-                  'primary',
-                  `px-4 font-nav text-[0.95rem] font-semibold ${isActive ? 'ring-2 ring-blue ring-offset-2 ring-offset-bg' : ''}`,
-                )
-              }
+          {/* Au centre : le logo. */}
+          <Link to="/" aria-label={t('a11y.home')} onClick={onLogoClick} className="flex shrink-0 justify-self-center rounded-xl">
+            <BrandLogo spin={logoSpin} compact />
+          </Link>
+
+          {/* À droite : les pages du site (menu sous 1280 px). */}
+          <div className="flex items-center justify-self-end">
+            <nav aria-label={t('a11y.mainNav')} className="hidden xl:block">
+              <ul className="nav-links flex items-center gap-0.5">
+                {navItems.map((item) =>
+                  item.key === 'contact' ? null : (
+                    <li key={item.key}>
+                      <NavLink
+                        to={item.path}
+                        data-burst=""
+                        className={({ isActive }) =>
+                          `nav-link relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
+                            isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                          }`
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            <NavRoll label={t(`nav.${item.key}`)} />
+                            {/* Barre de pixels : se dessine au survol, pleine sur la page en cours. */}
+                            <span aria-hidden="true" className={`nav-bar ${isActive ? 'is-on' : ''}`} />
+                          </>
+                        )}
+                      </NavLink>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </nav>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong xl:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
+              onClick={() => setOpen((v) => !v)}
             >
-              <MailIcon className="size-[17px]" />
-              {t('nav.contact')}
-            </NavLink>
-          </span>
-          <span className="hidden sm:inline-flex">
-            <LanguageToggle />
-          </span>
-          <CartLink />
-          <ThemeToggle />
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
-
-        {/* À droite : les pages du site. */}
-        <nav aria-label={t('a11y.mainNav')} className="ml-auto hidden xl:block">
-          <ul className="-mr-3 flex items-center gap-0.5">
-            {navItems.map((item) =>
-              item.key === 'contact' ? null : (
-                <li key={item.key}>
-                  <NavLink
-                    to={item.path}
-                    data-burst=""
-                    className={({ isActive }) =>
-                      `nav-link relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
-                        isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <NavRoll label={t(`nav.${item.key}`)} />
-                        {/* Barre de pixels : se dessine au survol, pleine sur la page en cours. */}
-                        <span aria-hidden="true" className={`nav-bar ${isActive ? 'is-on' : ''}`} />
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-line-strong xl:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <CloseIcon /> : <MenuIcon />}
-        </button>
       </div>
 
       <MobileMenu open={open} onClose={close} toggleRef={toggleRef} />

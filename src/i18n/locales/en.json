@@ -53,6 +53,7 @@
     "featured": "Featured"
   },
   "footer": {
+    "backToTop": "Back to top",
     "ctaTitle": "A project, a collaboration or an idea?",
     "ctaText": "Send me a message from the Contact page.",
     "ctaButton": "Write a message",

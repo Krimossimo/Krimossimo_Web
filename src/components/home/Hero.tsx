@@ -11,7 +11,7 @@ export function Hero() {
 
   return (
     // Le premier écran contient le titre ET le bandeau défilant, visible dès l'arrivée.
-    <div ref={areaRef} className="story-hero relative isolate flex min-h-[calc(100svh-4.5rem-1px)] flex-col overflow-clip">
+    <div ref={areaRef} className="story-hero relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-clip">
       <PixelField areaRef={areaRef} />
 
       <section

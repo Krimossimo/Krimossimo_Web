@@ -18,7 +18,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className={pathname === '/' ? 'border-t border-line' : 'mt-24 border-t border-line sm:mt-32'}>
+    <footer className={`pb-20 ${pathname === '/' ? 'border-t border-line' : 'mt-24 border-t border-line sm:mt-32'}`}>
       <div className="mx-auto max-w-[76rem] px-4 sm:px-6 lg:px-8">
         {/* Appel au contact (l'accueil a déjà le formulaire juste au-dessus) */}
         {pathname !== '/' && (
