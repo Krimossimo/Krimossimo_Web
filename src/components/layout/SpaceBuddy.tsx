@@ -84,6 +84,9 @@ export function SpaceBuddy() {
   const [section, setSection] = useState<string | null>(null)
   const [atEnd, setAtEnd] = useState(false)
   const [launching, setLaunching] = useState(false)
+  // Grands déplacements animés : arrivée sur l'accueil, départ (ranger), retour (rappeler), retour à sa place.
+  const [motion, setMotion] = useState<'arrive' | 'leave' | 'return' | 'home' | null>(null)
+  const motionTimer = useRef(0)
   const [carried, setCarried] = useState(false)
   const [drop, setDrop] = useState<Drop | null>(null)
   const [bubbleOpen, setBubbleOpen] = useState(true)
@@ -104,7 +107,8 @@ export function SpaceBuddy() {
     customRef.current = custom
   }, [custom])
 
-  const key = launching ? 'launch' : carried ? 'carry' : drop ? drop.key : atEnd ? 'end' : (section ?? routeKey(pathname))
+  const motionKey = { arrive: 'arrive', leave: 'bye', return: 'back', home: 'home' } as const
+  const key = launching ? 'launch' : motion ? motionKey[motion] : carried ? 'carry' : drop ? drop.key : atEnd ? 'end' : (section ?? routeKey(pathname))
   const message = t(`buddy.say.${key}`, { name: drop?.name ?? '' })
 
   // Nouvelle partie de page : la bulle se rouvre et le texte s'écrit lettre par lettre.
@@ -220,7 +224,7 @@ export function SpaceBuddy() {
         }
         tx = Math.max(4, Math.min(vw - size - 4, tx))
         ty = Math.max(4, Math.min(vh - h - 4, ty))
-        const k = held ? 0.45 : 0.1
+        const k = held ? 0.45 : el.classList.contains('m-home') ? 0.05 : 0.1
         const px = x
         x = x < 0 ? tx : x + (tx - x) * k
         y = y < 0 ? ty : y + (ty - y) * k
@@ -275,30 +279,72 @@ export function SpaceBuddy() {
     return () => window.removeEventListener('pointermove', onMove)
   }, [hidden])
 
-  // « Retour en haut » : Kosmo annonce le décollage.
+  // « Retour en haut » : Kosmo décolle (réacteur à fond, traînée de pixels, salto) puis revient se poser.
   useEffect(() => {
     let timer = 0
+    let trail = 0
     const onLaunch = () => {
       setLaunching(true)
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => setLaunching(false), 1800)
+      window.clearInterval(trail)
+      let n = 0
+      trail = window.setInterval(() => {
+        const r = bodyRef.current?.getBoundingClientRect()
+        if (r) pixelBurst(r.left + r.width / 2, r.bottom - 4, 6, 26)
+        if (++n >= 9) window.clearInterval(trail)
+      }, 110)
+      timer = window.setTimeout(() => {
+        setLaunching(false)
+        setAnim((a) => ({ name: 'land', n: (a?.n ?? 0) + 1 }))
+      }, 1700)
     }
     window.addEventListener('krimossimo:launch', onLaunch)
     return () => {
       window.removeEventListener('krimossimo:launch', onLaunch)
       window.clearTimeout(timer)
+      window.clearInterval(trail)
     }
   }, [])
+
+  /** Joue un grand déplacement, puis l'atterrissage (et une action à la fin, si besoin). */
+  const play = useCallback((m: 'arrive' | 'leave' | 'return' | 'home', duration: number, then?: () => void) => {
+    window.clearTimeout(motionTimer.current)
+    setMotion(m)
+    motionTimer.current = window.setTimeout(() => {
+      setMotion(null)
+      if (then) then()
+      else setAnim((a) => ({ name: 'land', n: (a?.n ?? 0) + 1 }))
+    }, prefersReducedMotion() ? 0 : duration)
+  }, [])
+  useEffect(() => () => window.clearTimeout(motionTimer.current), [])
+
+  // Arrivée sur l'accueil : Kosmo surgit du fond de la galaxie et se pose.
+  useEffect(() => {
+    if (pathname === '/' && !hidden && !prefersReducedMotion()) play('arrive', 1450)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand on arrive sur la page
+  }, [pathname])
 
   const setStored = useCallback((off: boolean) => {
     setHidden(off)
     store.set(STORAGE, off ? 'off' : 'on')
   }, [])
 
+  /** Ranger : il fait au revoir de la main et s'envole hors de l'écran. */
+  const putAway = () => {
+    setBubbleOpen(true)
+    play('leave', 1150, () => setStored(true))
+  }
+  /** Rappeler : il revient en vol depuis le bord gauche. */
+  const callBack = () => {
+    setStored(false)
+    play('return', 1250)
+  }
+  /** Remettre à sa place : il y retourne en vol, en faisant une pirouette. */
   const resetPlace = () => {
     setCustom(null)
     setDrop(null)
     store.set(STORAGE_POS, null)
+    play('home', 1300)
   }
 
   /* ---------- Attraper et déplacer Kosmo (souris ou doigt) ---------- */
@@ -356,7 +402,7 @@ export function SpaceBuddy() {
     return (
       <button
         type="button"
-        onClick={() => setStored(false)}
+        onClick={callBack}
         className="buddy-tab fixed bottom-4 left-0 z-30 inline-flex h-11 items-center gap-2 rounded-r-full border border-l-0 border-line bg-raised/90 pl-2 pr-3.5 font-nav text-[0.85rem] font-medium text-ink shadow-lift backdrop-blur-md transition-colors hover:border-blue"
       >
         <BuddyFace />
@@ -366,7 +412,7 @@ export function SpaceBuddy() {
   }
 
   return (
-    <div ref={rootRef} className={`buddy ${launching ? 'is-launching' : ''} ${carried ? 'is-carried' : ''}`}>
+    <div ref={rootRef} className={`buddy ${launching ? 'is-launching' : ''} ${carried ? 'is-carried' : ''} ${motion ? `m-${motion}` : ''}`}>
       <div className="buddy-float">
         <div ref={bodyRef} key={anim?.n ?? 0} className={`buddy-body ${anim ? `buddy-${anim.name}` : ''}`}>
           <button
@@ -414,7 +460,7 @@ export function SpaceBuddy() {
           )}
           <button
             type="button"
-            onClick={() => setStored(true)}
+            onClick={putAway}
             tabIndex={bubbleOpen ? 0 : -1}
             className="rounded-md font-nav text-[0.75rem] font-medium text-muted transition-colors hover:text-ink"
           >

@@ -6,6 +6,7 @@ import { Footer } from './Footer'
 import { BackToTop } from './BackToTop'
 import { GalaxyBackground } from './GalaxyBackground'
 import { SpaceBuddy } from './SpaceBuddy'
+import { PageWarp } from './PageWarp'
 import { GameProvider } from '../../game/GameProvider'
 import { AchievementToasts } from '../game/AchievementToasts'
 import { useMotionEffects } from '../../motion/useMotionEffects'
@@ -50,6 +51,7 @@ export function Layout() {
       <SpaceBuddy />
       <BackToTop />
       <AchievementToasts />
+      <PageWarp />
     </GameProvider>
   )
 }

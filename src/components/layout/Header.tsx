@@ -80,7 +80,7 @@ export function Header() {
                 className={({ isActive }) =>
                   buttonClass(
                     'primary',
-                    `px-4 font-nav text-[0.95rem] font-semibold ${isActive ? 'ring-2 ring-blue ring-offset-2 ring-offset-bg' : ''}`,
+                    `btn-logo px-4 font-nav text-[0.95rem] font-semibold ${isActive ? 'ring-2 ring-[#4a46e0] ring-offset-2 ring-offset-bg' : ''}`,
                   )
                 }
               >

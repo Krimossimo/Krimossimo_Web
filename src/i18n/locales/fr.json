@@ -943,7 +943,11 @@
       "drop.text": "Je lis par-dessus ton épaule… intéressant !",
       "drop.marquee": "Ça défile vite ici, j’ai le tournis !",
       "drop.edge": "Je suis tout au bord… attention, je risque de tomber !",
-      "drop.section": "Bien installé dans « {{name}} » !"
+      "drop.section": "Bien installé dans « {{name}} » !",
+      "arrive": "J’arriiiive !",
+      "bye": "À plus tard ! Rappelle-moi quand tu veux.",
+      "back": "Me revoilà ! Tu m’as manqué ?",
+      "home": "Je retourne à ma place, attention !"
     },
     "reset": "Remettre à sa place"
   }

@@ -943,7 +943,11 @@
       "drop.text": "Reading over your shoulder… interesting!",
       "drop.marquee": "Things scroll fast here, I’m getting dizzy!",
       "drop.edge": "I’m right on the edge… careful, I might fall!",
-      "drop.section": "Comfy in “{{name}}”!"
+      "drop.section": "Comfy in “{{name}}”!",
+      "arrive": "Here I cooome!",
+      "bye": "See you later! Call me back anytime.",
+      "back": "I’m back! Did you miss me?",
+      "home": "Heading back to my spot, watch out!"
     },
     "reset": "Put back in place"
   }
