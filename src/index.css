@@ -1272,11 +1272,6 @@
     .story-hero {
       view-timeline: --hero block;
     }
-    .story-hero .hero-pill {
-      animation: k-hero-pill linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 35%;
-    }
     .story-hero .hero-title {
       animation: k-hero-title linear both;
       animation-timeline: --hero;
@@ -1341,12 +1336,6 @@
 @keyframes k-amb-scroll {
   to {
     transform: translateY(-70vh);
-  }
-}
-@keyframes k-hero-pill {
-  to {
-    opacity: 0;
-    transform: translateY(-50px);
   }
 }
 @keyframes k-hero-title {
