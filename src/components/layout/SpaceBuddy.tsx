@@ -445,27 +445,41 @@ export function SpaceBuddy() {
             </svg>
           </span>
         )}
-        <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-2">
-          {custom ? (
+        <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-1.5">
+          <span className="font-nav text-[0.75rem] font-semibold text-blue">Kosmo</span>
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={resetPlace}
+              disabled={!custom}
               tabIndex={bubbleOpen ? 0 : -1}
-              className="rounded-md font-nav text-[0.75rem] font-semibold text-blue transition-colors hover:text-ink"
+              aria-label={t('buddy.reset')}
+              title={t('buddy.reset')}
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-35"
             >
-              {t('buddy.reset')}
+              {/* Viseur : retour à l'emplacement d'origine. */}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
             </button>
-          ) : (
-            <span className="font-nav text-[0.75rem] font-semibold text-blue">Kosmo</span>
-          )}
-          <button
-            type="button"
-            onClick={putAway}
-            tabIndex={bubbleOpen ? 0 : -1}
-            className="rounded-md font-nav text-[0.75rem] font-medium text-muted transition-colors hover:text-ink"
-          >
-            {t('buddy.hide')}
-          </button>
+            <button
+              type="button"
+              onClick={putAway}
+              tabIndex={bubbleOpen ? 0 : -1}
+              aria-label={t('buddy.hide')}
+              title={t('buddy.hide')}
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:text-ink"
+            >
+              {/* Œil barré : ranger Kosmo. */}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="2.8" />
+                <path d="M4 4l16 16" />
+              </svg>
+            </button>
+          </div>
         </div>
         <button
           type="button"

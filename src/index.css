@@ -369,22 +369,35 @@
   }
 }
 
-/* Entrée de page à chaque navigation. */
+/* Transition entre les pages : fondu discret, le fond galaxie reste toujours visible. */
 .page-enter {
-  animation: k-page 420ms var(--ease-snap) backwards;
+  animation: k-page 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes k-page {
   from {
     opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  60% {
-    opacity: 1;
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 -100vh 0);
+    transform: none;
   }
+}
+/* Sortie : posée par PageTransition.tsx sur <html> le temps de 220 ms avant de changer de page. */
+html[data-page='leaving'] .page-enter {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity 220ms ease-in,
+    transform 220ms ease-in;
+}
+/* Le fond s'éclaircit à peine pendant le changement de page. */
+.k-ambient {
+  transition: filter 500ms ease;
+}
+html[data-page='leaving'] .k-ambient {
+  filter: brightness(1.2) saturate(1.1);
+  transition-duration: 220ms;
 }
 
 /* Pixels du pixel-mark qui s'assemblent un par un. */
@@ -1209,109 +1222,6 @@
 @keyframes k-point {
   50% {
     transform: translate(3px, 3px);
-  }
-}
-
-/* ------------------------------------------------------------------
-   Transition entre les pages : portail « hyperespace » aux couleurs du logo.
-   ------------------------------------------------------------------ */
-.warp {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow: hidden;
-  pointer-events: none;
-  visibility: hidden;
-  background: radial-gradient(circle at var(--wx, 50%) var(--wy, 50%), #3a36d0 0%, #1b1a68 32%, #07071a 72%);
-}
-/* Traînées d'étoiles qui filent vers l'extérieur. */
-.warp::before {
-  content: '';
-  position: absolute;
-  inset: -60%;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 3.2deg, rgb(190 200 255 / 0.4) 3.2deg 3.5deg, transparent 3.5deg 7deg);
-  -webkit-mask-image: radial-gradient(circle, transparent 10%, #000 55%);
-  mask-image: radial-gradient(circle, transparent 10%, #000 55%);
-}
-.warp-logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin: -2.25rem 0 0 -2.25rem;
-  border-radius: 1.1rem;
-  box-shadow: 0 0 0 1px rgb(150 146 255 / 0.4), 0 0 60px 10px rgb(74 70 224 / 0.55);
-  opacity: 0;
-}
-.warp-cover {
-  visibility: visible;
-  pointer-events: auto;
-  animation: k-warp-open 380ms cubic-bezier(0.7, 0, 0.84, 0) both;
-}
-.warp-cover::before {
-  animation: k-warp-streak 380ms linear both;
-}
-.warp-cover .warp-logo {
-  animation: k-warp-logo 380ms var(--ease-snap) 120ms both;
-}
-.warp-reveal {
-  visibility: visible;
-  animation: k-warp-close 700ms cubic-bezier(0.65, 0, 0.35, 1) 90ms both;
-}
-.warp-reveal::before {
-  animation: k-warp-streak-out 700ms ease-out 90ms both;
-}
-.warp-reveal .warp-logo {
-  opacity: 1;
-  animation: k-warp-logo-out 420ms cubic-bezier(0.5, 0, 0.75, 0) 220ms both;
-}
-@keyframes k-warp-open {
-  from {
-    clip-path: circle(0% at var(--wx, 50%) var(--wy, 50%));
-  }
-  to {
-    clip-path: circle(150% at var(--wx, 50%) var(--wy, 50%));
-  }
-}
-@keyframes k-warp-close {
-  from {
-    clip-path: circle(150% at 50% 50%);
-  }
-  to {
-    clip-path: circle(0% at 50% 50%);
-  }
-}
-@keyframes k-warp-streak {
-  from {
-    transform: scale(0.5) rotate(-8deg);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1.2) rotate(0deg);
-    opacity: 1;
-  }
-}
-@keyframes k-warp-streak-out {
-  to {
-    transform: scale(2.4) rotate(6deg);
-    opacity: 0;
-  }
-}
-@keyframes k-warp-logo {
-  from {
-    opacity: 0;
-    transform: scale(0.4) rotate(-20deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes k-warp-logo-out {
-  to {
-    opacity: 0;
-    transform: scale(0.2) rotate(30deg);
   }
 }
 
