@@ -142,7 +142,7 @@ function PersonalProjects({ projects }: { projects: Project[] }) {
   const { t } = useTranslation()
   const [first, ...others] = projects
   return (
-    <section aria-labelledby="personal-projects-title" className="mt-12">
+    <section aria-labelledby="personal-projects-title" data-say="projects.personal" className="mt-12">
       <div data-reveal>
         <h2 id="personal-projects-title" className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.035em]">
           {t('projectsPage.personalTitle')}
@@ -169,7 +169,7 @@ function PersonalProjects({ projects }: { projects: Project[] }) {
 function ClientProjects({ projects, separated }: { projects: Project[]; separated: boolean }) {
   const { t } = useTranslation()
   return (
-    <section aria-labelledby="client-projects-title" className={separated ? 'mt-20 border-t border-line pt-12' : 'mt-12'}>
+    <section aria-labelledby="client-projects-title" data-say="projects.client" className={separated ? 'mt-20 border-t border-line pt-12' : 'mt-12'}>
       <div data-reveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="client-projects-title" className="font-sans text-[1.3rem] font-semibold tracking-[-0.02em]">
@@ -206,7 +206,7 @@ function GamesSection() {
   if (state.status !== 'ready' || state.data.length === 0) return null
 
   return (
-    <section ref={ref} id="games" aria-labelledby="games-title" className="mt-20">
+    <section ref={ref} id="games" aria-labelledby="games-title" data-say="projects.games" className="mt-20">
       <div data-reveal>
         <h2 id="games-title" className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.035em]">
           {t('projectsPage.gamesTitle')}

@@ -11,6 +11,7 @@ export function ContactSection() {
       id="contact"
       aria-labelledby="home-contact-title"
       data-glow="on-blue"
+      data-say="home.contact"
       className="story-band isolate overflow-clip bg-blue-fill py-20 text-on-blue sm:py-28"
     >
       <div className="mx-auto grid max-w-[76rem] gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:px-8">

@@ -7,15 +7,14 @@
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="description" content="Krimossimo — développeur web et créateur de contenu gaming. Projets, boutique, jeux vidéo et activités." />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#04040d" />
     <title>Krimossimo</title>
     <script>
       // Applique le thème avant le premier rendu pour éviter un flash de couleur.
       ;(function () {
         try {
           var stored = localStorage.getItem('krimossimo-theme')
-          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          var dark = stored ? stored === 'dark' : true
           var root = document.documentElement
           root.classList.toggle('dark', dark)
           root.style.colorScheme = dark ? 'dark' : 'light'

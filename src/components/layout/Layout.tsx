@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { BackToTop } from './BackToTop'
+import { GalaxyBackground } from './GalaxyBackground'
+import { SpaceBuddy } from './SpaceBuddy'
 import { GameProvider } from '../../game/GameProvider'
 import { AchievementToasts } from '../game/AchievementToasts'
 import { useMotionEffects } from '../../motion/useMotionEffects'
@@ -20,13 +22,14 @@ export function Layout() {
 
   return (
     <GameProvider>
-      {/* Lumières d'ambiance (bleu, indigo, ciel) derrière toutes les pages. */}
+      {/* Fond galaxie : nébuleuses floues + galaxie spirale et étoiles animées. */}
       <div aria-hidden="true" className="k-ambient">
         <div className="k-ambient-inner">
           <span />
           <span />
           <span />
         </div>
+        <GalaxyBackground />
       </div>
       <div className="flex min-h-dvh flex-col">
         <a
@@ -44,6 +47,7 @@ export function Layout() {
         </main>
         <Footer />
       </div>
+      <SpaceBuddy />
       <BackToTop />
       <AchievementToasts />
     </GameProvider>

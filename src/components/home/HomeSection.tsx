@@ -7,8 +7,8 @@ export type SectionTone = 'bg' | 'surface' | 'tint'
 
 const tones: Record<SectionTone, string> = {
   bg: 'bg-transparent',
-  surface: 'bg-surface/60',
-  tint: 'bg-blue-tint/60',
+  surface: 'bg-surface/40',
+  tint: 'bg-blue-tint/40',
 }
 
 type Props = {
@@ -24,7 +24,7 @@ type Props = {
 /** Section de l'accueil : bande de couleur pleine largeur, titre, introduction, lien vers la page complète. */
 export function HomeSection({ id, tone, title, lead, more, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} data-glow className={`story-band isolate overflow-clip ${tones[tone]} py-20 sm:py-28`}>
+    <section id={id} aria-labelledby={`${id}-title`} data-glow data-say={`home.${id}`} className={`story-band isolate overflow-clip ${tones[tone]} py-20 sm:py-28`}>
       <div className="mx-auto max-w-[76rem] px-4 sm:px-6 lg:px-8">
         <div data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

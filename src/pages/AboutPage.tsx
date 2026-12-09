@@ -51,7 +51,7 @@ export default function AboutPage() {
       </div>
 
       {/* Ce que je fais */}
-      <section aria-labelledby="roles-title" className="mt-20 sm:mt-28">
+      <section aria-labelledby="roles-title" data-say="about.roles" className="mt-20 sm:mt-28">
         <h2 id="roles-title" data-reveal className="text-[clamp(1.6rem,3.2vw,2.3rem)] font-semibold tracking-[-0.035em]">
           {t('about.rolesTitle')}
         </h2>

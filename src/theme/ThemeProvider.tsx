@@ -3,6 +3,8 @@ import { ThemeContext, type Theme } from './theme-context'
 
 const STORAGE_KEY = 'krimossimo-theme'
 
+// Le site s'ouvre en mode sombre (fond galaxie) ; le choix du visiteur est ensuite retenu.
+
 function readStored(): Theme | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY)
@@ -12,10 +14,6 @@ function readStored(): Theme | null {
   }
 }
 
-function systemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
 function apply(theme: Theme) {
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
@@ -23,21 +21,11 @@ function apply(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => readStored() ?? systemTheme())
+  const [theme, setTheme] = useState<Theme>(() => readStored() ?? 'dark')
 
   useEffect(() => {
     apply(theme)
   }, [theme])
-
-  // Suit le réglage du système tant que le visiteur n'a pas choisi lui-même.
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => {
-      if (!readStored()) setTheme(media.matches ? 'dark' : 'light')
-    }
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
 
   const toggleTheme = useCallback(() => {
     setTheme((current) => {

@@ -12,7 +12,7 @@ const chapters = [
 ] as const
 
 /**
- * Sommaire du parcours, collé à gauche sur les grands écrans :
+ * Sommaire du parcours, collé à droite sur les grands écrans :
  * le chapitre en cours s'allume et le trait se remplit au fil de la lecture.
  * Invisible sur le premier écran, il apparaît dès le premier chapitre.
  */
@@ -53,12 +53,12 @@ export function StoryRail() {
   return (
     <nav
       aria-label={t('home.chapters')}
-      className={`fixed left-6 top-1/2 z-30 hidden -translate-y-1/2 transition-[opacity,transform] duration-500 min-[1440px]:block ${
-        active ? 'opacity-100' : 'pointer-events-none -translate-x-3 opacity-0'
+      className={`fixed right-6 top-1/2 z-30 hidden -translate-y-1/2 transition-[opacity,transform] duration-500 min-[1440px]:block ${
+        active ? 'opacity-100' : 'pointer-events-none translate-x-3 opacity-0'
       }`}
     >
       {/* Trait de progression : se remplit jusqu'au chapitre en cours. */}
-      <span aria-hidden="true" className="absolute bottom-[0.55rem] left-[5px] top-[0.55rem] w-px bg-line-strong">
+      <span aria-hidden="true" className="absolute bottom-[0.55rem] right-[5px] top-[0.55rem] w-px bg-line-strong">
         <span
           className="absolute inset-x-0 top-0 h-full origin-top bg-blue transition-transform duration-500 ease-out"
           style={{ transform: `scaleY(${Math.max(index, 0) / (chapters.length - 1)})` }}
@@ -74,7 +74,7 @@ export function StoryRail() {
                 href={`#${c.id}`}
                 onClick={(e) => go(e, c.id)}
                 aria-current={on ? 'location' : undefined}
-                className="group flex items-center gap-3 rounded-md py-0.5 pr-2 font-nav text-[0.82rem] font-medium"
+                className="group flex flex-row-reverse items-center gap-3 rounded-md py-0.5 pl-2 font-nav text-[0.82rem] font-medium"
               >
                 <span
                   aria-hidden="true"
@@ -88,7 +88,7 @@ export function StoryRail() {
                 />
                 <span
                   className={`whitespace-nowrap transition-[opacity,transform,color] duration-300 ${
-                    on ? 'text-ink' : 'text-muted opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
+                    on ? 'text-ink' : 'text-muted opacity-0 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
                   }`}
                 >
                   {t(c.label)}

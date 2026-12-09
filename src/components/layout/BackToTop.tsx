@@ -76,6 +76,8 @@ export function BackToTop() {
     const r = e.currentTarget.getBoundingClientRect()
     pixelBurst(r.left + r.width / 2, r.bottom - 6, 20, 56)
     setLaunch((n) => n + 1)
+    // Kosmo (la mascotte) annonce le décollage.
+    window.dispatchEvent(new Event('krimossimo:launch'))
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(scrollToTop, prefersReducedMotion() ? 0 : 180)
     // Clavier : le focus revient au début du contenu.

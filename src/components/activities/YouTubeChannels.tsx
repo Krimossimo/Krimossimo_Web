@@ -72,7 +72,7 @@ function ChannelSection({ channel, result }: { channel: (typeof youtubeChannels)
   const { t } = useTranslation()
   const titleId = `channel-${channel.key}`
   return (
-    <section aria-labelledby={titleId} data-channel={channel.key}>
+    <section aria-labelledby={titleId} data-channel={channel.key} data-say="activities.channel">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id={titleId} className="flex items-center gap-2.5 text-[1.5rem] font-semibold tracking-[-0.02em]">

@@ -34,15 +34,15 @@
    Jetons de couleur — mode sombre (conçu séparément, fond noir vrai)
    ------------------------------------------------------------------ */
 .dark {
-  --k-bg: #000000;
-  /* Surfaces légèrement bleu nuit, comme les tons sombres du logo. */
-  --k-surface: #0a0e18;
-  --k-raised: #0e1422;
+  /* Noir spatial, très légèrement bleu-violet (direction « galaxie »). */
+  --k-bg: #04040d;
+  --k-surface: #0b0c1f;
+  --k-raised: #10122a;
   --k-ink: #ffffff;
   --k-ink-soft: #c8cedb;
   --k-muted: #939bad;
-  --k-line: #1a2133;
-  --k-line-strong: #29324a;
+  --k-line: #1c1f3e;
+  --k-line-strong: #2d3260;
   --k-blue: #5b8cff;
   --k-blue-hover: #86aaff;
   --k-blue-tint: #0a1838;
@@ -701,13 +701,13 @@
    ------------------------------------------------------------------ */
 :root {
   --k-amb-1: rgb(23 72 208 / 0.26);
-  --k-amb-2: rgb(91 76 230 / 0.2);
-  --k-amb-3: rgb(14 165 233 / 0.2);
+  --k-amb-2: rgb(124 58 237 / 0.22);
+  --k-amb-3: rgb(219 39 160 / 0.14);
 }
 .dark {
-  --k-amb-1: rgb(43 92 230 / 0.36);
-  --k-amb-2: rgb(96 70 235 / 0.28);
-  --k-amb-3: rgb(14 140 220 / 0.2);
+  --k-amb-1: rgb(43 92 230 / 0.34);
+  --k-amb-2: rgb(124 58 237 / 0.3);
+  --k-amb-3: rgb(217 70 239 / 0.16);
 }
 .k-ambient {
   position: fixed;
@@ -875,6 +875,326 @@
 }
 
 /* ------------------------------------------------------------------
+   Kosmo, la mascotte : flotte en bas à gauche (mobile) ou descend le long
+   de la page (grand écran). Yeux qui suivent la souris, clignements,
+   réacteur qui s'emballe quand on défile vite, bulle qui s'écrit.
+   ------------------------------------------------------------------ */
+.buddy {
+  --buddy-size: 58px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 41;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 200ms ease;
+}
+@media (min-width: 1024px) {
+  .buddy {
+    --buddy-size: 78px;
+  }
+}
+.buddy[data-menu='1'] {
+  opacity: 0;
+  visibility: hidden;
+}
+.buddy-float,
+.buddy-bubble.is-open {
+  pointer-events: auto;
+}
+.buddy-svg {
+  display: block;
+  width: var(--buddy-size);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 16px rgb(10 16 70 / 0.35));
+}
+.buddy-float {
+  animation: k-buddy-float 3.4s ease-in-out infinite;
+}
+@keyframes k-buddy-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.buddy-body {
+  transform: rotate(var(--buddy-tilt, 0deg));
+  transition: transform 220ms ease-out;
+}
+.buddy-hop {
+  animation: k-buddy-hop 560ms var(--ease-snap);
+}
+@keyframes k-buddy-hop {
+  30% {
+    transform: translateY(-16px) rotate(-10deg) scale(1.06);
+  }
+  65% {
+    transform: translateY(2px) rotate(3deg);
+  }
+}
+.buddy-eyes {
+  transition: transform 140ms ease-out;
+}
+.buddy-blink {
+  transform-origin: 50px 45px;
+  animation: k-blink 4.6s infinite;
+}
+@keyframes k-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+.buddy-led {
+  animation: k-led 1.6s steps(1) infinite;
+}
+@keyframes k-led {
+  50% {
+    opacity: 0.35;
+  }
+}
+.buddy-flame {
+  transform-origin: 50px 100px;
+  transform: scaleY(var(--flame, 1));
+  transition: transform 160ms ease-out;
+}
+.buddy-flame path {
+  transform-origin: 50px 100px;
+  animation: k-flicker 0.16s ease-in-out infinite alternate;
+}
+@keyframes k-flicker {
+  to {
+    transform: scaleY(0.78);
+    opacity: 0.8;
+  }
+}
+.buddy:has(.buddy-bubble.is-open) .buddy-arm-r {
+  transform-origin: 72px 78px;
+  animation: k-wave 0.9s ease-in-out 2;
+}
+@keyframes k-wave {
+  25%,
+  75% {
+    transform: rotate(-35deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+.buddy.is-launching .buddy-flame {
+  transform: scaleY(2.6);
+}
+.buddy.is-launching .buddy-body {
+  animation: k-buddy-shake 0.12s linear infinite;
+}
+@keyframes k-buddy-shake {
+  25% {
+    transform: translate(-1px, 1px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(1px, -1px) rotate(2deg);
+  }
+}
+
+/* Bulle : au-dessus ou en dessous de Kosmo sur mobile, à côté sur grand écran,
+   toujours du côté où il reste de la place (calculé en JS : data-side, data-v). */
+.buddy-bubble {
+  position: absolute;
+  left: var(--bub-x, 0px);
+  width: min(16rem, calc(100vw - 2rem));
+  padding: 0.7rem 0.85rem 0.55rem;
+  border: 1px solid var(--k-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--k-raised) 92%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--k-shadow);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 250ms ease,
+    transform 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.buddy-bubble.is-open {
+  opacity: 1;
+  transform: none;
+}
+.buddy-bubble::before {
+  content: '';
+  position: absolute;
+  left: var(--tail-x, 1.3rem);
+  width: 11px;
+  height: 11px;
+  background: var(--k-raised);
+  transform: rotate(45deg);
+}
+.buddy[data-v='bottom'] .buddy-bubble {
+  bottom: calc(100% + 0.6rem);
+  transform-origin: var(--tail-x, 1.5rem) 100%;
+}
+.buddy[data-v='bottom'] .buddy-bubble::before {
+  bottom: -6px;
+  border-right: 1px solid var(--k-line);
+  border-bottom: 1px solid var(--k-line);
+}
+.buddy[data-v='top'] .buddy-bubble {
+  top: calc(100% + 0.6rem);
+  transform-origin: var(--tail-x, 1.5rem) 0;
+}
+.buddy[data-v='top'] .buddy-bubble::before {
+  top: -6px;
+  border-left: 1px solid var(--k-line);
+  border-top: 1px solid var(--k-line);
+}
+@media (min-width: 640px) {
+  .buddy[data-side='right'] .buddy-bubble {
+    left: calc(100% + 0.6rem);
+    right: auto;
+  }
+  .buddy[data-side='left'] .buddy-bubble {
+    left: auto;
+    right: calc(100% + 0.6rem);
+  }
+  .buddy[data-v='top'] .buddy-bubble {
+    top: 0.75rem;
+    bottom: auto;
+  }
+  .buddy[data-v='bottom'] .buddy-bubble {
+    top: auto;
+    bottom: 0.75rem;
+  }
+  .buddy-bubble::before,
+  .buddy[data-v] .buddy-bubble::before {
+    border: 0;
+  }
+  .buddy[data-v='top'] .buddy-bubble::before {
+    top: 1.3rem;
+    bottom: auto;
+  }
+  .buddy[data-v='bottom'] .buddy-bubble::before {
+    top: auto;
+    bottom: 1.3rem;
+  }
+  .buddy[data-side='right'] .buddy-bubble::before {
+    left: -6px;
+    right: auto;
+    border-left: 1px solid var(--k-line);
+    border-bottom: 1px solid var(--k-line);
+  }
+  .buddy[data-side='left'] .buddy-bubble::before {
+    left: auto;
+    right: -6px;
+    border-right: 1px solid var(--k-line);
+    border-top: 1px solid var(--k-line);
+  }
+  .buddy[data-side='right'] .buddy-bubble {
+    transform-origin: 0 50%;
+  }
+  .buddy[data-side='left'] .buddy-bubble {
+    transform-origin: 100% 50%;
+  }
+}
+
+/* Kosmo porté : il se balance, lève les bras, ouvre grand les yeux, coupe le réacteur. */
+.buddy-grab {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.buddy.is-carried .buddy-grab {
+  cursor: grabbing;
+}
+.buddy.is-carried .buddy-float {
+  animation: none;
+}
+.buddy.is-carried .buddy-body {
+  transform: rotate(var(--buddy-tilt, 0deg)) scale(1.1);
+  transition: transform 90ms linear;
+}
+.buddy.is-carried .buddy-svg {
+  transform-origin: 50% 4%;
+  animation: k-dangle 0.7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 28px 22px rgb(10 16 70 / 0.4));
+}
+@keyframes k-dangle {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.buddy.is-carried .buddy-flame {
+  transform: scaleY(0.2);
+}
+.buddy-arm-l,
+.buddy-arm-r {
+  transition: transform 200ms var(--ease-snap);
+}
+.buddy.is-carried .buddy-arm-l {
+  transform-origin: 28px 78px;
+  transform: rotate(55deg);
+}
+.buddy.is-carried:has(.buddy-bubble) .buddy-arm-r {
+  transform-origin: 72px 78px;
+  transform: rotate(-55deg);
+  animation: none;
+}
+.buddy-mouth-o {
+  opacity: 0;
+}
+.buddy.is-carried .buddy-mouth-o {
+  opacity: 1;
+}
+.buddy.is-carried .buddy-mouth {
+  opacity: 0;
+}
+.buddy.is-carried .buddy-blink {
+  animation: none;
+  transform: scale(1.18);
+}
+/* Posé : petit écrasement à l'atterrissage. */
+.buddy-land {
+  transform-origin: 50% 100%;
+  animation: k-buddy-land 560ms var(--ease-snap);
+}
+@keyframes k-buddy-land {
+  0% {
+    transform: translateY(-14px);
+  }
+  35% {
+    transform: translateY(3px) scale(1.14, 0.84);
+  }
+  65% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: none;
+  }
+}
+.buddy-caret {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.9em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background: var(--k-blue);
+  border-radius: 1px;
+}
+.buddy-point svg {
+  animation: k-point 1s ease-in-out infinite;
+}
+@keyframes k-point {
+  50% {
+    transform: translate(3px, 3px);
+  }
+}
+
+/* ------------------------------------------------------------------
    Liens de la navigation : les lettres roulent une à une vers leur copie
    bleue, et une barre de pixels se dessine en 6 paliers.
    ------------------------------------------------------------------ */
@@ -968,11 +1288,16 @@
       animation-range: exit 0% exit 55%;
     }
 
-    /* Chaque bande s'ouvre comme une carte qui prend toute la largeur. */
+    /* Chaque bande s'ouvre comme une carte en arrivant, et se referme en partant. */
     .home-story .story-band {
-      animation: k-band linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
+      /* Deux animations : l'entrée (ouverture), puis la sortie (fermeture) qui prend le relais. */
+      animation:
+        k-band-in linear both,
+        k-band-out linear forwards;
+      animation-timeline: view(block 4.5rem 0px), view(block 4.5rem 0px);
+      animation-range:
+        entry 0% entry 75%,
+        exit 65% exit 100%;
     }
     /* Les titres de section se dévoilent de gauche à droite en montant. */
     .home-story .story-band h2 {
@@ -980,18 +1305,36 @@
       animation-timeline: view();
       animation-range: entry 30% cover 32%;
     }
-    /* Les blocs remplacent l'apparition classique par une montée liée au défilement. */
-    .home-story [data-reveal]:not(#_) {
+    /* Toutes les pages : chaque bloc monte en arrivant, puis s'efface (flou, recul)
+       en passant sous la barre de navigation (inset de 5,5rem en haut). */
+    main [data-reveal]:not(#_) {
       clip-path: none;
       transition: none;
-      animation: k-sd-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation:
+        k-sd-in linear both,
+        k-sd-out linear forwards;
+      animation-timeline: view(block 5.5rem 0px), view(block 5.5rem 0px);
+      animation-range:
+        entry 0% cover 28%,
+        exit 0% exit 100%;
     }
-    /* Les cartes basculent en place, en cascade (--i). */
-    .home-story li[data-reveal]:not(#_) {
-      animation-name: k-sd-card;
-      animation-range: entry calc(var(--i, 0) * 6%) cover calc(28% + var(--i, 0) * 6%);
+    /* Les cartes basculent en place et repartent en basculant vers l'arrière. */
+    main li[data-reveal]:not(#_) {
+      animation-name: k-sd-card-in, k-sd-card-out;
+    }
+
+    /* Projets à la une : chaque carte arrive en basculant… */
+    .project-stack-enter {
+      animation: k-stack-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    /* …puis recule sous la suivante (plus petite, plus sombre). */
+    .project-stack-card {
+      transform-origin: 50% 0;
+      animation: k-stack-out linear both;
+      animation-timeline: --stack;
+      animation-range: exit-crossing calc((var(--i) - 1) / var(--n) * 100%) exit-crossing calc(var(--i) / var(--n) * 100%);
     }
   }
 }
@@ -1019,12 +1362,20 @@
     transform: translateY(-30px);
   }
 }
-@keyframes k-band {
+@keyframes k-band-in {
   from {
     clip-path: inset(0 6% 0 6% round 3rem 3rem 0 0);
   }
   to {
     clip-path: inset(0 0 0 0 round 0);
+  }
+}
+@keyframes k-band-out {
+  from {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  to {
+    clip-path: inset(0 6% 0 6% round 0 0 3rem 3rem);
   }
 }
 @keyframes k-sd-wipe {
@@ -1037,17 +1388,31 @@
     transform: none;
   }
 }
-@keyframes k-sd-rise {
+@keyframes k-sd-in {
   from {
     opacity: 0;
-    transform: translateY(70px);
+    transform: translateY(70px) scale(0.97);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
-@keyframes k-sd-card {
+@keyframes k-sd-out {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.95);
+    filter: blur(6px);
+  }
+}
+@keyframes k-sd-card-in {
   from {
     opacity: 0;
     transform: perspective(1000px) translateY(110px) rotateX(22deg) scale(0.92);
@@ -1059,6 +1424,51 @@
     opacity: 1;
     transform: none;
   }
+}
+@keyframes k-sd-card-out {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1000px) translateY(-30px) rotateX(-24deg) scale(0.9);
+    filter: blur(4px);
+  }
+}
+@keyframes k-stack-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(140px) rotateX(20deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes k-stack-out {
+  to {
+    transform: translateY(calc((var(--n) - var(--i)) * -0.5rem)) scale(calc(1 - (var(--n) - var(--i)) * 0.06));
+    filter: brightness(calc(1 - (var(--n) - var(--i)) * 0.2)) saturate(0.8);
+  }
+}
+
+/* Pile de cartes : chaque carte se colle en haut, légèrement décalée de la précédente. */
+.project-stack {
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: calc(var(--n) * 1rem);
+  view-timeline: --stack block;
+}
+.project-stack-item {
+  position: sticky;
+  top: calc(5.75rem + (var(--i) - 1) * 1.1rem);
+}
+.project-stack-card > a {
+  box-shadow:
+    0 -12px 40px -24px rgb(4 6 30 / 0.5),
+    var(--k-shadow);
 }
 
 /* Unique séquence d'entrée : les deux lignes du titre principal. */
@@ -1139,7 +1549,13 @@
   .scroll-drift,
   .scroll-drift-slow,
   .k-ambient-inner > span,
-  .back-top-arrow {
+  .back-top-arrow,
+  .buddy-float,
+  .buddy-flame path,
+  .buddy-led,
+  .buddy-point svg,
+  .buddy.is-launching .buddy-body,
+  .buddy.is-carried .buddy-svg {
     animation: none !important;
   }
   .marquee {
