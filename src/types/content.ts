@@ -98,6 +98,19 @@ export type Project = ContentBase & {
 export const offerAvailabilities = ['available', 'out_of_stock', 'unavailable'] as const
 export type OfferAvailability = (typeof offerAvailabilities)[number]
 
+/**
+ * Formule de vente d'un logiciel :
+ * - one_time     : prix unique (fixe, « à partir de » ou sur devis) — comportement historique ;
+ * - free         : gratuit ;
+ * - premium      : premium, avec abonnement ;
+ * - free_premium : version gratuite ET version premium (abonnement) pour le même produit.
+ */
+export const offerPricings = ['one_time', 'free', 'premium', 'free_premium'] as const
+export type OfferPricing = (typeof offerPricings)[number]
+
+export const subscriptionPeriods = ['month', 'year'] as const
+export type SubscriptionPeriod = (typeof subscriptionPeriods)[number]
+
 export const contactSubjects = ['website', 'software', 'promotion', 'other'] as const
 export type ContactSubject = (typeof contactSubjects)[number]
 
@@ -123,7 +136,23 @@ export type Offer = ContentBase & {
   conditions?: Translatable
   /** Sujet présélectionné dans le formulaire de contact. */
   contactSubject: ContactSubject
+  /** Formule de vente (absent = prix unique). Hors prix unique, `price` vaut toujours null. */
+  pricing?: OfferPricing
+  /** Prix de l'abonnement premium, par période ; null = sur demande. Indicatif, jamais encaissé en ligne. */
+  premiumPrice?: number | null
+  premiumPeriod?: SubscriptionPeriod
+  /** Avantages de la version premium, un par ligne. */
+  premiumPerks?: Translatable
+  /** Lien de téléchargement ou d'accès à la version gratuite (facultatif). */
+  freeUrl?: string
 }
+
+/** Formule de vente effective (prix unique par défaut). */
+export function pricingOf(offer: Pick<Offer, 'pricing'>): OfferPricing {
+  return offer.pricing ?? 'one_time'
+}
+export const hasFreePlan = (offer: Pick<Offer, 'pricing'>) => offer.pricing === 'free' || offer.pricing === 'free_premium'
+export const hasPremiumPlan = (offer: Pick<Offer, 'pricing'>) => offer.pricing === 'premium' || offer.pricing === 'free_premium'
 
 /* ----------------------------------------------------------- Jeux vidéo */
 

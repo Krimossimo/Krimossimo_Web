@@ -226,6 +226,26 @@
         0 10px 26px -10px rgb(58 54 208 / 0.8);
     }
   }
+  /* Bouton « Passer Premium » : clair et lumineux sur le panneau nuit. */
+  .btn-key.btn-premium {
+    --depth: #6d6ad8;
+    background: linear-gradient(135deg, #ffffff 0%, #ecebff 60%, #d9d6ff 100%);
+    color: #1b1a68;
+    font-weight: 700;
+    box-shadow:
+      0 4px 0 0 var(--depth),
+      0 10px 28px -10px rgb(157 154 255 / 0.9);
+  }
+  @media (hover: hover) {
+    .btn-key.btn-premium:hover {
+      box-shadow:
+        0 6px 0 0 var(--depth),
+        0 14px 34px -10px rgb(157 154 255 / 1);
+    }
+  }
+  .btn-key.btn-premium:active {
+    box-shadow: 0 1px 0 0 var(--depth);
+  }
   .btn-key.btn-logo:active {
     box-shadow:
       0 1px 0 0 var(--depth),
@@ -761,6 +781,13 @@ html[data-page='leaving'] .k-ambient {
 .k-ambient-inner {
   position: absolute;
   inset: 0 0 -70vh 0;
+}
+/* Accueil, premier écran (« Créons ensemble ») : pas de nébuleuses, seulement la galaxie. */
+.k-ambient-inner > span {
+  transition: opacity 700ms ease;
+}
+html[data-hero='on'] .k-ambient-inner > span {
+  opacity: 0;
 }
 .k-ambient-inner > span {
   position: absolute;
@@ -1372,6 +1399,98 @@ html[data-page='leaving'] .k-ambient {
 }
 
 /* ------------------------------------------------------------------
+   Logiciels : Gratuit (sobre) et Premium (mis en avant, couleurs du logo).
+   ------------------------------------------------------------------ */
+.plan-badge-free {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 9999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--k-ink-soft);
+}
+.plan-badge-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.22rem 0.7rem 0.22rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1b1a68, #4a46e0 70%, #7b5cff);
+  box-shadow:
+    0 0 0 1px rgb(150 146 255 / 0.45),
+    0 6px 18px -6px rgb(74 70 224 / 0.85);
+}
+/* Cadre lumineux qui tourne autour de la carte premium. */
+.premium-frame {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 24px 60px -32px rgb(74 70 224 / 0.75),
+    0 0 0 1px rgb(74 70 224 / 0.25);
+}
+.premium-frame::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--k-angle), #4a46e0, #1b1a68 25%, #7b5cff 50%, #322fbb 75%, #4a46e0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: k-spin 5s linear infinite;
+}
+/* Panneau Premium : nuit étoilée aux couleurs du logo, avec un reflet qui passe. */
+.premium-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(123 92 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 18% 30%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 72% 68%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 40% 85%, rgb(190 200 255 / 0.6), transparent 60%),
+    linear-gradient(160deg, #0b0a26 0%, #1b1a68 70%, #2a27a0 100%);
+  border: 1px solid rgb(130 126 255 / 0.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.premium-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.12) 48%, transparent 60%);
+  translate: -120% 0;
+  animation: k-premium-shine 5s ease-in-out infinite;
+}
+@keyframes k-premium-shine {
+  0%,
+  55% {
+    translate: -120% 0;
+  }
+  80%,
+  100% {
+    translate: 120% 0;
+  }
+}
+/* Admin : case « Premium » mise en valeur quand elle est cochée. */
+.premium-choice.is-on {
+  border-color: #4a46e0;
+  background: linear-gradient(135deg, rgb(74 70 224 / 0.16), rgb(123 92 255 / 0.1));
+}
+
+/* ------------------------------------------------------------------
    Liens de la navigation : les lettres roulent une à une vers leur copie
    bleue, et une barre de pixels se dessine en 6 paliers.
    ------------------------------------------------------------------ */
@@ -1716,6 +1835,8 @@ html[data-page='leaving'] .k-ambient {
   .scroll-drift-slow,
   .k-ambient-inner > span,
   .back-top-arrow,
+  .premium-frame::after,
+  .premium-panel::before,
   .buddy-float,
   .buddy-flame path,
   .buddy-led,

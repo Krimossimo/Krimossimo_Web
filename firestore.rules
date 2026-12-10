@@ -133,7 +133,8 @@ service cloud.firestore {
       return d.keys().hasAll(['title', 'description', 'price', 'currency', 'availability', 'contactSubject',
                               'createdAt', 'publication', 'updatedAt', 'updatedBy'])
         && d.keys().hasOnly(['title', 'description', 'price', 'currency', 'priceFrom', 'maxQuantity', 'availability',
-                             'conditions', 'contactSubject', 'createdAt', 'publication', 'order', 'updatedAt', 'updatedBy'])
+                             'conditions', 'contactSubject', 'createdAt', 'publication', 'order', 'updatedAt', 'updatedBy',
+                             'pricing', 'premiumPrice', 'premiumPeriod', 'premiumPerks', 'freeUrl'])
         && validBase(d)
         && isTranslatable(d.title, 140)
         && isTranslatable(d.description, 6000)
@@ -143,7 +144,14 @@ service cloud.firestore {
         && (!('maxQuantity' in d) || (d.maxQuantity is int && d.maxQuantity >= 1 && d.maxQuantity <= 20))
         && d.availability in ['available', 'out_of_stock', 'unavailable']
         && optionalTranslatable(d, 'conditions', 600)
-        && d.contactSubject in ['website', 'software', 'promotion', 'other'];
+        && d.contactSubject in ['website', 'software', 'promotion', 'other']
+        // Gratuit / premium (abonnement) : jamais de prix unique, donc jamais commandable en ligne.
+        && (!('pricing' in d) || d.pricing in ['one_time', 'free', 'premium', 'free_premium'])
+        && (!('pricing' in d) || d.pricing == 'one_time' || (d.price == null && !('priceFrom' in d) && !('maxQuantity' in d)))
+        && (!('premiumPrice' in d) || d.premiumPrice == null || (d.premiumPrice is number && d.premiumPrice >= 0 && d.premiumPrice <= 1000000))
+        && (!('premiumPeriod' in d) || d.premiumPeriod in ['month', 'year'])
+        && optionalTranslatable(d, 'premiumPerks', 1500)
+        && (!('freeUrl' in d) || isHttpUrl(d.freeUrl));
     }
 
     match /offers/{offerId} {

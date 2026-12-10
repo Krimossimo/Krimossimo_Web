@@ -10,7 +10,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 /**
  * Accueil : un parcours en défilement à travers les pages du site
- * (Projets, Boutique, Activités, À propos), qui se termine par le formulaire de contact.
+ * (Projets, Logiciels, Activités, À propos), qui se termine par le formulaire de contact.
  */
 export default function HomePage() {
   const { t } = useTranslation()

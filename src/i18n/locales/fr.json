@@ -18,7 +18,7 @@
   "nav": {
     "about": "À propos",
     "projects": "Projets",
-    "shop": "Boutique",
+    "shop": "Logiciels",
     "games": "Jeux vidéo",
     "activities": "Activités",
     "contact": "Contact"
@@ -94,7 +94,7 @@
     },
     "nextTitle": "Découvrir mon travail",
     "nextProjects": "Voir mes projets",
-    "nextShop": "Voir les offres"
+    "nextShop": "Voir les logiciels"
   },
   "projectsPage": {
     "title": "Mes projets",
@@ -138,19 +138,28 @@
     "clientUnnamed": "Un tiers"
   },
   "shop": {
-    "title": "Boutique",
-    "lead": "Mes offres pour créer votre site web ou votre application, ou pour mettre en avant votre produit.",
+    "title": "Logiciels",
+    "lead": "Mes logiciels et mes services : versions gratuites, abonnements premium ou prix unique.",
     "cta": "Demander un devis",
     "note": "Le paiement en ligne n’est pas encore disponible : chaque demande passe par le formulaire de contact.",
-    "emptyTitle": "Aucune offre disponible pour le moment",
-    "emptyText": "Les offres apparaîtront ici dès leur publication.",
+    "emptyTitle": "Aucun logiciel disponible pour le moment",
+    "emptyText": "Les logiciels apparaîtront ici dès leur publication.",
     "unavailable": "Indisponible pour le moment",
     "unavailableCta": "Offre indisponible",
     "notePurchasable": "Les prestations à prix fixe peuvent être ajoutées au panier ; les autres passent par une demande de devis.",
     "notePaymentOff": "Le paiement en ligne n’est pas encore activé : vous pouvez préparer votre panier, mais aucune commande n’est encore enregistrée.",
     "outOfStock": "Rupture de stock",
     "outOfStockText": "Prestation momentanément complète : elle ne peut pas être commandée pour l’instant.",
-    "noteInvoice": "Le paiement se fait après la commande, par une facture PayPal envoyée par e-mail."
+    "noteInvoice": "Le paiement se fait après la commande, par une facture PayPal envoyée par e-mail.",
+    "free": "Gratuit",
+    "freeVersion": "Version gratuite",
+    "freeDownload": "Télécharger gratuitement",
+    "freeAsk": "Demander l’accès gratuit",
+    "premium": "Premium",
+    "premiumSub": "Avec abonnement",
+    "perMonth": "/ mois",
+    "perYear": "/ an",
+    "premiumCta": "Passer Premium"
   },
   "cart": {
     "title": "Panier",
@@ -177,8 +186,8 @@
     "itemCount_one": "{{count}} article",
     "itemCount_other": "{{count}} articles",
     "emptyTitle": "Votre panier est vide",
-    "emptyText": "Ajoutez une prestation à prix fixe depuis la boutique pour préparer votre commande.",
-    "backToShop": "Retour à la boutique",
+    "emptyText": "Ajoutez un produit à prix fixe depuis la page Logiciels pour préparer votre commande.",
+    "backToShop": "Retour aux logiciels",
     "blockedTitle": "Certains articles ne peuvent plus être commandés",
     "blockedText": "Retirez-les pour pouvoir passer commande.",
     "reasons": {
@@ -316,7 +325,7 @@
     "paymentErrorTitle": "Le paiement n’a pas pu être traité",
     "paymentErrorPaypal": "PayPal a signalé une erreur. Aucun paiement n’a été confirmé.",
     "restart": "Recommencer la commande",
-    "backToShop": "Retour à la boutique",
+    "backToShop": "Retour aux logiciels",
     "backToCart": "Revenir au panier",
     "reviewText": "PayPal examine ce paiement avant de l’encaisser. Rien d’autre n’est à faire : vous pouvez vérifier le statut ci-dessous, et je vous recontacte dès que PayPal l’a confirmé.",
     "capturing": "Confirmation du paiement auprès du serveur… Ne fermez pas cette page.",
@@ -435,7 +444,7 @@
       "viewSite": "Voir le site",
       "overview": "Vue d’ensemble",
       "projects": "Projets",
-      "shop": "Boutique",
+      "shop": "Logiciels",
       "games": "Jeux vidéo",
       "groupContent": "Contenus",
       "groupActivity": "Activité",
@@ -691,7 +700,8 @@
         "price": "Montant invalide : nombre positif, deux décimales au plus (ex. 149 ou 39,90).",
         "quantity": "Nombre entier entre 1 et 20.",
         "imageRequired": "Une image est obligatoire.",
-        "stack": "20 éléments maximum, 40 caractères chacun."
+        "stack": "20 éléments maximum, 40 caractères chacun.",
+        "plans": "Cochez au moins une version : gratuite ou premium."
       }
     },
     "image": {
@@ -763,17 +773,17 @@
       }
     },
     "shop": {
-      "title": "Boutique",
-      "lead": "Offres de la page Boutique. Le prix enregistré ici est celui que le serveur relit au moment d’une commande.",
-      "new": "Nouvelle offre",
-      "newTitle": "Nouvelle offre",
-      "editTitle": "Modifier l’offre",
-      "empty": "Aucune offre dans Firestore pour le moment.",
+      "title": "Logiciels",
+      "lead": "Produits de la page Logiciels. Le prix unique enregistré ici est celui que le serveur relit au moment d’une commande.",
+      "new": "Nouveau produit",
+      "newTitle": "Nouveau produit",
+      "editTitle": "Modifier le produit",
+      "empty": "Aucun produit dans Firestore pour le moment.",
       "quote": "Sur devis",
       "deleteText": "Cette action est définitive. Les commandes déjà passées gardent leur propre copie du titre et du prix.",
       "sections": {
         "main": "Informations",
-        "price": "Prix",
+        "price": "Formule et prix",
         "availability": "Disponibilité et conditions"
       },
       "fields": {
@@ -788,7 +798,16 @@
         "availability": "Disponibilité",
         "conditions": "Conditions (facultatif)",
         "contactSubject": "Sujet du formulaire de contact",
-        "contactSubjectHint": "Présélectionné quand un visiteur demande un devis ou pose une question."
+        "contactSubjectHint": "Présélectionné quand un visiteur demande un devis ou pose une question.",
+        "saleMode": "Formule de vente",
+        "plans": "Versions proposées",
+        "freeUrl": "Lien de la version gratuite (facultatif)",
+        "freeUrlHint": "Téléchargement ou accès direct, en https://. Sans lien, le bouton mène au formulaire de contact.",
+        "premiumPrice": "Prix de l’abonnement (facultatif)",
+        "premiumPriceHint": "Ex. 4,99. Vide = « Prix sur demande ». Indicatif : rien n’est encaissé en ligne.",
+        "premiumPeriod": "Période",
+        "premiumPerks": "Avantages Premium (facultatif)",
+        "premiumPerksHint": "Un avantage par ligne : ils s’affichent en liste cochée dans le panneau Premium."
       },
       "priceModes": {
         "fixed": {
@@ -817,6 +836,30 @@
           "label": "Indisponible",
           "hint": "Ne peut plus être commandée."
         }
+      },
+      "saleModes": {
+        "one_time": {
+          "label": "Prix unique",
+          "hint": "Prix fixe, « à partir de » ou sur devis."
+        },
+        "plans": {
+          "label": "Gratuit et/ou Premium",
+          "hint": "Version gratuite, abonnement premium, ou les deux."
+        }
+      },
+      "plans": {
+        "free": {
+          "label": "Gratuit",
+          "hint": "Version gratuite du logiciel."
+        },
+        "premium": {
+          "label": "Premium (abonnement)",
+          "hint": "Version payante par abonnement, mise en avant."
+        }
+      },
+      "periods": {
+        "month": "Par mois",
+        "year": "Par an"
       }
     },
     "games": {
@@ -900,7 +943,7 @@
     "chapters": "Chapitres de la page",
     "marqueeLabel": "Ce que je fais",
     "scroll": "Découvrir",
-    "shopAll": "Voir la boutique",
+    "shopAll": "Voir les logiciels",
     "activitiesAll": "Toutes mes activités",
     "aboutMore": "En savoir plus"
   },
@@ -912,7 +955,7 @@
     "say": {
       "home.hero": "Salut, moi c’est Kosmo ! Je t’accompagne pendant toute la visite.",
       "home.projets": "Voici les projets à la une. Passe la souris dessus, ils bougent !",
-      "home.boutique": "Besoin d’un site ou d’une appli ? Les offres sont juste ici.",
+      "home.boutique": "Des logiciels gratuits ou premium, c’est juste ici !",
       "home.activites": "Les dernières vidéos et les lives, c’est par là.",
       "home.a-propos": "Tu veux savoir qui se cache derrière Krimossimo ?",
       "home.contact": "Un projet en tête ? Laisse un message juste ici.",
@@ -921,7 +964,7 @@
       "projects.games": "Ici, les jeux vidéo. Prêt à jouer ?",
       "projects.client": "Et voici les projets réalisés pour d’autres.",
       "route.project": "Prends ton temps pour explorer ce projet.",
-      "route.shop": "Choisis une offre et demande un devis, le paiement vient après.",
+      "route.shop": "Gratuit ou Premium ? Regarde bien les avantages de chaque version.",
       "route.activities": "YouTube, Twitch… il se passe plein de choses par ici !",
       "activities.channel": "Une chaîne à découvrir : jette un œil aux dernières vidéos.",
       "route.about": "Voici l’histoire de Krimossimo.",

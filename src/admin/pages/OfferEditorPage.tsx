@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { contactSubjects, currencies, offerAvailabilities } from '../../types/content'
+import { contactSubjects, currencies, offerAvailabilities, subscriptionPeriods } from '../../types/content'
 import { EditorActions, EditorFeedbackNotice, EditorStatus, FormSection, PublicationAndDate, SlugField } from '../components/EditorParts'
 import { AdminHeading, BilingualField, ConfirmDialog, Field, inputClass } from '../components/ui'
 import { useFieldError } from '../editorHooks'
@@ -95,70 +95,223 @@ function OfferEditor({ id }: { id: string | null }) {
         </FormSection>
 
         <FormSection title={t('admin.shop.sections.price')}>
+          {/* Formule de vente : prix unique, ou gratuit / premium (abonnement), l'un ou les deux. */}
           <fieldset>
-            <legend className="mb-3 text-[0.95rem] font-semibold text-ink">{t('admin.shop.fields.priceMode')}</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
-              {priceModes.map((mode) => (
+            <legend className="mb-3 text-[0.95rem] font-semibold text-ink">{t('admin.shop.fields.saleMode')}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {(['one_time', 'plans'] as const).map((mode) => (
                 <label
                   key={mode}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.priceMode === mode ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.saleMode === mode ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
                 >
                   <input
                     type="radio"
-                    name="priceMode"
+                    name="saleMode"
                     value={mode}
-                    checked={form.priceMode === mode}
-                    onChange={() => setForm((f) => ({ ...f, priceMode: mode }))}
+                    checked={form.saleMode === mode}
+                    onChange={() => setForm((f) => ({ ...f, saleMode: mode }))}
                     className="mt-1 accent-[var(--k-blue)]"
                   />
                   <span>
-                    <span className="block font-medium text-ink">{t(`admin.shop.priceModes.${mode}.label`)}</span>
-                    <span className="block text-sm text-muted">{t(`admin.shop.priceModes.${mode}.hint`)}</span>
+                    <span className="block font-medium text-ink">{t(`admin.shop.saleModes.${mode}.label`)}</span>
+                    <span className="block text-sm text-muted">{t(`admin.shop.saleModes.${mode}.hint`)}</span>
                   </span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
-            <Field id={`${uid}-price`} label={t('admin.shop.fields.price')} hint={t('admin.shop.fields.priceHint')} error={fieldError('price')}>
+
+          {form.saleMode === 'plans' ? (
+            <>
+              <fieldset aria-describedby={fieldError('plans') ? `${uid}-plans-error` : undefined}>
+                <legend className="mb-3 text-[0.95rem] font-semibold text-ink">{t('admin.shop.fields.plans')}</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <label
+                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.planFree ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
+                  >
+                    <input
+                      type="checkbox"
+                      name="planFree"
+                      checked={form.planFree}
+                      onChange={(e) => setForm((f) => ({ ...f, planFree: e.target.checked }))}
+                      className="mt-1 accent-[var(--k-blue)]"
+                    />
+                    <span>
+                      <span className="block font-medium text-ink">{t('admin.shop.plans.free.label')}</span>
+                      <span className="block text-sm text-muted">{t('admin.shop.plans.free.hint')}</span>
+                    </span>
+                  </label>
+                  <label
+                    className={`premium-choice flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.planPremium ? 'is-on' : 'border-line-strong'}`}
+                  >
+                    <input
+                      type="checkbox"
+                      name="planPremium"
+                      checked={form.planPremium}
+                      onChange={(e) => setForm((f) => ({ ...f, planPremium: e.target.checked }))}
+                      className="mt-1 accent-[#4a46e0]"
+                    />
+                    <span>
+                      <span className="block font-medium text-ink">{t('admin.shop.plans.premium.label')}</span>
+                      <span className="block text-sm text-muted">{t('admin.shop.plans.premium.hint')}</span>
+                    </span>
+                  </label>
+                </div>
+                {fieldError('plans') && (
+                  <p id={`${uid}-plans-error`} className="mt-2 text-sm text-danger">
+                    {fieldError('plans')}
+                  </p>
+                )}
+              </fieldset>
+
+              {form.planFree && (
+                <Field id={`${uid}-free-url`} label={t('admin.shop.fields.freeUrl')} hint={t('admin.shop.fields.freeUrlHint')} error={fieldError('freeUrl')}>
+                  <input
+                    id={`${uid}-free-url`}
+                    name="freeUrl"
+                    type="url"
+                    inputMode="url"
+                    placeholder="https://"
+                    value={form.freeUrl}
+                    onChange={(e) => setForm((f) => ({ ...f, freeUrl: e.target.value }))}
+                    aria-invalid={fieldError('freeUrl') ? true : undefined}
+                    className={inputClass}
+                  />
+                </Field>
+              )}
+
+              {form.planPremium && (
+                <>
+                  <div className="grid gap-5 sm:grid-cols-[1fr_11rem_9rem]">
+                    <Field
+                      id={`${uid}-premium-price`}
+                      label={t('admin.shop.fields.premiumPrice')}
+                      hint={t('admin.shop.fields.premiumPriceHint')}
+                      error={fieldError('premiumPrice')}
+                    >
+                      <input
+                        id={`${uid}-premium-price`}
+                        name="premiumPrice"
+                        inputMode="decimal"
+                        value={form.premiumPrice}
+                        onChange={(e) => setForm((f) => ({ ...f, premiumPrice: e.target.value }))}
+                        aria-invalid={fieldError('premiumPrice') ? true : undefined}
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field id={`${uid}-premium-period`} label={t('admin.shop.fields.premiumPeriod')}>
+                      <select
+                        id={`${uid}-premium-period`}
+                        name="premiumPeriod"
+                        value={form.premiumPeriod}
+                        onChange={(e) => setForm((f) => ({ ...f, premiumPeriod: e.target.value as typeof f.premiumPeriod }))}
+                        className={inputClass}
+                      >
+                        {subscriptionPeriods.map((p) => (
+                          <option key={p} value={p}>
+                            {t(`admin.shop.periods.${p}`)}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field id={`${uid}-premium-currency`} label={t('admin.shop.fields.currency')}>
+                      <select
+                        id={`${uid}-premium-currency`}
+                        name="currency"
+                        value={form.currency}
+                        onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value as typeof f.currency }))}
+                        className={inputClass}
+                      >
+                        {currencies.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                  </div>
+                  <BilingualField
+                    id={`${uid}-perks`}
+                    label={t('admin.shop.fields.premiumPerks')}
+                    hint={t('admin.shop.fields.premiumPerksHint')}
+                    required={false}
+                    multiline
+                    value={form.premiumPerks}
+                    maxLength={limits.perks}
+                    onChange={(premiumPerks) => setForm((f) => ({ ...f, premiumPerks }))}
+                    errors={{ fr: fieldError('premiumPerks.fr'), en: fieldError('premiumPerks.en') }}
+                  />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+            <fieldset>
+              <legend className="mb-3 text-[0.95rem] font-semibold text-ink">{t('admin.shop.fields.priceMode')}</legend>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {priceModes.map((mode) => (
+                  <label
+                    key={mode}
+                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.priceMode === mode ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
+                  >
+                    <input
+                      type="radio"
+                      name="priceMode"
+                      value={mode}
+                      checked={form.priceMode === mode}
+                      onChange={() => setForm((f) => ({ ...f, priceMode: mode }))}
+                      className="mt-1 accent-[var(--k-blue)]"
+                    />
+                    <span>
+                      <span className="block font-medium text-ink">{t(`admin.shop.priceModes.${mode}.label`)}</span>
+                      <span className="block text-sm text-muted">{t(`admin.shop.priceModes.${mode}.hint`)}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+              <Field id={`${uid}-price`} label={t('admin.shop.fields.price')} hint={t('admin.shop.fields.priceHint')} error={fieldError('price')}>
+                <input
+                  id={`${uid}-price`}
+                  name="price"
+                  inputMode="decimal"
+                  value={form.price}
+                  disabled={form.priceMode === 'quote'}
+                  onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
+                  aria-invalid={fieldError('price') ? true : undefined}
+                  className={`${inputClass} disabled:bg-surface disabled:text-muted`}
+                />
+              </Field>
+              <Field id={`${uid}-currency`} label={t('admin.shop.fields.currency')}>
+                <select
+                  id={`${uid}-currency`}
+                  name="currency"
+                  value={form.currency}
+                  onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value as typeof f.currency }))}
+                  className={inputClass}
+                >
+                  {currencies.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+            <Field id={`${uid}-max`} label={t('admin.shop.fields.maxQuantity')} hint={t('admin.shop.fields.maxQuantityHint')} error={fieldError('maxQuantity')}>
               <input
-                id={`${uid}-price`}
-                name="price"
-                inputMode="decimal"
-                value={form.price}
-                disabled={form.priceMode === 'quote'}
-                onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
-                aria-invalid={fieldError('price') ? true : undefined}
-                className={`${inputClass} disabled:bg-surface disabled:text-muted`}
+                id={`${uid}-max`}
+                name="maxQuantity"
+                inputMode="numeric"
+                value={form.maxQuantity}
+                onChange={(e) => setForm((f) => ({ ...f, maxQuantity: e.target.value }))}
+                aria-invalid={fieldError('maxQuantity') ? true : undefined}
+                className={`${inputClass} sm:max-w-48`}
               />
             </Field>
-            <Field id={`${uid}-currency`} label={t('admin.shop.fields.currency')}>
-              <select
-                id={`${uid}-currency`}
-                name="currency"
-                value={form.currency}
-                onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value as typeof f.currency }))}
-                className={inputClass}
-              >
-                {currencies.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
-          <Field id={`${uid}-max`} label={t('admin.shop.fields.maxQuantity')} hint={t('admin.shop.fields.maxQuantityHint')} error={fieldError('maxQuantity')}>
-            <input
-              id={`${uid}-max`}
-              name="maxQuantity"
-              inputMode="numeric"
-              value={form.maxQuantity}
-              onChange={(e) => setForm((f) => ({ ...f, maxQuantity: e.target.value }))}
-              aria-invalid={fieldError('maxQuantity') ? true : undefined}
-              className={`${inputClass} sm:max-w-48`}
-            />
-          </Field>
+            </>
+          )}
         </FormSection>
 
         <FormSection title={t('admin.shop.sections.availability')}>

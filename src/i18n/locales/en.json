@@ -18,7 +18,7 @@
   "nav": {
     "about": "About",
     "projects": "Projects",
-    "shop": "Shop",
+    "shop": "Software",
     "games": "Video games",
     "activities": "Activities",
     "contact": "Contact"
@@ -138,8 +138,8 @@
     "clientUnnamed": "A client"
   },
   "shop": {
-    "title": "Shop",
-    "lead": "My services to build your website or app, or to promote your product.",
+    "title": "Software",
+    "lead": "My software and services: free versions, premium subscriptions or one-time prices.",
     "cta": "Request a quote",
     "note": "Online payment isn’t available yet: every request goes through the contact form.",
     "emptyTitle": "No services available yet",
@@ -150,7 +150,16 @@
     "notePaymentOff": "Online payment isn’t enabled yet: you can prepare your cart, but no order is recorded for now.",
     "outOfStock": "Out of stock",
     "outOfStockText": "This service is temporarily full: it cannot be ordered for now.",
-    "noteInvoice": "Payment happens after you order, through a PayPal invoice sent by email."
+    "noteInvoice": "Payment happens after you order, through a PayPal invoice sent by email.",
+    "free": "Free",
+    "freeVersion": "Free version",
+    "freeDownload": "Download for free",
+    "freeAsk": "Request free access",
+    "premium": "Premium",
+    "premiumSub": "With subscription",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "premiumCta": "Go Premium"
   },
   "cart": {
     "title": "Cart",
@@ -177,8 +186,8 @@
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items",
     "emptyTitle": "Your cart is empty",
-    "emptyText": "Add a fixed-price service from the shop to prepare your order.",
-    "backToShop": "Back to the shop",
+    "emptyText": "Add a fixed-price product from the Software page to prepare your order.",
+    "backToShop": "Back to software",
     "blockedTitle": "Some items can no longer be ordered",
     "blockedText": "Remove them to place your order.",
     "reasons": {
@@ -316,7 +325,7 @@
     "paymentErrorTitle": "The payment couldn’t be processed",
     "paymentErrorPaypal": "PayPal reported an error. No payment was confirmed.",
     "restart": "Start the order again",
-    "backToShop": "Back to the shop",
+    "backToShop": "Back to software",
     "backToCart": "Back to the cart",
     "reviewText": "PayPal is reviewing this payment before charging it. Nothing else to do: you can check the status below, and I will contact you as soon as PayPal confirms it.",
     "capturing": "Confirming the payment with the server… Do not close this page.",
@@ -435,7 +444,7 @@
       "viewSite": "View site",
       "overview": "Overview",
       "projects": "Projects",
-      "shop": "Shop",
+      "shop": "Software",
       "games": "Video games",
       "groupContent": "Content",
       "groupActivity": "Activity",
@@ -691,7 +700,8 @@
         "price": "Invalid amount: positive number, at most two decimals (e.g. 149 or 39.90).",
         "quantity": "Whole number between 1 and 20.",
         "imageRequired": "An image is required.",
-        "stack": "20 items maximum, 40 characters each."
+        "stack": "20 items maximum, 40 characters each.",
+        "plans": "Tick at least one version: free or premium."
       }
     },
     "image": {
@@ -763,17 +773,17 @@
       }
     },
     "shop": {
-      "title": "Shop",
-      "lead": "Services on the Shop page. The price saved here is the one the server reads when an order is placed.",
+      "title": "Software",
+      "lead": "Products on the Software page. The one-time price saved here is the one the server reads when an order is placed.",
       "new": "New service",
       "newTitle": "New service",
       "editTitle": "Edit service",
-      "empty": "No services in Firestore yet.",
+      "empty": "No products in Firestore yet.",
       "quote": "On quote",
       "deleteText": "This cannot be undone. Orders already placed keep their own copy of the title and price.",
       "sections": {
         "main": "Details",
-        "price": "Price",
+        "price": "Plan and price",
         "availability": "Availability and terms"
       },
       "fields": {
@@ -788,7 +798,16 @@
         "availability": "Availability",
         "conditions": "Terms (optional)",
         "contactSubject": "Contact form subject",
-        "contactSubjectHint": "Preselected when a visitor asks for a quote or a question."
+        "contactSubjectHint": "Preselected when a visitor asks for a quote or a question.",
+        "saleMode": "Sales plan",
+        "plans": "Versions offered",
+        "freeUrl": "Free version link (optional)",
+        "freeUrlHint": "Direct download or access, with https://. Without a link, the button leads to the contact form.",
+        "premiumPrice": "Subscription price (optional)",
+        "premiumPriceHint": "E.g. 4.99. Empty = “Price on request”. Indicative: nothing is charged online.",
+        "premiumPeriod": "Period",
+        "premiumPerks": "Premium perks (optional)",
+        "premiumPerksHint": "One perk per line: shown as a checklist in the Premium panel."
       },
       "priceModes": {
         "fixed": {
@@ -817,6 +836,30 @@
           "label": "Unavailable",
           "hint": "Can no longer be ordered."
         }
+      },
+      "saleModes": {
+        "one_time": {
+          "label": "One-time price",
+          "hint": "Fixed price, “from” price or on quote."
+        },
+        "plans": {
+          "label": "Free and/or Premium",
+          "hint": "Free version, premium subscription, or both."
+        }
+      },
+      "plans": {
+        "free": {
+          "label": "Free",
+          "hint": "Free version of the software."
+        },
+        "premium": {
+          "label": "Premium (subscription)",
+          "hint": "Paid subscription version, highlighted."
+        }
+      },
+      "periods": {
+        "month": "Per month",
+        "year": "Per year"
       }
     },
     "games": {
@@ -900,7 +943,7 @@
     "chapters": "Page chapters",
     "marqueeLabel": "What I do",
     "scroll": "Explore",
-    "shopAll": "Visit the shop",
+    "shopAll": "See the software",
     "activitiesAll": "All my activities",
     "aboutMore": "Learn more"
   },
@@ -912,7 +955,7 @@
     "say": {
       "home.hero": "Hi, I’m Kosmo! I’ll keep you company during the whole visit.",
       "home.projets": "Here are the featured projects. Hover them, they move!",
-      "home.boutique": "Need a website or an app? The offers are right here.",
+      "home.boutique": "Free or premium software, right here!",
       "home.activites": "The latest videos and streams are this way.",
       "home.a-propos": "Want to know who’s behind Krimossimo?",
       "home.contact": "Got a project in mind? Leave a message right here.",
@@ -921,7 +964,7 @@
       "projects.games": "Video games live here. Ready to play?",
       "projects.client": "And here are the projects made for others.",
       "route.project": "Take your time exploring this project.",
-      "route.shop": "Pick an offer and ask for a quote, payment comes later.",
+      "route.shop": "Free or Premium? Check out what each version offers.",
       "route.activities": "YouTube, Twitch… lots going on around here!",
       "activities.channel": "A channel to discover: check out the latest videos.",
       "route.about": "Here’s Krimossimo’s story.",

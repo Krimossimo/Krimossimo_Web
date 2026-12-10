@@ -14,6 +14,8 @@ import {
   contactSubjects,
   currencies,
   offerAvailabilities,
+  offerPricings,
+  subscriptionPeriods,
   projectCategories,
   projectKinds,
   projectProgresses,
@@ -34,7 +36,7 @@ const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const IMAGE_PATH_PATTERN = /^(?!\/\/)[\w\-./]+\.(?:webp|avif|png|jpe?g|gif|svg)$/i
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/
 
-const limits = { title: 140, summary: 400, description: 6000, alt: 250, conditions: 600, storeName: 60, tech: 40, clientName: 120 }
+const limits = { title: 140, summary: 400, description: 6000, alt: 250, conditions: 600, perks: 1500, storeName: 60, tech: 40, clientName: 120 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -303,8 +305,19 @@ export function parseOffer(input: unknown): ParseResult<Offer> {
       priceFrom: r.boolean('priceFrom'),
       maxQuantity: r.optionalNumber('maxQuantity', { min: 1, max: 20 }),
       conditions: r.translatable('conditions', limits.conditions, true),
+      pricing: input.pricing === undefined ? undefined : r.oneOf('pricing', offerPricings),
+      premiumPrice: input.premiumPrice === undefined || input.premiumPrice === null ? undefined : r.optionalNumber('premiumPrice', { min: 0, max: 1000000 }),
+      premiumPeriod: input.premiumPeriod === undefined ? undefined : r.oneOf('premiumPeriod', subscriptionPeriods),
+      premiumPerks: r.translatable('premiumPerks', limits.perks, true),
+      freeUrl: typeof input.freeUrl === 'string' && /^https?:\/\/\S+$/.test(input.freeUrl) ? input.freeUrl : undefined,
     },
   )
+  // Hors prix unique, aucun prix unique n'est affiché ni commandable.
+  if (value.pricing && value.pricing !== 'one_time') {
+    value.price = null
+    delete value.priceFrom
+    delete value.maxQuantity
+  }
   stripUndefined(value)
   return r.result(value)
 }

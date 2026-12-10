@@ -2,42 +2,103 @@ import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../../motion/effects'
 
 /**
- * Galaxie animée derrière tout le site (canvas, sans dépendance) :
- * - une galaxie spirale qui tourne lentement (le cœur plus vite que les bras) ;
- * - un champ d'étoiles en 3 profondeurs qui scintillent et glissent au défilement ;
+ * Galaxie animée derrière tout le site (canvas 2D, sans dépendance) :
+ * - une galaxie spirale à trois bras qui tourne lentement (le cœur plus vite que les bras),
+ *   faite d'étoiles lumineuses, de nuages de poussière colorés et de régions brillantes ;
+ * - un champ d'étoiles en 3 profondeurs qui scintillent (les plus brillantes avec une aigrette)
+ *   et glissent au défilement ;
  * - de temps en temps, une étoile filante.
- * La souris décale légèrement les plans (parallaxe). Rendu en petits pixels carrés.
- * « Réduire les animations » : une image fixe.
+ * Rendu par « sprites » lumineux pré-dessinés (points doux plutôt que carrés), en pause
+ * quand l'onglet est masqué. « Réduire les animations » : une image fixe.
  */
 
-type Star = { x: number; y: number; z: number; s: number; tw: number; sp: number; c: number }
-type Dust = { r: number; a: number; w: number; s: number; c: number; al: number }
+type Star = { x: number; y: number; z: number; s: number; tw: number; sp: number; c: number; glint: boolean }
+type Particle = { r: number; a: number; w: number; size: number; c: number; al: number; off: number }
 type Comet = { x: number; y: number; vx: number; vy: number; life: number }
 
-const DARK = {
-  stars: ['#ffffff', '#cfe0ff', '#b9c6ff', '#e6d4ff'],
-  dust: ['#fff4ea', '#e9d6ff', '#a9b9ff', '#7f9bff', '#c58bff', '#ff8fd8', '#6f86ff'],
-  core: ['rgba(255,236,250,0.55)', 'rgba(170,140,255,0.22)', 'rgba(80,100,255,0)'],
-  starAlpha: 1,
-  dustAlpha: 1,
-  blend: 'lighter' as GlobalCompositeOperation,
-  halo: '',
-  grow: 0,
+type Palette = {
+  stars: string[]
+  /** Étoiles des bras (du cœur vers l'extérieur). */
+  arm: string[]
+  /** Nuages de poussière. */
+  dust: string[]
+  /** Régions brillantes (pépinières d'étoiles). */
+  hot: string[]
+  core: [string, string, string]
+  starAlpha: number
+  armAlpha: number
+  dustAlpha: number
+  blend: GlobalCompositeOperation
+  halo: string
 }
-// Mode clair : galaxie « encre » indigo et violette, plus dense, sur un halo de crépuscule.
-const LIGHT = {
+
+const DARK: Palette = {
+  stars: ['#ffffff', '#d6e2ff', '#bcc8ff', '#ead9ff'],
+  arm: ['#fff3e8', '#f1dcff', '#c9c2ff', '#a7b8ff', '#8fa6ff', '#7d8cff'],
+  dust: ['#4b5dff', '#7b4dff', '#b04ad9', '#3a7bff'],
+  hot: ['#ff8ad8', '#9ee6ff', '#c7a4ff'],
+  core: ['rgba(255,240,250,0.75)', 'rgba(190,160,255,0.28)', 'rgba(90,100,255,0)'],
+  starAlpha: 1,
+  armAlpha: 1,
+  dustAlpha: 1,
+  blend: 'lighter',
+  halo: '',
+}
+// Mode clair : galaxie « encre » indigo et violette sur un halo de crépuscule.
+const LIGHT: Palette = {
   stars: ['#2b3bb5', '#4b3fc4', '#1f5ad0', '#6a3fd0'],
-  dust: ['#6d4aff', '#4a5df0', '#2f4bd8', '#3d63ff', '#8b47e6', '#c04ad0', '#2a45c8'],
-  core: ['rgba(110,80,255,0.55)', 'rgba(90,100,240,0.24)', 'rgba(90,100,240,0)'],
+  arm: ['#5a3ff0', '#4b48e6', '#3d52e0', '#2f4bd8', '#3550d0', '#2a45c8'],
+  dust: ['#5b6cff', '#8b5cf6', '#c084fc', '#60a5fa'],
+  hot: ['#d946ef', '#2563eb', '#7c3aed'],
+  core: ['rgba(110,80,255,0.6)', 'rgba(90,100,240,0.24)', 'rgba(90,100,240,0)'],
   starAlpha: 0.85,
-  dustAlpha: 0.95,
-  blend: 'source-over' as GlobalCompositeOperation,
+  armAlpha: 0.9,
+  dustAlpha: 0.75,
+  blend: 'source-over',
   halo: 'rgba(52,44,170,0.16)',
-  grow: 1,
 }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
-const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5
+const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2
+
+/** Point lumineux doux d'une couleur, dessiné une fois puis réutilisé. */
+function makeSprite(color: string, size = 32, core = 0.18): HTMLCanvasElement {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const g = c.getContext('2d')
+  if (!g) return c
+  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  grad.addColorStop(0, '#ffffff')
+  grad.addColorStop(core, color)
+  grad.addColorStop(0.45, color + '55')
+  grad.addColorStop(1, color + '00')
+  g.fillStyle = grad
+  g.fillRect(0, 0, size, size)
+  return c
+}
+function makeCloud(color: string, size = 64): HTMLCanvasElement {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const g = c.getContext('2d')
+  if (!g) return c
+  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  grad.addColorStop(0, color + 'aa')
+  grad.addColorStop(0.5, color + '33')
+  grad.addColorStop(1, color + '00')
+  g.fillStyle = grad
+  g.fillRect(0, 0, size, size)
+  return c
+}
+
+type Sprites = { stars: HTMLCanvasElement[]; arm: HTMLCanvasElement[]; dust: HTMLCanvasElement[]; hot: HTMLCanvasElement[] }
+function spritesFor(p: Palette): Sprites {
+  return {
+    stars: p.stars.map((c) => makeSprite(c, 24, 0.12)),
+    arm: p.arm.map((c) => makeSprite(c, 24, 0.16)),
+    dust: p.dust.map((c) => makeCloud(c)),
+    hot: p.hot.map((c) => makeSprite(c, 32, 0.22)),
+  }
+}
 
 export function GalaxyBackground() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -49,11 +110,14 @@ export function GalaxyBackground() {
 
     const reduced = prefersReducedMotion()
     const isDark = () => document.documentElement.classList.contains('dark')
+    const sprites = { dark: spritesFor(DARK), light: spritesFor(LIGHT) }
     let w = 0
     let h = 0
     let dpr = 1
     let stars: Star[] = []
-    let dust: Dust[] = []
+    let arm: Particle[] = []
+    let dust: Particle[] = []
+    let hot: Particle[] = []
     let comet: Comet | null = null
     let nextComet = performance.now() + rand(4000, 9000)
     let mx = 0
@@ -65,41 +129,66 @@ export function GalaxyBackground() {
     let last = performance.now()
     let raf = 0
 
+    /** Position dans un bras spiral : t de 0 (cœur) à 1 (bord). */
+    const inArm = (t: number, spread: number) => {
+      const arms = 3
+      const which = Math.floor(Math.random() * arms)
+      return (which * Math.PI * 2) / arms + t * 3.6 + spread * gauss()
+    }
+
     const build = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75)
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = window.innerWidth
       h = window.innerHeight
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       const small = w < 768
-      const starCount = Math.round(Math.min(420, Math.max(140, (w * h) / 5200)))
+      const starCount = Math.round(Math.min(520, Math.max(160, (w * h) / 4200)))
       stars = Array.from({ length: starCount }, () => {
         const z = Math.random() < 0.6 ? 0.3 : Math.random() < 0.7 ? 0.6 : 1
-        return { x: Math.random() * w, y: Math.random() * h, z, s: z === 1 && Math.random() < 0.4 ? 2 : 1, tw: rand(0, Math.PI * 2), sp: rand(0.6, 2.2), c: Math.floor(Math.random() * 4) }
-      })
-      const arms = 3
-      const count = small ? 750 : 1700
-      dust = Array.from({ length: count }, () => {
-        const t = Math.random() ** 0.7
-        const arm = Math.floor(Math.random() * arms)
-        const spread = (0.42 - t * 0.22) * gauss()
-        // Couleur : cœur chaud, bras bleus et violets, touches roses.
-        const c = t < 0.1 ? (Math.random() < 0.6 ? 0 : 1) : t < 0.35 ? 1 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 5)
         return {
-          r: t,
-          a: (arm * Math.PI * 2) / arms + t * 3.4 + spread,
-          w: 0.05 / (0.25 + t),
-          s: Math.random() < 0.12 ? 2 : 1,
-          c,
-          al: (1 - t * 0.75) * rand(0.35, 1),
+          x: Math.random() * w,
+          y: Math.random() * h,
+          z,
+          s: z === 1 ? rand(2.2, 3.6) : rand(1.2, 2.4),
+          tw: rand(0, Math.PI * 2),
+          sp: rand(0.6, 2.2),
+          c: Math.floor(Math.random() * 4),
+          glint: z === 1 && Math.random() < 0.18,
         }
+      })
+      // Étoiles des bras : denses près du cœur, plus diffuses au bord.
+      arm = Array.from({ length: small ? 1400 : 3200 }, () => {
+        const t = Math.random() ** 0.85
+        const core = t < 0.12
+        return {
+          r: t + (core ? 0 : gauss() * 0.03),
+          a: core ? Math.random() * Math.PI * 2 : inArm(t, 0.34 - t * 0.18),
+          w: 0.05 / (0.22 + t),
+          size: rand(1.4, 3.2) * (core ? 1.2 : 1),
+          c: Math.min(5, Math.floor(t * 6 + Math.random() * 1.2)),
+          al: (1 - t * 0.6) * rand(0.35, 1),
+          off: 0,
+        }
+      })
+      // Nuages de poussière colorés qui épousent les bras.
+      dust = Array.from({ length: small ? 90 : 200 }, () => {
+        const t = rand(0.12, 0.95)
+        return { r: t, a: inArm(t, 0.22), w: 0.05 / (0.22 + t), size: rand(26, 70), c: Math.floor(Math.random() * 4), al: rand(0.05, 0.13), off: 0 }
+      })
+      // Régions brillantes, quelques-unes dans les bras.
+      hot = Array.from({ length: small ? 18 : 40 }, () => {
+        const t = rand(0.2, 0.85)
+        return { r: t, a: inArm(t, 0.12), w: 0.05 / (0.22 + t), size: rand(5, 10), c: Math.floor(Math.random() * 3), al: rand(0.5, 0.9), off: rand(0, Math.PI * 2) }
       })
     }
 
     const draw = (now: number) => {
       const dt = Math.min(64, now - last) / 1000
       last = now
-      const pal = isDark() ? DARK : LIGHT
+      const dark = isDark()
+      const pal = dark ? DARK : LIGHT
+      const sp = dark ? sprites.dark : sprites.light
       // La souris décale doucement les plans ; le défilement fait tourner un peu plus vite.
       px += (mx - px) * 0.05
       py += (my - py) * 0.05
@@ -110,60 +199,105 @@ export function GalaxyBackground() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
+      ctx.globalCompositeOperation = pal.blend
 
-      // Étoiles : 3 profondeurs, scintillement, parallaxe au défilement et à la souris.
+      // Champ d'étoiles : 3 profondeurs, scintillement, parallaxe au défilement et à la souris.
       for (const st of stars) {
         const y = (((st.y - sy * st.z * 0.12 + py * st.z * 10) % h) + h) % h
         const x = (((st.x + px * st.z * 14) % w) + w) % w
-        const tw = 0.55 + 0.45 * Math.sin(st.tw + now * 0.001 * st.sp)
-        ctx.globalAlpha = tw * (0.35 + st.z * 0.65) * pal.starAlpha
-        ctx.fillStyle = pal.stars[st.c]
-        ctx.fillRect(Math.round(x), Math.round(y), st.s + pal.grow * 0.5, st.s + pal.grow * 0.5)
+        const tw = 0.5 + 0.5 * Math.sin(st.tw + now * 0.001 * st.sp)
+        const a = tw * (0.35 + st.z * 0.65) * pal.starAlpha
+        const s = st.s * (0.8 + tw * 0.4)
+        ctx.globalAlpha = a
+        ctx.drawImage(sp.stars[st.c], x - s, y - s, s * 2, s * 2)
+        if (st.glint && tw > 0.6) {
+          // Aigrette des étoiles les plus brillantes.
+          ctx.globalAlpha = (tw - 0.6) * 1.6 * pal.starAlpha
+          ctx.fillStyle = pal.stars[st.c]
+          const l = 5 + tw * 6
+          ctx.fillRect(x - l, y - 0.35, l * 2, 0.7)
+          ctx.fillRect(x - 0.35, y - l, 0.7, l * 2)
+        }
       }
 
       // Galaxie spirale, inclinée, qui remonte doucement au fil de la page.
       const small = w < 768
-      const R = small ? Math.max(w, h) * 0.5 : Math.min(w, h) * 0.62
+      const R = small ? Math.max(w, h) * 0.5 : Math.min(w, h) * 0.66
       const cx = (small ? w * 0.62 : w * 0.7) + px * 18
       const cy = h * 0.34 - Math.min(sy * 0.06, h * 0.3) + py * 12
       const tilt = 0.42
       const rot = -0.38
       const cr = Math.cos(rot)
       const sr = Math.sin(rot)
-
-      if (pal.halo) {
-        const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05)
-        halo.addColorStop(0, pal.halo)
-        halo.addColorStop(1, 'rgba(52,44,170,0)')
-        ctx.fillStyle = halo
-        ctx.beginPath()
-        ctx.ellipse(cx, cy, R * 1.05, R * 1.05 * 0.6, rot, 0, Math.PI * 2)
-        ctx.fill()
-      }
-
-      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.45)
-      core.addColorStop(0, pal.core[0])
-      core.addColorStop(0.35, pal.core[1])
-      core.addColorStop(1, pal.core[2])
-      ctx.globalAlpha = 1
-      ctx.fillStyle = core
-      ctx.beginPath()
-      ctx.ellipse(cx, cy, R * 0.45, R * 0.45 * 0.62, rot, 0, Math.PI * 2)
-      ctx.fill()
-
-      ctx.globalCompositeOperation = pal.blend
-      for (const d of dust) {
-        const ang = d.a + spin * d.w * 0.6
-        const r = d.r * R
+      const place = (p: Particle) => {
+        const ang = p.a + spin * p.w * 0.6
+        const r = p.r * R
         const lx = Math.cos(ang) * r
         const ly = Math.sin(ang) * r * tilt
-        const x = cx + lx * cr - ly * sr
-        const y = cy + lx * sr + ly * cr
-        if (x < -4 || y < -4 || x > w + 4 || y > h + 4) continue
+        return [cx + lx * cr - ly * sr, cy + lx * sr + ly * cr]
+      }
+
+      /** Lueur elliptique sans bord net : un dégradé circulaire écrasé dans le plan de la galaxie. */
+      const glow = (radius: number, stops: [number, string][], squash = 0.6) => {
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.rotate(rot)
+        ctx.scale(1, squash)
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, radius)
+        for (const [o, c] of stops) g.addColorStop(o, c)
+        ctx.globalAlpha = 1
+        ctx.fillStyle = g
+        ctx.fillRect(-radius, -radius, radius * 2, radius * 2)
+        ctx.restore()
+      }
+
+      if (pal.halo) {
+        ctx.globalCompositeOperation = 'source-over'
+        glow(R * 1.05, [
+          [0, pal.halo],
+          [1, 'rgba(52,44,170,0)'],
+        ])
+        ctx.globalCompositeOperation = pal.blend
+      }
+
+      // Nuages de poussière (sous les étoiles).
+      for (const d of dust) {
+        const [x, y] = place(d)
+        const s = d.size * (R / 520)
+        if (x < -s || y < -s || x > w + s || y > h + s) continue
         ctx.globalAlpha = d.al * pal.dustAlpha
-        ctx.fillStyle = pal.dust[d.c]
-        const ds = d.s + (pal.grow && d.c % 2 ? 1 : 0)
-        ctx.fillRect(Math.round(x), Math.round(y), ds, ds)
+        ctx.drawImage(sp.dust[d.c], x - s, y - s * 0.7, s * 2, s * 1.4)
+      }
+
+      // Cœur : halo large puis noyau brillant.
+      glow(R * 0.42, [
+        [0, pal.core[0]],
+        [0.3, pal.core[1]],
+        [1, pal.core[2]],
+      ])
+      glow(
+        R * 0.09,
+        [
+          [0, dark ? 'rgba(255,250,245,0.95)' : 'rgba(80,60,220,0.7)'],
+          [1, dark ? 'rgba(255,230,250,0)' : 'rgba(80,60,220,0)'],
+        ],
+        0.75,
+      )
+
+      // Étoiles des bras.
+      for (const p of arm) {
+        const [x, y] = place(p)
+        if (x < -4 || y < -4 || x > w + 4 || y > h + 4) continue
+        ctx.globalAlpha = p.al * pal.armAlpha
+        ctx.drawImage(sp.arm[p.c], x - p.size, y - p.size, p.size * 2, p.size * 2)
+      }
+      // Régions brillantes qui pulsent doucement.
+      for (const p of hot) {
+        const [x, y] = place(p)
+        const pulse = 0.75 + 0.25 * Math.sin(now * 0.0012 + p.off)
+        const s = p.size * pulse
+        ctx.globalAlpha = p.al * pulse * pal.armAlpha
+        ctx.drawImage(sp.hot[p.c], x - s, y - s, s * 2, s * 2)
       }
       ctx.globalCompositeOperation = 'source-over'
 
@@ -176,14 +310,14 @@ export function GalaxyBackground() {
         comet.life += dt
         comet.x += comet.vx * dt
         comet.y += comet.vy * dt
-        const len = 0.09
+        const len = 0.1
         const g = ctx.createLinearGradient(comet.x, comet.y, comet.x - comet.vx * len, comet.y - comet.vy * len)
-        const head = isDark() ? 'rgba(255,255,255,0.9)' : 'rgba(60,70,200,0.6)'
-        g.addColorStop(0, head)
+        g.addColorStop(0, dark ? 'rgba(255,255,255,0.95)' : 'rgba(60,70,200,0.65)')
         g.addColorStop(1, 'rgba(255,255,255,0)')
         ctx.globalAlpha = Math.max(0, 1 - comet.life / 0.9)
         ctx.strokeStyle = g
-        ctx.lineWidth = 1.5
+        ctx.lineWidth = 1.6
+        ctx.lineCap = 'round'
         ctx.beginPath()
         ctx.moveTo(comet.x, comet.y)
         ctx.lineTo(comet.x - comet.vx * len, comet.y - comet.vy * len)

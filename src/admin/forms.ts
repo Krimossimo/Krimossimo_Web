@@ -12,15 +12,18 @@ import {
   contactSubjects,
   currencies,
   offerAvailabilities,
+  offerPricings,
   projectCategories,
   projectProgresses,
   type ContactSubject,
   type Currency,
   type OfferAvailability,
+  type OfferPricing,
   type ProjectCategory,
   type ProjectKind,
   type ProjectProgress,
   type PublicationStatus,
+  type SubscriptionPeriod,
   type Translatable,
 } from '../types/content'
 
@@ -46,12 +49,13 @@ export function fromTranslatable(value: unknown): Bilingual {
   return { ...emptyBilingual }
 }
 
-export const limits = { title: 140, description: 6000, alt: 250, conditions: 600, url: 2048, storeName: 60, stack: 20, tech: 40, clientName: 120 }
+export const limits = { title: 140, description: 6000, alt: 250, conditions: 600, perks: 1500, url: 2048, storeName: 60, stack: 20, tech: 40, clientName: 120 }
 
 export type FieldError =
   | { code: 'required' }
   | { code: 'tooLong'; max: number }
   | { code: 'slug' }
+  | { code: 'plans' }
   | { code: 'slugTaken' }
   | { code: 'url' }
   | { code: 'date' }
@@ -258,10 +262,20 @@ export function projectInput(form: ProjectForm, imageSrc: string): Record<string
 export const priceModes = ['fixed', 'from', 'quote'] as const
 export type PriceMode = (typeof priceModes)[number]
 
+/** Formule : prix unique, ou formules gratuite / premium (une seule ou les deux). */
+export type SaleMode = 'one_time' | 'plans'
+
 export type OfferForm = {
   id: string
   title: Bilingual
   description: Bilingual
+  saleMode: SaleMode
+  planFree: boolean
+  planPremium: boolean
+  premiumPrice: string
+  premiumPeriod: SubscriptionPeriod
+  premiumPerks: Bilingual
+  freeUrl: string
   priceMode: PriceMode
   price: string
   currency: Currency
@@ -279,6 +293,13 @@ export function emptyOfferForm(): OfferForm {
     id: '',
     title: { ...emptyBilingual },
     description: { ...emptyBilingual },
+    saleMode: 'one_time',
+    planFree: false,
+    planPremium: false,
+    premiumPrice: '',
+    premiumPeriod: 'month',
+    premiumPerks: { ...emptyBilingual },
+    freeUrl: '',
     priceMode: 'quote',
     price: '',
     currency: 'EUR',
@@ -294,10 +315,18 @@ export function emptyOfferForm(): OfferForm {
 
 export function offerFormFromDoc(id: string, data: Record<string, unknown>): OfferForm {
   const hasPrice = typeof data.price === 'number'
+  const pricing = (offerPricings as readonly unknown[]).includes(data.pricing) ? (data.pricing as OfferPricing) : 'one_time'
   return {
     id,
     title: fromTranslatable(data.title),
     description: fromTranslatable(data.description),
+    saleMode: pricing === 'one_time' ? 'one_time' : 'plans',
+    planFree: pricing === 'free' || pricing === 'free_premium',
+    planPremium: pricing === 'premium' || pricing === 'free_premium',
+    premiumPrice: amountField(data.premiumPrice),
+    premiumPeriod: data.premiumPeriod === 'year' ? 'year' : 'month',
+    premiumPerks: fromTranslatable(data.premiumPerks),
+    freeUrl: typeof data.freeUrl === 'string' ? data.freeUrl : '',
     priceMode: !hasPrice ? 'quote' : data.priceFrom === true ? 'from' : 'fixed',
     price: amountField(data.price),
     currency: (currencies as readonly unknown[]).includes(data.currency) ? (data.currency as Currency) : 'EUR',
@@ -317,6 +346,19 @@ export function validateOfferForm(form: OfferForm): FormErrors {
   checkBilingual(errors, 'title', form.title, limits.title)
   checkBilingual(errors, 'description', form.description, limits.description)
   checkBilingual(errors, 'conditions', form.conditions, limits.conditions, false)
+  if (form.saleMode === 'plans') {
+    if (!form.planFree && !form.planPremium) errors.plans = { code: 'plans' }
+    if (form.planPremium) {
+      checkBilingual(errors, 'premiumPerks', form.premiumPerks, limits.perks, false)
+      if (form.premiumPrice.trim()) {
+        const amount = parseAmount(form.premiumPrice)
+        if (amount === null || amount <= 0) errors.premiumPrice = { code: 'price' }
+      }
+    }
+    if (form.planFree) checkUrl(errors, 'freeUrl', form.freeUrl, false)
+    checkDate(errors, 'createdAt', form.createdAt)
+    return errors
+  }
   if (form.priceMode !== 'quote') {
     const amount = parseAmount(form.price)
     if (!form.price.trim()) errors.price = { code: 'required' }
@@ -343,9 +385,21 @@ export function offerInput(form: OfferForm): Record<string, unknown> {
     createdAt: form.createdAt,
     publication: form.publication,
   }
+  if (form.conditions.fr.trim()) doc.conditions = toTranslatable(form.conditions)
+  if (form.saleMode === 'plans') {
+    // Gratuit et/ou premium : pas de prix unique (donc jamais commandable en ligne).
+    doc.price = null
+    doc.pricing = form.planFree && form.planPremium ? 'free_premium' : form.planFree ? 'free' : 'premium'
+    if (form.planPremium) {
+      doc.premiumPrice = form.premiumPrice.trim() ? parseAmount(form.premiumPrice) : null
+      doc.premiumPeriod = form.premiumPeriod
+      if (form.premiumPerks.fr.trim()) doc.premiumPerks = toTranslatable(form.premiumPerks)
+    }
+    if (form.planFree && form.freeUrl.trim()) doc.freeUrl = form.freeUrl.trim()
+    return doc
+  }
   if (form.priceMode === 'from') doc.priceFrom = true
   if (form.maxQuantity.trim()) doc.maxQuantity = Number(form.maxQuantity.trim())
-  if (form.conditions.fr.trim()) doc.conditions = toTranslatable(form.conditions)
   return doc
 }
 

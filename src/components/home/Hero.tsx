@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ButtonLink } from '../ui/ButtonLink'
 import { PixelField } from './PixelField'
@@ -8,6 +8,23 @@ import { RolesMarquee } from './RolesMarquee'
 export function Hero() {
   const { t } = useTranslation()
   const areaRef = useRef<HTMLDivElement>(null)
+
+  // Tant que « Créons ensemble » occupe l'écran, les taches de couleur (nébuleuses) du fond
+  // s'effacent : seule la galaxie reste. Elles reviennent pour le reste de la page.
+  useEffect(() => {
+    const area = areaRef.current
+    const root = document.documentElement
+    if (!area || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio > 0.45) root.dataset.hero = 'on'
+      else delete root.dataset.hero
+    }, { threshold: [0, 0.45, 1] })
+    io.observe(area)
+    return () => {
+      io.disconnect()
+      delete root.dataset.hero
+    }
+  }, [])
 
   return (
     // Le premier écran contient le titre ET le bandeau défilant, visible dès l'arrivée.

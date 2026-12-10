@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import type { Offer } from '../../types/content'
+import { hasFreePlan, hasPremiumPlan, pricingOf, type Offer } from '../../types/content'
 import { isPurchasable } from '../../cart/cart'
 import { useCart } from '../../cart/cart-context'
 import { formatPrice, pick, useLocale } from '../../hooks/useLocale'
@@ -17,9 +17,15 @@ import { PixelMark } from '../ui/PixelMark'
  * - Prix absent ou « à partir de » : « Demander un devis » (formulaire de contact).
  * - Rupture de stock : visible, non commandable, avec un lien pour poser une question.
  * - Indisponible : visible, sans action d'achat.
+ * - Gratuit / Premium (abonnement) : voir PlanOfferCard (le Premium est mis en avant).
  * Le prix affiché est indicatif : il n'est jamais utilisé pour encaisser un paiement.
  */
 export function OfferCard({ offer, catalog, headingLevel = 'h2' }: { offer: Offer; catalog: readonly Offer[]; headingLevel?: 'h2' | 'h3' }) {
+  if (pricingOf(offer) !== 'one_time') return <PlanOfferCard offer={offer} headingLevel={headingLevel} />
+  return <OneTimeOfferCard offer={offer} catalog={catalog} headingLevel={headingLevel} />
+}
+
+function OneTimeOfferCard({ offer, catalog, headingLevel }: { offer: Offer; catalog: readonly Offer[]; headingLevel: 'h2' | 'h3' }) {
   const Heading = headingLevel
   const { t } = useTranslation()
   const locale = useLocale()
@@ -140,6 +146,142 @@ export function OfferCard({ offer, catalog, headingLevel = 'h2' }: { offer: Offe
           {feedback?.tone === 'error' && <AlertIcon className="mt-0.5 size-4 shrink-0" />}
           {feedback?.text}
         </p>
+      </div>
+    </article>
+  )
+}
+
+/** Petite couronne en pixels (dessin original) pour l'insigne Premium. */
+function CrownIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden="true" shapeRendering="crispEdges">
+      <path
+        fill="currentColor"
+        d="M1 4h2v1h1v1h1V4h1V3h1V2h2v1h1v1h1v2h1V5h1V4h2v9H1V4Zm1 7v1h12v-1H2Z"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Logiciel gratuit, premium (abonnement), ou les deux.
+ * - Gratuit : présentation sobre, lien de téléchargement (ou demande d'accès).
+ * - Premium : panneau nuit aux couleurs du logo, cadre lumineux animé, couronne,
+ *   prix par mois ou par an et liste des avantages : la version la plus mise en valeur.
+ * Aucune de ces formules ne passe par le panier : l'abonnement se demande via le formulaire.
+ */
+function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h2' | 'h3' }) {
+  const Heading = headingLevel
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const free = hasFreePlan(offer)
+  const premium = hasPremiumPlan(offer)
+  const available = offer.availability === 'available'
+  const outOfStock = offer.availability === 'out_of_stock'
+  const contact = `/contact?subject=${offer.contactSubject}`
+  const perks = offer.premiumPerks
+    ? pick(offer.premiumPerks, locale)
+        .split('\n')
+        .map((line) => line.replace(/^[-•*]\s*/, '').trim())
+        .filter(Boolean)
+    : []
+  const premiumPrice =
+    typeof offer.premiumPrice === 'number' && offer.premiumPrice > 0 ? formatPrice(offer.premiumPrice, offer.currency, locale) : null
+
+  return (
+    <article
+      className={`flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
+        premium && available ? 'premium-frame card-lift border-transparent' : available ? 'card-lift tilt border-line' : 'border-dashed border-line-strong'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {offer.isDemo && <DemoBadge />}
+          {free && <span className="plan-badge-free">{t('shop.free')}</span>}
+          {premium && (
+            <span className="plan-badge-premium">
+              <CrownIcon className="size-3.5" />
+              {t('shop.premium')}
+            </span>
+          )}
+        </div>
+      </div>
+      <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{pick(offer.title, locale)}</Heading>
+      <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
+
+      <div className="mt-auto space-y-4 pt-8">
+        {!available && (
+          <p className="inline-flex rounded-full bg-surface px-3 py-1 text-sm font-medium text-ink-soft">
+            {outOfStock ? t('shop.outOfStock') : t('shop.unavailable')}
+          </p>
+        )}
+
+        {free && (
+          <div className="rounded-[1.1rem] border border-line p-4">
+            <p className="text-sm font-medium text-muted">{t('shop.freeVersion')}</p>
+            <p className="mt-1 font-display text-[1.35rem] font-semibold tracking-[-0.03em] text-ink">{t('shop.free')}</p>
+            {available &&
+              (offer.freeUrl ? (
+                <a href={offer.freeUrl} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'mt-4 w-full')}>
+                  {t('shop.freeDownload')}
+                  <span className="sr-only">{t('a11y.external')}</span>
+                </a>
+              ) : (
+                <ButtonLink to={contact} variant="secondary" className="mt-4 w-full">
+                  {t('shop.freeAsk')}
+                </ButtonLink>
+              ))}
+          </div>
+        )}
+
+        {premium && (
+          <div className="premium-panel">
+            <div className="flex items-center justify-between gap-3">
+              <p className="inline-flex items-center gap-1.5 font-nav text-[0.95rem] font-semibold">
+                <CrownIcon className="size-4 text-[#b9b6ff]" />
+                {t('shop.premium')}
+              </p>
+              <p className="text-[0.8rem] font-medium text-white/70">{t('shop.premiumSub')}</p>
+            </div>
+            <p className="mt-3 font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-white">
+              {premiumPrice ?? t('common.priceOnRequest')}
+              {premiumPrice && (
+                <span className="ml-1.5 font-sans text-[0.95rem] font-medium tracking-normal text-white/70">
+                  {t(offer.premiumPeriod === 'year' ? 'shop.perYear' : 'shop.perMonth')}
+                </span>
+              )}
+            </p>
+            {perks.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {perks.map((perk) => (
+                  <li key={perk} className="flex items-start gap-2 text-[0.95rem] text-white/90">
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#9d9aff]" />
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {available && (
+              <ButtonLink to={contact} className="btn-premium mt-5 w-full text-[#1b1a68]!">
+                <CrownIcon className="size-4" />
+                {t('shop.premiumCta')}
+              </ButtonLink>
+            )}
+          </div>
+        )}
+
+        {offer.conditions && (
+          <p className="flex items-start gap-2 text-sm text-muted">
+            <InfoIcon className="mt-0.5 size-4 shrink-0 text-blue" />
+            {pick(offer.conditions, locale)}
+          </p>
+        )}
+        {outOfStock && (
+          <Link to={contact} className="block text-center text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+            {t('cart.ask')}
+          </Link>
+        )}
       </div>
     </article>
   )
