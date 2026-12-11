@@ -991,7 +991,8 @@
       "arrive": "Here I cooome!",
       "bye": "See you later! Call me back anytime.",
       "back": "I’m back! Did you miss me?",
-      "home": "Heading back to my spot, watch out!"
+      "home": "Heading back to my spot, watch out!",
+      "drop.sun": "I’m right next to the sun… it’s getting hot!"
     },
     "reset": "Put back in place"
   }

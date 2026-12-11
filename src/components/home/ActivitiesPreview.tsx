@@ -52,8 +52,8 @@ export function ActivitiesPreview() {
       {videos.length > 0 && (
         <ul className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video, i) => (
-            // Chaque vidéo « s'allume » comme un vieil écran (voir .tv-on).
-            <li key={video.youtubeId} className="tv-on" style={{ '--i': i } as CSSProperties}>
+            // Chaque vidéo s'ouvre comme un lecteur qui s'agrandit, l'image se recadre (voir .reel-in).
+            <li key={video.youtubeId} className="reel-in" style={{ '--i': i } as CSSProperties}>
               <VideoCard video={video} headingLevel="h3" />
             </li>
           ))}
