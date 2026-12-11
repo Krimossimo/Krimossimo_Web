@@ -134,7 +134,8 @@ service cloud.firestore {
                               'createdAt', 'publication', 'updatedAt', 'updatedBy'])
         && d.keys().hasOnly(['title', 'description', 'price', 'currency', 'priceFrom', 'maxQuantity', 'availability',
                              'conditions', 'contactSubject', 'createdAt', 'publication', 'order', 'updatedAt', 'updatedBy',
-                             'pricing', 'premiumPrice', 'premiumPeriod', 'premiumPerks', 'freeUrl'])
+                             'pricing', 'premiumPrice', 'premiumPeriod', 'premiumPerks', 'freeUrl',
+                             'download', 'version', 'isNew'])
         && validBase(d)
         && isTranslatable(d.title, 140)
         && isTranslatable(d.description, 6000)
@@ -151,7 +152,13 @@ service cloud.firestore {
         && (!('premiumPrice' in d) || d.premiumPrice == null || (d.premiumPrice is number && d.premiumPrice >= 0 && d.premiumPrice <= 1000000))
         && (!('premiumPeriod' in d) || d.premiumPeriod in ['month', 'year'])
         && optionalTranslatable(d, 'premiumPerks', 1500)
-        && (!('freeUrl' in d) || isHttpUrl(d.freeUrl));
+        && (!('freeUrl' in d) || isHttpUrl(d.freeUrl))
+        // Téléchargement : un .zip de public/downloads/ (nom simple, sans dossier) ou une adresse https.
+        && (!('download' in d) || (d.download is string && d.download.size() <= 2048
+              && (d.download.matches('^https://[^\\s]+$')
+                || (d.download.matches('^[A-Za-z0-9_][A-Za-z0-9_.-]*[.]zip$') && !d.download.matches('.*[.][.].*')))))
+        && (!('version' in d) || (d.version is string && d.version.size() >= 1 && d.version.size() <= 30))
+        && (!('isNew' in d) || d.isNew is bool);
     }
 
     match /offers/{offerId} {

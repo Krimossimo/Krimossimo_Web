@@ -60,9 +60,12 @@ function placeAt(x: number, y: number, root: HTMLElement | null): Omit<Drop, 'at
   if (el.closest('img, figure, article, li, .card-lift')) return { key: 'drop.card' }
   if (el.closest('p, h1, h2, h3')) return { key: 'drop.text' }
   // Tout près de la galaxie du fond (même calcul que GalaxyBackground).
-  const gx = vw < 768 ? vw * 0.62 : vw * 0.7
-  const gy = vh * 0.34 - Math.min(window.scrollY * 0.06, vh * 0.3)
-  if (Math.hypot(x - gx, (y - gy) / 0.6) < Math.min(vw, vh) * 0.3) return { key: 'drop.galaxy' }
+  const sky = document.querySelector('.galaxy-top')?.getBoundingClientRect()
+  if (sky && sky.bottom > 0) {
+    const gx = sky.left + sky.width * (vw < 768 ? 0.62 : 0.7)
+    const gy = sky.top + sky.height * 0.34
+    if (Math.hypot(x - gx, (y - gy) / 0.6) < Math.min(vw, sky.height) * 0.3) return { key: 'drop.galaxy' }
+  }
   const name = el.closest('[data-say]')?.querySelector('h1, h2')?.textContent?.trim()
   if (name) return { key: 'drop.section', name }
   return { key: 'drop.space' }

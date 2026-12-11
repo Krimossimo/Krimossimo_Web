@@ -7,7 +7,7 @@
  *  3. prepareContentWrite() (contentAdmin.ts) revalide et ajoute auteur + horodatage serveur.
  * Les règles Firestore refont tous ces contrôles côté serveur.
  */
-import { isRecord, safeExternalUrl, safeImageSrc, toIsoDate } from '../content/validation'
+import { isRecord, safeDownload, safeExternalUrl, safeImageSrc, toIsoDate } from '../content/validation'
 import {
   contactSubjects,
   currencies,
@@ -56,6 +56,7 @@ export type FieldError =
   | { code: 'tooLong'; max: number }
   | { code: 'slug' }
   | { code: 'plans' }
+  | { code: 'download' }
   | { code: 'slugTaken' }
   | { code: 'url' }
   | { code: 'date' }
@@ -276,6 +277,11 @@ export type OfferForm = {
   premiumPeriod: SubscriptionPeriod
   premiumPerks: Bilingual
   freeUrl: string
+  /** Proposer le téléchargement du logiciel (.zip). */
+  downloadEnabled: boolean
+  download: string
+  version: string
+  isNew: boolean
   priceMode: PriceMode
   price: string
   currency: Currency
@@ -300,6 +306,10 @@ export function emptyOfferForm(): OfferForm {
     premiumPeriod: 'month',
     premiumPerks: { ...emptyBilingual },
     freeUrl: '',
+    downloadEnabled: false,
+    download: '',
+    version: '',
+    isNew: false,
     priceMode: 'quote',
     price: '',
     currency: 'EUR',
@@ -327,6 +337,10 @@ export function offerFormFromDoc(id: string, data: Record<string, unknown>): Off
     premiumPeriod: data.premiumPeriod === 'year' ? 'year' : 'month',
     premiumPerks: fromTranslatable(data.premiumPerks),
     freeUrl: typeof data.freeUrl === 'string' ? data.freeUrl : '',
+    downloadEnabled: typeof data.download === 'string' && data.download !== '',
+    download: typeof data.download === 'string' ? data.download : '',
+    version: typeof data.version === 'string' ? data.version : '',
+    isNew: data.isNew === true,
     priceMode: !hasPrice ? 'quote' : data.priceFrom === true ? 'from' : 'fixed',
     price: amountField(data.price),
     currency: (currencies as readonly unknown[]).includes(data.currency) ? (data.currency as Currency) : 'EUR',
@@ -346,6 +360,11 @@ export function validateOfferForm(form: OfferForm): FormErrors {
   checkBilingual(errors, 'title', form.title, limits.title)
   checkBilingual(errors, 'description', form.description, limits.description)
   checkBilingual(errors, 'conditions', form.conditions, limits.conditions, false)
+  if (form.downloadEnabled) {
+    if (!form.download.trim()) errors.download = { code: 'required' }
+    else if (!safeDownload(form.download)) errors.download = { code: 'download' }
+  }
+  if (form.version.trim().length > 30) errors.version = { code: 'tooLong', max: 30 }
   if (form.saleMode === 'plans') {
     if (!form.planFree && !form.planPremium) errors.plans = { code: 'plans' }
     if (form.planPremium) {
@@ -386,6 +405,9 @@ export function offerInput(form: OfferForm): Record<string, unknown> {
     publication: form.publication,
   }
   if (form.conditions.fr.trim()) doc.conditions = toTranslatable(form.conditions)
+  if (form.downloadEnabled && form.download.trim()) doc.download = form.download.trim()
+  if (form.version.trim()) doc.version = form.version.trim()
+  if (form.isNew) doc.isNew = true
   if (form.saleMode === 'plans') {
     // Gratuit et/ou premium : pas de prix unique (donc jamais commandable en ligne).
     doc.price = null

@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
+import { useLocation } from 'react-router'
+import { prefersReducedMotion } from '../motion/effects'
 import { useTranslation } from 'react-i18next'
 import { containsDemo, contentService } from '../content'
 import { isPurchasable } from '../cart/cart'
@@ -16,6 +18,23 @@ export default function ShopPage() {
   const { t } = useTranslation()
   useDocumentTitle(t('shop.title'))
   const state = useContent(contentService.offers)
+  const { hash } = useLocation()
+
+  // Arrivée depuis un CD de l'accueil (/shop#id) : la page glisse jusqu'au logiciel, qui s'illumine.
+  const ready = state.status === 'ready'
+  useEffect(() => {
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    if (!ready || !id) return
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+      el.classList.remove('is-target')
+      void el.offsetWidth
+      el.classList.add('is-target')
+    }, 450)
+    return () => window.clearTimeout(timer)
+  }, [ready, hash])
 
   return (
     <PageSection>

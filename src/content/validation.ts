@@ -53,6 +53,25 @@ export function safeExternalUrl(value: unknown): string | null {
   }
 }
 
+/** Nom de fichier .zip de public/downloads/ (sans dossier ni « .. »). */
+const DOWNLOAD_FILE_PATTERN = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,150}\.zip$/
+
+/**
+ * Fichier à télécharger : nom d'un .zip de public/downloads/, ou adresse https.
+ * Renvoie la valeur nettoyée, ou null si elle n'est pas sûre.
+ */
+export function safeDownload(value: unknown): string | null {
+  if (typeof value !== 'string') return null
+  const v = value.trim()
+  if (/^https:\/\//i.test(v)) return safeExternalUrl(v)
+  return DOWNLOAD_FILE_PATTERN.test(v) && !v.includes('..') ? v : null
+}
+
+/** Adresse de téléchargement à mettre dans le lien (fichier du site ou adresse https). */
+export function downloadHref(value: string): string {
+  return /^https:\/\//i.test(value) ? value : `${import.meta.env.BASE_URL}downloads/${value}`
+}
+
 /** Accepte un chemin relatif d'image (sans "..") ou une URL https. */
 export function safeImageSrc(value: unknown): string | null {
   if (typeof value !== 'string') return null
@@ -310,6 +329,9 @@ export function parseOffer(input: unknown): ParseResult<Offer> {
       premiumPeriod: input.premiumPeriod === undefined ? undefined : r.oneOf('premiumPeriod', subscriptionPeriods),
       premiumPerks: r.translatable('premiumPerks', limits.perks, true),
       freeUrl: typeof input.freeUrl === 'string' && /^https?:\/\/\S+$/.test(input.freeUrl) ? input.freeUrl : undefined,
+      download: safeDownload(input.download) ?? undefined,
+      version: typeof input.version === 'string' && input.version.trim() ? input.version.trim().slice(0, 30) : undefined,
+      isNew: input.isNew === true ? true : undefined,
     },
   )
   // Hors prix unique, aucun prix unique n'est affiché ni commandable.

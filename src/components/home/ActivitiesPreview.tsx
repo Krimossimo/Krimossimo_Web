@@ -47,13 +47,13 @@ export function ActivitiesPreview() {
       id="activites"
       tone="tint"
       title={t('activities.title')}
-      lead={t('activities.lead')}
       more={{ to: '/activities', label: t('home.activitiesAll') }}
     >
       {videos.length > 0 && (
         <ul className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video, i) => (
-            <li key={video.youtubeId} data-reveal style={{ '--i': i } as CSSProperties}>
+            // Chaque vidéo « s'allume » comme un vieil écran (voir .tv-on).
+            <li key={video.youtubeId} className="tv-on" style={{ '--i': i } as CSSProperties}>
               <VideoCard video={video} headingLevel="h3" />
             </li>
           ))}

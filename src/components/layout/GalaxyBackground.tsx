@@ -2,14 +2,13 @@ import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../../motion/effects'
 
 /**
- * Galaxie animée derrière tout le site (canvas 2D, sans dépendance) :
+ * Galaxie animée en haut de chaque page (canvas 2D, sans dépendance) :
  * - une galaxie spirale à trois bras qui tourne lentement (le cœur plus vite que les bras),
  *   faite d'étoiles lumineuses, de nuages de poussière colorés et de régions brillantes ;
- * - un champ d'étoiles en 3 profondeurs qui scintillent (les plus brillantes avec une aigrette)
- *   et glissent au défilement ;
+ * - un champ d'étoiles en 3 profondeurs qui scintillent (les plus brillantes avec une aigrette) ;
  * - de temps en temps, une étoile filante.
  * Rendu par « sprites » lumineux pré-dessinés (points doux plutôt que carrés), en pause
- * quand l'onglet est masqué. « Réduire les animations » : une image fixe.
+ * dès que le haut de la page n'est plus à l'écran ou que l'onglet est masqué. « Réduire les animations » : une image fixe.
  */
 
 type Star = { x: number; y: number; z: number; s: number; tw: number; sp: number; c: number; glint: boolean }
@@ -32,12 +31,13 @@ type Palette = {
   halo: string
 }
 
+// Galaxie bleue : cœur blanc bleuté, bras du bleu ciel au bleu profond, nuages bleus et cyan.
 const DARK: Palette = {
-  stars: ['#ffffff', '#d6e2ff', '#bcc8ff', '#ead9ff'],
-  arm: ['#fff3e8', '#f1dcff', '#c9c2ff', '#a7b8ff', '#8fa6ff', '#7d8cff'],
-  dust: ['#4b5dff', '#7b4dff', '#b04ad9', '#3a7bff'],
-  hot: ['#ff8ad8', '#9ee6ff', '#c7a4ff'],
-  core: ['rgba(255,240,250,0.75)', 'rgba(190,160,255,0.28)', 'rgba(90,100,255,0)'],
+  stars: ['#ffffff', '#d6e6ff', '#b8d4ff', '#c9f1ff'],
+  arm: ['#f2f8ff', '#d4e8ff', '#a9cfff', '#82b4ff', '#5d95ff', '#4a7dff'],
+  dust: ['#2f6bff', '#1f8fff', '#3a55e6', '#22b8ff'],
+  hot: ['#9ee8ff', '#ffffff', '#7fb2ff'],
+  core: ['rgba(235,245,255,0.8)', 'rgba(120,170,255,0.3)', 'rgba(60,110,255,0)'],
   starAlpha: 1,
   armAlpha: 1,
   dustAlpha: 1,
@@ -46,16 +46,16 @@ const DARK: Palette = {
 }
 // Mode clair : galaxie « encre » indigo et violette sur un halo de crépuscule.
 const LIGHT: Palette = {
-  stars: ['#2b3bb5', '#4b3fc4', '#1f5ad0', '#6a3fd0'],
-  arm: ['#5a3ff0', '#4b48e6', '#3d52e0', '#2f4bd8', '#3550d0', '#2a45c8'],
-  dust: ['#5b6cff', '#8b5cf6', '#c084fc', '#60a5fa'],
-  hot: ['#d946ef', '#2563eb', '#7c3aed'],
-  core: ['rgba(110,80,255,0.6)', 'rgba(90,100,240,0.24)', 'rgba(90,100,240,0)'],
+  stars: ['#1f4fd0', '#2b3bb5', '#1a6fe0', '#3058c8'],
+  arm: ['#1d4ed8', '#2563eb', '#1e5ae6', '#1f4fd0', '#2a5bd7', '#1e40af'],
+  dust: ['#3b82f6', '#2563eb', '#60a5fa', '#0ea5e9'],
+  hot: ['#0284c7', '#1d4ed8', '#38bdf8'],
+  core: ['rgba(40,90,240,0.55)', 'rgba(60,120,240,0.22)', 'rgba(60,120,240,0)'],
   starAlpha: 0.85,
   armAlpha: 0.9,
   dustAlpha: 0.75,
   blend: 'source-over',
-  halo: 'rgba(52,44,170,0.16)',
+  halo: 'rgba(30,64,175,0.15)',
 }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
@@ -138,8 +138,10 @@ export function GalaxyBackground() {
 
     const build = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
-      w = window.innerWidth
-      h = window.innerHeight
+      // Le canvas occupe le haut de la page (premier écran) : il défile avec elle.
+      const box = canvas.getBoundingClientRect()
+      w = Math.max(1, box.width)
+      h = Math.max(1, box.height)
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       const small = w < 768
@@ -203,7 +205,7 @@ export function GalaxyBackground() {
 
       // Champ d'étoiles : 3 profondeurs, scintillement, parallaxe au défilement et à la souris.
       for (const st of stars) {
-        const y = (((st.y - sy * st.z * 0.12 + py * st.z * 10) % h) + h) % h
+        const y = (((st.y + py * st.z * 10) % h) + h) % h
         const x = (((st.x + px * st.z * 14) % w) + w) % w
         const tw = 0.5 + 0.5 * Math.sin(st.tw + now * 0.001 * st.sp)
         const a = tw * (0.35 + st.z * 0.65) * pal.starAlpha
@@ -224,7 +226,7 @@ export function GalaxyBackground() {
       const small = w < 768
       const R = small ? Math.max(w, h) * 0.5 : Math.min(w, h) * 0.66
       const cx = (small ? w * 0.62 : w * 0.7) + px * 18
-      const cy = h * 0.34 - Math.min(sy * 0.06, h * 0.3) + py * 12
+      const cy = h * 0.34 + py * 12
       const tilt = 0.42
       const rot = -0.38
       const cr = Math.cos(rot)
@@ -255,7 +257,7 @@ export function GalaxyBackground() {
         ctx.globalCompositeOperation = 'source-over'
         glow(R * 1.05, [
           [0, pal.halo],
-          [1, 'rgba(52,44,170,0)'],
+          [1, 'rgba(30,64,175,0)'],
         ])
         ctx.globalCompositeOperation = pal.blend
       }
@@ -278,8 +280,8 @@ export function GalaxyBackground() {
       glow(
         R * 0.09,
         [
-          [0, dark ? 'rgba(255,250,245,0.95)' : 'rgba(80,60,220,0.7)'],
-          [1, dark ? 'rgba(255,230,250,0)' : 'rgba(80,60,220,0)'],
+          [0, dark ? 'rgba(245,250,255,0.95)' : 'rgba(30,80,220,0.7)'],
+          [1, dark ? 'rgba(210,230,255,0)' : 'rgba(30,80,220,0)'],
         ],
         0.75,
       )
@@ -349,7 +351,14 @@ export function GalaxyBackground() {
       mx = e.clientX / window.innerWidth - 0.5
       my = e.clientY / window.innerHeight - 0.5
     }
-    const onVisibility = () => (document.hidden ? cancelAnimationFrame(raf) : start())
+    // Animation seulement quand le haut de la page est à l'écran et l'onglet visible : rien ne tourne ailleurs.
+    let inView = true
+    const onVisibility = () => (document.hidden || !inView ? cancelAnimationFrame(raf) : start())
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      onVisibility()
+    })
+    io.observe(canvas)
     // Changement de thème : en mode réduit, il faut redessiner l'image fixe.
     const themeObserver = new MutationObserver(() => reduced && draw(performance.now()))
 
@@ -364,6 +373,7 @@ export function GalaxyBackground() {
       window.removeEventListener('resize', onResize)
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('visibilitychange', onVisibility)
+      io.disconnect()
       themeObserver.disconnect()
     }
   }, [])

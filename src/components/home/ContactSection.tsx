@@ -12,10 +12,10 @@ export function ContactSection() {
       aria-labelledby="home-contact-title"
       data-glow="on-blue"
       data-say="home.contact"
-      className="story-band isolate overflow-clip bg-blue-fill py-20 text-on-blue sm:py-28"
+      className="story-band contact-band isolate overflow-clip py-20 text-on-blue sm:py-28"
     >
       <div className="mx-auto grid max-w-[76rem] gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:px-8">
-        <div data-reveal>
+        <div className="letter-slide">
           <h2 id="home-contact-title" className="text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-on-blue">
             {t('footer.ctaTitle')}
             <span
@@ -43,7 +43,8 @@ export function ContactSection() {
             ))}
           </ul>
         </div>
-        <div data-reveal className="rounded-[1.75rem] bg-raised p-5 text-ink-soft shadow-lift sm:p-8">
+        {/* Le formulaire sort comme une lettre de son enveloppe (voir .letter-rise). */}
+        <div className="letter-rise rounded-[1.75rem] bg-raised p-5 text-ink-soft shadow-lift sm:p-8">
           <ContactForm />
         </div>
       </div>

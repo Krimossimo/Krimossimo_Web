@@ -8,7 +8,8 @@ import { formatPrice, pick, useLocale } from '../../hooks/useLocale'
 import { buttonClass } from '../ui/buttonStyles'
 import { ButtonLink } from '../ui/ButtonLink'
 import { DemoBadge } from '../ui/ContentStates'
-import { AlertIcon, CartIcon, CheckIcon, InfoIcon } from '../ui/Icons'
+import { AlertIcon, CartIcon, CheckIcon, DownloadIcon, InfoIcon } from '../ui/Icons'
+import { downloadHref } from '../../content/validation'
 import { PixelMark } from '../ui/PixelMark'
 
 /**
@@ -56,18 +57,24 @@ function OneTimeOfferCard({ offer, catalog, headingLevel }: { offer: Offer; cata
 
   return (
     <article
-      className={`flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
+      id={offer.id}
+      className={`offer-anchor flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
         available ? 'card-lift tilt border-line' : 'border-dashed border-line-strong'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
-        {offer.isDemo && <DemoBadge />}
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {offer.isDemo && <DemoBadge />}
+          {offer.isNew && <NewBadge />}
+        </div>
       </div>
       <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{title}</Heading>
+      <VersionLine offer={offer} />
       <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
 
       <div className="mt-auto pt-8">
+        {offer.download && available && <DownloadLink offer={offer} className="mb-5 w-full" />}
         <div className="border-t border-line pt-5">
           {!available && (
             <p className="mb-2 inline-flex rounded-full bg-surface px-3 py-1 text-sm font-medium text-ink-soft">
@@ -190,7 +197,8 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
 
   return (
     <article
-      className={`flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
+      id={offer.id}
+      className={`offer-anchor flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
         premium && available ? 'premium-frame card-lift border-transparent' : available ? 'card-lift tilt border-line' : 'border-dashed border-line-strong'
       }`}
     >
@@ -198,6 +206,7 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
         <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           {offer.isDemo && <DemoBadge />}
+          {offer.isNew && <NewBadge />}
           {free && <span className="plan-badge-free">{t('shop.free')}</span>}
           {premium && (
             <span className="plan-badge-premium">
@@ -208,6 +217,7 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
         </div>
       </div>
       <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{pick(offer.title, locale)}</Heading>
+      <VersionLine offer={offer} />
       <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
 
       <div className="mt-auto space-y-4 pt-8">
@@ -222,7 +232,9 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
             <p className="text-sm font-medium text-muted">{t('shop.freeVersion')}</p>
             <p className="mt-1 font-display text-[1.35rem] font-semibold tracking-[-0.03em] text-ink">{t('shop.free')}</p>
             {available &&
-              (offer.freeUrl ? (
+              (offer.download ? (
+                <DownloadLink offer={offer} className="mt-4 w-full" primary />
+              ) : offer.freeUrl ? (
                 <a href={offer.freeUrl} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'mt-4 w-full')}>
                   {t('shop.freeDownload')}
                   <span className="sr-only">{t('a11y.external')}</span>
@@ -271,6 +283,8 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
           </div>
         )}
 
+        {!free && offer.download && available && <DownloadLink offer={offer} className="w-full" />}
+
         {offer.conditions && (
           <p className="flex items-start gap-2 text-sm text-muted">
             <InfoIcon className="mt-0.5 size-4 shrink-0 text-blue" />
@@ -284,5 +298,48 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
         )}
       </div>
     </article>
+  )
+}
+
+/** Badge « Nouveau ! » (choisi dans l'admin), avec une petite étincelle. */
+export function NewBadge() {
+  const { t } = useTranslation()
+  return (
+    <span className="new-badge">
+      <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true" shapeRendering="crispEdges">
+        <path fill="currentColor" d="M5 0h2v4h-2zM5 8h2v4h-2zM0 5h4v2h-4zM8 5h4v2h-4zM4 4h4v4h-4z" />
+      </svg>
+      {t('shop.new')}
+    </span>
+  )
+}
+
+/** « Version 1.2.0 » sous le titre, si elle est renseignée. */
+function VersionLine({ offer }: { offer: Offer }) {
+  const { t } = useTranslation()
+  if (!offer.version) return null
+  return <p className="mt-1.5 font-nav text-sm font-medium text-muted">{t('shop.version', { version: offer.version })}</p>
+}
+
+/**
+ * Téléchargement direct du logiciel : fichier .zip du site (attribut download)
+ * ou adresse https (nouvel onglet, ex. une release GitHub).
+ */
+function DownloadLink({ offer, className = '', primary = false }: { offer: Offer; className?: string; primary?: boolean }) {
+  const { t } = useTranslation()
+  if (!offer.download) return null
+  const external = /^https:\/\//i.test(offer.download)
+  const label = offer.version ? t('shop.downloadVersion', { version: offer.version }) : t('shop.download')
+  return (
+    <a
+      href={downloadHref(offer.download)}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : { download: '' })}
+      data-burst=""
+      className={buttonClass(primary ? 'primary' : 'secondary', className)}
+    >
+      <DownloadIcon className="size-[18px]" />
+      {label}
+      {external && <span className="sr-only">{t('a11y.external')}</span>}
+    </a>
   )
 }

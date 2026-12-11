@@ -145,6 +145,15 @@ export type Offer = ContentBase & {
   premiumPerks?: Translatable
   /** Lien de téléchargement ou d'accès à la version gratuite (facultatif). */
   freeUrl?: string
+  /**
+   * Logiciel à télécharger depuis le site : nom d'un fichier .zip placé dans public/downloads/
+   * (ex. « mon-logiciel-1.2.zip »), ou adresse https (ex. une release GitHub pour un gros fichier).
+   */
+  download?: string
+  /** Version affichée (ex. « 1.2.0 »). */
+  version?: string
+  /** Affiche le badge « Nouveau ! ». */
+  isNew?: boolean
 }
 
 /** Formule de vente effective (prix unique par défaut). */

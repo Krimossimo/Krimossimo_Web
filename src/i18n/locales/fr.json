@@ -1,6 +1,5 @@
 {
   "meta": {
-    "siteName": "Krimossimo",
     "tagline": "Créateur de contenu, de sites web et d’applications"
   },
   "a11y": {
@@ -20,12 +19,11 @@
     "projects": "Projets",
     "shop": "Logiciels",
     "games": "Jeux vidéo",
-    "activities": "Activités",
+    "activities": "Vidéos",
     "contact": "Contact"
   },
   "common": {
     "backHome": "Retour à l’accueil",
-    "contactMe": "Me contacter",
     "priceOnRequest": "Prix sur demande",
     "priceFrom": "À partir de {{price}}",
     "free": "Gratuit"
@@ -41,15 +39,12 @@
   },
   "hero": {
     "title": "Créons ensemble",
-    "intro": "Je suis Krimossimo : créateur de contenu, de sites web et d’applications, designer UX/UI et streameur. Je vous aide à créer ce que vous voulez avec l’aide de l’IA générative.",
     "primaryCta": "Voir mes projets",
     "secondaryCta": "Me contacter"
   },
   "projects": {
     "title": "Projets à la une",
-    "lead": "Une sélection de réalisations, entre développement web et création.",
-    "all": "Tous les projets",
-    "featured": "À la une"
+    "all": "Tous les projets"
   },
   "footer": {
     "backToTop": "Retour en haut",
@@ -57,7 +52,6 @@
     "ctaText": "Envoyez-moi un message depuis la page Contact.",
     "ctaButton": "Écrire un message",
     "explore": "Explorer",
-    "follow": "Suivre Krimossimo",
     "rights": "Tous droits réservés."
   },
   "about": {
@@ -103,7 +97,6 @@
     "all": "Tous",
     "count_one": "{{count}} projet",
     "count_other": "{{count}} projets",
-    "viewDetails": "Voir le projet",
     "emptyAllTitle": "Aucun projet publié pour le moment",
     "emptyAllText": "Les projets apparaîtront ici dès leur publication.",
     "emptyFilteredTitle": "Aucun projet dans cette catégorie",
@@ -159,7 +152,11 @@
     "premiumSub": "Avec abonnement",
     "perMonth": "/ mois",
     "perYear": "/ an",
-    "premiumCta": "Passer Premium"
+    "premiumCta": "Passer Premium",
+    "new": "Nouveau !",
+    "version": "Version {{version}}",
+    "download": "Télécharger",
+    "downloadVersion": "Télécharger la v{{version}}"
   },
   "cart": {
     "title": "Panier",
@@ -340,18 +337,14 @@
     "unconfirmedNote": "Votre paiement a peut-être déjà été validé : ne payez pas une seconde fois. Vérifiez d’abord le statut ci-dessous."
   },
   "games": {
-    "title": "Jeux vidéo",
     "lead": "Mes jeux vidéo, avec leur lien de téléchargement ou de boutique officielle.",
     "download": "Télécharger",
     "store": "Voir sur la boutique",
     "storeNamed": "Voir sur {{store}}",
-    "emptyTitle": "Aucun jeu publié pour le moment",
-    "emptyText": "Les jeux apparaîtront ici dès leur publication.",
-    "emptyAction": "Voir mes activités",
     "paid": "Payant"
   },
   "activities": {
-    "title": "Mes activités",
+    "title": "Mes vidéos",
     "lead": "Mes dernières vidéos YouTube, mes replays, mes vidéos tech et mes streams.",
     "watch": "Regarder la vidéo",
     "emptyTitle": "Les vidéos arrivent bientôt",
@@ -529,9 +522,6 @@
       "lead": "Les 50 dernières commandes. Le statut de paiement provient uniquement du serveur et de PayPal : il n’est pas modifiable ici.",
       "empty": "Aucune commande pour le moment.",
       "number": "Commande n° {{id}}",
-      "total": "Total",
-      "date": "Date",
-      "payment": "Paiement",
       "fulfillment": "Réalisation",
       "fulfillments": {
         "todo": "À faire",
@@ -544,7 +534,6 @@
       "saved": "Suivi enregistré.",
       "notPaid": "Le suivi de réalisation s’ouvre une fois le paiement confirmé.",
       "details": "Détails",
-      "customer": "Client",
       "project": "Besoin",
       "reference": "Lien",
       "deadline": "Délai",
@@ -701,7 +690,8 @@
         "quantity": "Nombre entier entre 1 et 20.",
         "imageRequired": "Une image est obligatoire.",
         "stack": "20 éléments maximum, 40 caractères chacun.",
-        "plans": "Cochez au moins une version : gratuite ou premium."
+        "plans": "Cochez au moins une version : gratuite ou premium.",
+        "download": "Nom de fichier .zip simple (lettres, chiffres, tirets, ex. mon-logiciel-1.2.zip) ou adresse https://."
       }
     },
     "image": {
@@ -784,7 +774,8 @@
       "sections": {
         "main": "Informations",
         "price": "Formule et prix",
-        "availability": "Disponibilité et conditions"
+        "availability": "Disponibilité et conditions",
+        "download": "Téléchargement et version"
       },
       "fields": {
         "title": "Titre",
@@ -807,7 +798,16 @@
         "premiumPriceHint": "Ex. 4,99. Vide = « Prix sur demande ». Indicatif : rien n’est encaissé en ligne.",
         "premiumPeriod": "Période",
         "premiumPerks": "Avantages Premium (facultatif)",
-        "premiumPerksHint": "Un avantage par ligne : ils s’affichent en liste cochée dans le panneau Premium."
+        "premiumPerksHint": "Un avantage par ligne : ils s’affichent en liste cochée dans le panneau Premium.",
+        "version": "Version (facultatif)",
+        "versionHint": "Ex. 1.2.0. Affichée sous le titre et sur le CD de l’accueil.",
+        "isNew": "Afficher « Nouveau ! »",
+        "isNewHint": "Badge sur la page Logiciels et sur le CD de l’accueil.",
+        "downloadEnabled": "Télécharger",
+        "downloadEnabledHint": "Les visiteurs téléchargent le logiciel (.zip) directement depuis le site.",
+        "download": "Fichier .zip",
+        "downloadHint": "Nom du fichier déposé dans le dossier public/downloads/ du site (ex. mon-logiciel-1.2.zip), puis poussé sur GitHub. Ou une adresse https:// (ex. une release GitHub pour un fichier de plus de 100 Mo).",
+        "downloadTest": "Tester le lien"
       },
       "priceModes": {
         "fixed": {
@@ -944,8 +944,9 @@
     "marqueeLabel": "Ce que je fais",
     "scroll": "Découvrir",
     "shopAll": "Voir les logiciels",
-    "activitiesAll": "Toutes mes activités",
-    "aboutMore": "En savoir plus"
+    "activitiesAll": "Toutes mes vidéos",
+    "aboutMore": "En savoir plus",
+    "discOpen": "{{title}} : voir sur la page Logiciels"
   },
   "buddy": {
     "show": "Rappeler Kosmo",
@@ -956,7 +957,7 @@
       "home.hero": "Salut, moi c’est Kosmo ! Je t’accompagne pendant toute la visite.",
       "home.projets": "Voici les projets à la une. Passe la souris dessus, ils bougent !",
       "home.boutique": "Des logiciels gratuits ou premium, c’est juste ici !",
-      "home.activites": "Les dernières vidéos et les lives, c’est par là.",
+      "home.activites": "Les dernières vidéos et les lives, c’est par là. Ça s’allume !",
       "home.a-propos": "Tu veux savoir qui se cache derrière Krimossimo ?",
       "home.contact": "Un projet en tête ? Laisse un message juste ici.",
       "route.projects": "Bienvenue dans la galerie ! Tu peux filtrer les projets par type.",

@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react'
 import { prefersReducedMotion } from '../../motion/effects'
 
 /**
- * Fond du hero : une grille de pixels qui s'allument sous le pointeur (ou le doigt)
+ * Fond du hero : des pixels (invisibles au repos) qui s'allument sous le pointeur (ou le doigt)
  * et laissent une traînée, avec quelques étincelles au repos.
  * Dessiné sur un <canvas>, en pause hors écran ou onglet masqué.
  * Avec « réduire les animations » : grille fixe, sans mouvement.
@@ -33,7 +33,6 @@ export function PixelField({ areaRef }: { areaRef: RefObject<HTMLElement | null>
     let rows = 0
     let energy = new Float32Array(0)
     let blue: Rgb = [23, 72, 208]
-    let dot: Rgb = [201, 207, 219]
     let dark = false
     let frame = 0
     let running = false
@@ -43,7 +42,6 @@ export function PixelField({ areaRef }: { areaRef: RefObject<HTMLElement | null>
     const readColors = () => {
       const css = getComputedStyle(document.documentElement)
       blue = toRgb(css.getPropertyValue('--k-blue'), blue)
-      dot = toRgb(css.getPropertyValue('--k-line-strong'), dot)
       dark = document.documentElement.classList.contains('dark')
     }
 
@@ -69,13 +67,11 @@ export function PixelField({ areaRef }: { areaRef: RefObject<HTMLElement | null>
           const e = energy[y * cols + x]
           const cx = offX + x * CELL
           const cy = offY + y * CELL
+          // Seules les cellules « chargées » (souris, étincelles) s'affichent : pas de grille de points au repos.
           if (e > 0.02) {
             const size = 3 + e * (CELL - 9)
             ctx.fillStyle = `rgb(${blue[0]} ${blue[1]} ${blue[2]} / ${Math.min(1, 0.15 + e * (dark ? 0.85 : 0.75))})`
             ctx.fillRect(cx - size / 2, cy - size / 2, size, size)
-          } else {
-            ctx.fillStyle = `rgb(${dot[0]} ${dot[1]} ${dot[2]} / ${dark ? 0.9 : 0.75})`
-            ctx.fillRect(cx - 1.5, cy - 1.5, 3, 3)
           }
         }
       }

@@ -8,6 +8,8 @@ import { AdminHeading, BilingualField, ConfirmDialog, Field, inputClass } from '
 import { useFieldError } from '../editorHooks'
 import { emptyOfferForm, limits, offerFormFromDoc, offerInput, priceModes, slugify, validateOfferForm, type OfferForm } from '../forms'
 import { RequireAdmin } from '../RequireAdmin'
+import { downloadHref, safeDownload } from '../../content/validation'
+import { DownloadIcon } from '../../components/ui/Icons'
 import { useContentEditor } from '../useContentEditor'
 
 const LIST = '/admin/shop'
@@ -311,6 +313,81 @@ function OfferEditor({ id }: { id: string | null }) {
               />
             </Field>
             </>
+          )}
+        </FormSection>
+
+        <FormSection title={t('admin.shop.sections.download')}>
+          <div className="grid gap-5 sm:grid-cols-[14rem_1fr] sm:items-start">
+            <Field id={`${uid}-version`} label={t('admin.shop.fields.version')} hint={t('admin.shop.fields.versionHint')} error={fieldError('version')}>
+              <input
+                id={`${uid}-version`}
+                name="version"
+                placeholder="1.0.0"
+                value={form.version}
+                maxLength={30}
+                onChange={(e) => setForm((f) => ({ ...f, version: e.target.value }))}
+                aria-invalid={fieldError('version') ? true : undefined}
+                className={inputClass}
+              />
+            </Field>
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 sm:mt-7 ${form.isNew ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
+            >
+              <input
+                type="checkbox"
+                name="isNew"
+                checked={form.isNew}
+                onChange={(e) => setForm((f) => ({ ...f, isNew: e.target.checked }))}
+                className="mt-1 accent-[var(--k-blue)]"
+              />
+              <span>
+                <span className="block font-medium text-ink">{t('admin.shop.fields.isNew')}</span>
+                <span className="block text-sm text-muted">{t('admin.shop.fields.isNewHint')}</span>
+              </span>
+            </label>
+          </div>
+
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${form.downloadEnabled ? 'border-blue bg-blue-tint' : 'border-line-strong'}`}
+          >
+            <input
+              type="checkbox"
+              name="downloadEnabled"
+              checked={form.downloadEnabled}
+              onChange={(e) => setForm((f) => ({ ...f, downloadEnabled: e.target.checked }))}
+              className="mt-1 accent-[var(--k-blue)]"
+            />
+            <span>
+              <span className="block font-medium text-ink">{t('admin.shop.fields.downloadEnabled')}</span>
+              <span className="block text-sm text-muted">{t('admin.shop.fields.downloadEnabledHint')}</span>
+            </span>
+          </label>
+
+          {form.downloadEnabled && (
+            <Field id={`${uid}-download`} label={t('admin.shop.fields.download')} hint={t('admin.shop.fields.downloadHint')} error={fieldError('download')}>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input
+                  id={`${uid}-download`}
+                  name="download"
+                  placeholder="mon-logiciel-1.0.zip"
+                  value={form.download}
+                  onChange={(e) => setForm((f) => ({ ...f, download: e.target.value }))}
+                  aria-invalid={fieldError('download') ? true : undefined}
+                  className={inputClass}
+                />
+                {safeDownload(form.download) && (
+                  <a
+                    href={downloadHref(safeDownload(form.download) as string)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink"
+                  >
+                    <DownloadIcon className="size-[18px]" />
+                    {t('admin.shop.fields.downloadTest')}
+                  </a>
+                )}
+              </div>
+            </Field>
           )}
         </FormSection>
 

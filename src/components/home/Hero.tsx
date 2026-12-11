@@ -47,11 +47,7 @@ export function Hero() {
           </h1>
 
           <div className="hero-rest flex flex-col items-center">
-          <p className="k-fade-late mt-[min(1.75rem,2.6svh)] max-w-[38rem] text-[1.02rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
-            {t('hero.intro')}
-          </p>
-
-          <div className="k-fade-later mt-[min(2.5rem,3.6svh)] flex flex-wrap justify-center gap-3">
+          <div className="k-fade-later mt-[min(2.75rem,4svh)] flex flex-wrap justify-center gap-3">
             <ButtonLink to="/projects">{t('hero.primaryCta')}</ButtonLink>
             <ButtonLink to="/contact" variant="secondary">
               {t('hero.secondaryCta')}

@@ -11,7 +11,7 @@ import {
   type ProjectFilter,
 } from '../content'
 import { projectCategories, type Project } from '../types/content'
-import { ProjectCard } from '../components/projects/ProjectCard'
+import { ProjectLibrary } from '../components/projects/ProjectTile'
 import { GameCard } from '../components/games/GameCard'
 import { ProjectRow } from '../components/projects/ProjectRow'
 import { ContentError, ContentLoading, DemoNotice } from '../components/ui/ContentStates'
@@ -137,10 +137,9 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
   )
 }
 
-/** Projets perso : mis en avant (grande carte pour le premier, puis grandes cartes sur deux colonnes). */
+/** Projets perso : rangés en bibliothèque, tuiles carrées côte à côte. */
 function PersonalProjects({ projects }: { projects: Project[] }) {
   const { t } = useTranslation()
-  const [first, ...others] = projects
   return (
     <section aria-labelledby="personal-projects-title" data-say="projects.personal" className="mt-12">
       <div data-reveal>
@@ -149,18 +148,9 @@ function PersonalProjects({ projects }: { projects: Project[] }) {
         </h2>
         <p className="mt-2 max-w-2xl text-muted">{t('projectsPage.personalLead')}</p>
       </div>
-      <div data-reveal className="mt-8">
-        <ProjectCard project={first} variant="wide" showCta headingLevel="h3" />
+      <div className="mt-8">
+        <ProjectLibrary projects={projects} />
       </div>
-      {others.length > 0 && (
-        <ul className="mt-6 grid gap-6 md:grid-cols-2">
-          {others.map((project, i) => (
-            <li key={project.id} data-reveal style={{ '--i': i } as CSSProperties}>
-              <ProjectCard project={project} showCta headingLevel="h3" />
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   )
 }

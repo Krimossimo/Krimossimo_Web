@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseOffer } from '../content/validation'
+import { downloadHref, parseOffer, safeDownload } from '../content/validation'
 import { isPurchasable } from '../cart/cart'
 import { emptyOfferForm, offerFormFromDoc, offerInput, validateOfferForm, type OfferForm } from './forms'
 
@@ -81,5 +81,23 @@ describe('logiciels gratuits et premium', () => {
     if (!parsed.ok) return
     expect(parsed.value.price).toBeNull()
     expect(isPurchasable(parsed.value)).toBe(false)
+  })
+
+  it('téléchargement : nom de .zip sûr ou adresse https, version et « Nouveau ! »', () => {
+    expect(safeDownload('mon-logiciel-1.2.zip')).toBe('mon-logiciel-1.2.zip')
+    expect(safeDownload('https://github.com/moi/app/releases/download/v1/app.zip')).toBe('https://github.com/moi/app/releases/download/v1/app.zip')
+    expect(safeDownload('../secret.zip')).toBeNull()
+    expect(safeDownload('dossier/app.zip')).toBeNull()
+    expect(safeDownload('app.exe')).toBeNull()
+    expect(safeDownload('javascript:alert(1)')).toBeNull()
+    expect(downloadHref('app.zip')).toMatch(/downloads\/app\.zip$/)
+
+    const doc = offerInput(base({ downloadEnabled: true, download: ' app-2.0.zip ', version: ' 2.0 ', isNew: true }))
+    expect(doc.download).toBe('app-2.0.zip')
+    expect(doc.version).toBe('2.0')
+    expect(doc.isNew).toBe(true)
+    expect(offerInput(base({ downloadEnabled: false, download: 'app.zip' })).download).toBeUndefined()
+    expect(validateOfferForm(base({ downloadEnabled: true })).download).toEqual({ code: 'required' })
+    expect(validateOfferForm(base({ downloadEnabled: true, download: 'mon app.zip' })).download).toEqual({ code: 'download' })
   })
 })

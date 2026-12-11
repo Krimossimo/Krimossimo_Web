@@ -16,15 +16,7 @@ export function VideoCard({ video, headingLevel = 'h2' }: { video: Video; headin
 
   return (
     <article className="card-lift tilt group flex h-full flex-col rounded-[1.5rem] border border-line bg-raised p-3">
-      <div className="relative">
-        <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[1.1rem]" />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-3 left-3 inline-flex size-11 items-center justify-center rounded-full bg-bg text-ink transition-colors duration-150 group-hover:bg-blue-fill group-hover:text-on-blue"
-        >
-          <PlayIcon className="size-[18px] translate-x-px" />
-        </span>
-      </div>
+      <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[1.1rem]" />
       <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
         {date && (
           <p className="text-sm text-muted">

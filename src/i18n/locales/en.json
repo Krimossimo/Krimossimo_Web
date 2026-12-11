@@ -1,6 +1,5 @@
 {
   "meta": {
-    "siteName": "Krimossimo",
     "tagline": "Content creator, website and app maker"
   },
   "a11y": {
@@ -20,12 +19,11 @@
     "projects": "Projects",
     "shop": "Software",
     "games": "Video games",
-    "activities": "Activities",
+    "activities": "Videos",
     "contact": "Contact"
   },
   "common": {
     "backHome": "Back to home",
-    "contactMe": "Get in touch",
     "priceOnRequest": "Price on request",
     "priceFrom": "From {{price}}",
     "free": "Free"
@@ -41,15 +39,12 @@
   },
   "hero": {
     "title": "Let’s create together",
-    "intro": "I’m Krimossimo: content creator, website and app maker, UX/UI designer and streamer. I help you create whatever you want with the help of generative AI.",
     "primaryCta": "See my projects",
     "secondaryCta": "Get in touch"
   },
   "projects": {
     "title": "Featured projects",
-    "lead": "A selection of work, across web development and creation.",
-    "all": "All projects",
-    "featured": "Featured"
+    "all": "All projects"
   },
   "footer": {
     "backToTop": "Back to top",
@@ -57,7 +52,6 @@
     "ctaText": "Send me a message from the Contact page.",
     "ctaButton": "Write a message",
     "explore": "Explore",
-    "follow": "Follow Krimossimo",
     "rights": "All rights reserved."
   },
   "about": {
@@ -103,7 +97,6 @@
     "all": "All",
     "count_one": "{{count}} project",
     "count_other": "{{count}} projects",
-    "viewDetails": "View project",
     "emptyAllTitle": "No projects published yet",
     "emptyAllText": "Projects will appear here as soon as they are published.",
     "emptyFilteredTitle": "No projects in this category",
@@ -159,7 +152,11 @@
     "premiumSub": "With subscription",
     "perMonth": "/ month",
     "perYear": "/ year",
-    "premiumCta": "Go Premium"
+    "premiumCta": "Go Premium",
+    "new": "New!",
+    "version": "Version {{version}}",
+    "download": "Download",
+    "downloadVersion": "Download v{{version}}"
   },
   "cart": {
     "title": "Cart",
@@ -340,18 +337,14 @@
     "unconfirmedNote": "Your payment may already have gone through: do not pay a second time. Check the status below first."
   },
   "games": {
-    "title": "Video games",
     "lead": "My video games, with their download link or official store page.",
     "download": "Download",
     "store": "View in store",
     "storeNamed": "View on {{store}}",
-    "emptyTitle": "No games published yet",
-    "emptyText": "Games will appear here as soon as they are published.",
-    "emptyAction": "See my activities",
     "paid": "Paid"
   },
   "activities": {
-    "title": "My activities",
+    "title": "My videos",
     "lead": "My latest YouTube videos, replays, tech videos and streams.",
     "watch": "Watch the video",
     "emptyTitle": "Videos are coming soon",
@@ -529,9 +522,6 @@
       "lead": "The 50 latest orders. Payment status comes only from the server and PayPal: it cannot be changed here.",
       "empty": "No orders yet.",
       "number": "Order no. {{id}}",
-      "total": "Total",
-      "date": "Date",
-      "payment": "Payment",
       "fulfillment": "Delivery",
       "fulfillments": {
         "todo": "To do",
@@ -544,7 +534,6 @@
       "saved": "Progress saved.",
       "notPaid": "Delivery tracking opens once payment is confirmed.",
       "details": "Details",
-      "customer": "Customer",
       "project": "Needs",
       "reference": "Link",
       "deadline": "Timeline",
@@ -701,7 +690,8 @@
         "quantity": "Whole number between 1 and 20.",
         "imageRequired": "An image is required.",
         "stack": "20 items maximum, 40 characters each.",
-        "plans": "Tick at least one version: free or premium."
+        "plans": "Tick at least one version: free or premium.",
+        "download": "Simple .zip file name (letters, digits, dashes, e.g. my-app-1.2.zip) or an https:// address."
       }
     },
     "image": {
@@ -784,7 +774,8 @@
       "sections": {
         "main": "Details",
         "price": "Plan and price",
-        "availability": "Availability and terms"
+        "availability": "Availability and terms",
+        "download": "Download and version"
       },
       "fields": {
         "title": "Title",
@@ -807,7 +798,16 @@
         "premiumPriceHint": "E.g. 4.99. Empty = “Price on request”. Indicative: nothing is charged online.",
         "premiumPeriod": "Period",
         "premiumPerks": "Premium perks (optional)",
-        "premiumPerksHint": "One perk per line: shown as a checklist in the Premium panel."
+        "premiumPerksHint": "One perk per line: shown as a checklist in the Premium panel.",
+        "version": "Version (optional)",
+        "versionHint": "E.g. 1.2.0. Shown under the title and on the home page CD.",
+        "isNew": "Show “New!”",
+        "isNewHint": "Badge on the Software page and on the home page CD.",
+        "downloadEnabled": "Download",
+        "downloadEnabledHint": "Visitors download the software (.zip) directly from the site.",
+        "download": ".zip file",
+        "downloadHint": "Name of the file placed in the site’s public/downloads/ folder (e.g. my-app-1.2.zip), then pushed to GitHub. Or an https:// address (e.g. a GitHub release for files over 100 MB).",
+        "downloadTest": "Test the link"
       },
       "priceModes": {
         "fixed": {
@@ -944,8 +944,9 @@
     "marqueeLabel": "What I do",
     "scroll": "Explore",
     "shopAll": "See the software",
-    "activitiesAll": "All my activities",
-    "aboutMore": "Learn more"
+    "activitiesAll": "All my videos",
+    "aboutMore": "Learn more",
+    "discOpen": "{{title}}: see it on the Software page"
   },
   "buddy": {
     "show": "Call Kosmo back",
@@ -956,7 +957,7 @@
       "home.hero": "Hi, I’m Kosmo! I’ll keep you company during the whole visit.",
       "home.projets": "Here are the featured projects. Hover them, they move!",
       "home.boutique": "Free or premium software, right here!",
-      "home.activites": "The latest videos and streams are this way.",
+      "home.activites": "The latest videos and streams are this way. Switching on!",
       "home.a-propos": "Want to know who’s behind Krimossimo?",
       "home.contact": "Got a project in mind? Leave a message right here.",
       "route.projects": "Welcome to the gallery! You can filter projects by type.",

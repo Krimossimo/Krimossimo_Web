@@ -23,16 +23,19 @@ export function Layout() {
 
   return (
     <GameProvider>
-      {/* Fond galaxie : nébuleuses floues + galaxie spirale et étoiles animées. */}
+      {/* Fond : nébuleuses floues sur toute la page… */}
       <div aria-hidden="true" className="k-ambient">
         <div className="k-ambient-inner">
           <span />
           <span />
           <span />
         </div>
-        <GalaxyBackground />
       </div>
-      <div className="flex min-h-dvh flex-col">
+      <div className="relative flex min-h-dvh flex-col">
+        {/* …et la galaxie animée, uniquement en haut de la page. */}
+        <div aria-hidden="true" className="galaxy-top">
+          <GalaxyBackground />
+        </div>
         <a
           href="#main"
           className="sr-only z-50 rounded-lg bg-blue-fill px-4 py-2 text-on-blue focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
