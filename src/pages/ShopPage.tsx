@@ -58,7 +58,7 @@ export default function ShopPage() {
                 <DemoNotice />
               </div>
             )}
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-6">
               {state.data.map((offer, i) => (
                 <li key={offer.id} data-reveal style={{ '--i': i } as CSSProperties}>
                   <OfferCard offer={offer} catalog={state.data} />

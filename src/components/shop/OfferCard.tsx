@@ -10,10 +10,11 @@ import { ButtonLink } from '../ui/ButtonLink'
 import { DemoBadge } from '../ui/ContentStates'
 import { AlertIcon, CartIcon, CheckIcon, DownloadIcon, InfoIcon } from '../ui/Icons'
 import { downloadHref } from '../../content/validation'
-import { PixelMark } from '../ui/PixelMark'
+import { CdJacket } from './CdJacket'
 
 /**
- * Carte d'offre.
+ * Produit de la page Logiciels, en rangée : pochette de CD à gauche (le disque sort au survol),
+ * titre, description et formule à droite.
  * - Prix fixe et disponible : « Ajouter au panier » (puis « Voir le panier »).
  * - Prix absent ou « à partir de » : « Demander un devis » (formulaire de contact).
  * - Rupture de stock : visible, non commandable, avec un lien pour poser une question.
@@ -58,22 +59,25 @@ function OneTimeOfferCard({ offer, catalog, headingLevel }: { offer: Offer; cata
   return (
     <article
       id={offer.id}
-      className={`offer-anchor flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
-        available ? 'card-lift tilt border-line' : 'border-dashed border-line-strong'
+      className={`offer-anchor offer-row cd rounded-[var(--r-lg)] border bg-raised ${
+        available ? 'card-lift border-line' : 'border-dashed border-line-strong'
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+      <div className="offer-row-media">
+        <CdJacket offer={offer} />
+      </div>
+      <div className="offer-row-main">
+      <div>
+        <div className="flex flex-wrap items-center gap-1.5">
           {offer.isDemo && <DemoBadge />}
           {offer.isNew && <NewBadge />}
         </div>
+        <Heading className="mt-3 text-[clamp(1.35rem,2.4vw,1.7rem)] font-semibold leading-snug tracking-[-0.025em]">{title}</Heading>
+        <VersionLine offer={offer} />
+        <p className="mt-3 max-w-[62ch] text-muted">{pick(offer.description, locale)}</p>
       </div>
-      <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{title}</Heading>
-      <VersionLine offer={offer} />
-      <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
 
-      <div className="mt-auto pt-8">
+      <div className="offer-row-plans w-full max-w-md">
         {offer.download && available && <DownloadLink offer={offer} className="mb-5 w-full" />}
         <div className="border-t border-line pt-5">
           {!available && (
@@ -154,6 +158,7 @@ function OneTimeOfferCard({ offer, catalog, headingLevel }: { offer: Offer; cata
           {feedback?.text}
         </p>
       </div>
+      </div>
     </article>
   )
 }
@@ -198,13 +203,16 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
   return (
     <article
       id={offer.id}
-      className={`offer-anchor flex h-full flex-col rounded-[1.5rem] border bg-raised p-6 sm:p-7 ${
-        premium && available ? 'premium-frame card-lift border-transparent' : available ? 'card-lift tilt border-line' : 'border-dashed border-line-strong'
+      className={`offer-anchor offer-row cd rounded-[var(--r-lg)] border bg-raised ${
+        premium && available ? 'premium-frame card-lift border-transparent' : available ? 'card-lift border-line' : 'border-dashed border-line-strong'
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <PixelMark seed={`offer-${offer.id}`} animate={available} className={`size-12 ${available ? 'text-blue' : 'text-muted'}`} />
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+      <div className="offer-row-media">
+        <CdJacket offer={offer} />
+      </div>
+      <div className="offer-row-main">
+      <div>
+        <div className="flex flex-wrap items-center gap-1.5">
           {offer.isDemo && <DemoBadge />}
           {offer.isNew && <NewBadge />}
           {free && <span className="plan-badge-free">{t('shop.free')}</span>}
@@ -215,20 +223,21 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
             </span>
           )}
         </div>
+        <Heading className="mt-3 text-[clamp(1.35rem,2.4vw,1.7rem)] font-semibold leading-snug tracking-[-0.025em]">{pick(offer.title, locale)}</Heading>
+        <VersionLine offer={offer} />
+        <p className="mt-3 max-w-[62ch] text-muted">{pick(offer.description, locale)}</p>
       </div>
-      <Heading className="mt-6 text-[1.35rem] font-semibold leading-snug tracking-[-0.025em]">{pick(offer.title, locale)}</Heading>
-      <VersionLine offer={offer} />
-      <p className="mt-3 text-muted">{pick(offer.description, locale)}</p>
 
-      <div className="mt-auto space-y-4 pt-8">
+      <div className="offer-row-plans space-y-4">
         {!available && (
           <p className="inline-flex rounded-full bg-surface px-3 py-1 text-sm font-medium text-ink-soft">
             {outOfStock ? t('shop.outOfStock') : t('shop.unavailable')}
           </p>
         )}
 
+        <div className={free && premium ? 'grid gap-4 lg:grid-cols-[1fr_1.25fr] lg:items-start' : 'grid max-w-xl gap-4'}>
         {free && (
-          <div className="rounded-[1.1rem] border border-line p-4">
+          <div className="rounded-[var(--r-md)] border border-line p-4">
             <p className="text-sm font-medium text-muted">{t('shop.freeVersion')}</p>
             <p className="mt-1 font-display text-[1.35rem] font-semibold tracking-[-0.03em] text-ink">{t('shop.free')}</p>
             {available &&
@@ -283,7 +292,9 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
           </div>
         )}
 
-        {!free && offer.download && available && <DownloadLink offer={offer} className="w-full" />}
+        </div>
+
+        {!free && offer.download && available && <DownloadLink offer={offer} className="w-full max-w-xl" />}
 
         {offer.conditions && (
           <p className="flex items-start gap-2 text-sm text-muted">
@@ -296,6 +307,7 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
             {t('cart.ask')}
           </Link>
         )}
+      </div>
       </div>
     </article>
   )

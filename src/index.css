@@ -2242,6 +2242,34 @@ html:not(.dark) .cartridge-grip {
   }
 }
 
+/* Page Logiciels : un produit par rangée, pochette à gauche, texte puis formule. */
+.offer-row {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.offer-row-media {
+  width: min(11rem, 60%);
+}
+.offer-row-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .offer-row {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .offer-row-media {
+    width: 100%;
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
 /* Page Logiciels : le produit choisi depuis un CD de l'accueil s'illumine. */
 .offer-anchor {
   scroll-margin-top: 6rem;
