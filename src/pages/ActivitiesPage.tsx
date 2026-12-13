@@ -1,18 +1,16 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { contentService } from '../content'
-import { socials } from '../config/site'
 import { VideoCard } from '../components/activities/VideoCard'
 import { YouTubeChannels } from '../components/activities/YouTubeChannels'
+import { ChannelStrip } from '../components/activities/ChannelStrip'
+import { VideoStandby } from '../components/activities/VideoStandby'
 import { ContentError, ContentLoading } from '../components/ui/ContentStates'
-import { EmptyState } from '../components/ui/EmptyState'
-import { SocialIcon } from '../components/ui/Icons'
 import { PageHeader, PageSection } from '../components/ui/PageHeader'
 import { useContent } from '../hooks/useContent'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { isYouTubeConfigured } from '../lib/youtube'
 import type { Video } from '../types/content'
-import { buttonClass } from '../components/ui/buttonStyles'
 
 // Avec l'API YouTube, la liste manuelle n'est pas chargée.
 const noVideos = (): Promise<Video[]> => Promise.resolve([])
@@ -22,46 +20,13 @@ export default function ActivitiesPage() {
   useDocumentTitle(t('activities.title'))
 
   const state = useContent(isYouTubeConfigured ? noVideos : contentService.videos)
-  const youtube = socials.find((s) => s.id === 'youtube')
-  const twitch = socials.find((s) => s.id === 'twitch')
-
-  const channelLinks = (
-    <>
-      {youtube && (
-        <a
-          href={youtube.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-burst=""
-          className={buttonClass('primary')}
-        >
-          <SocialIcon id="youtube" className="size-[18px]" />
-          {t('activities.youtube')}
-          <span className="sr-only">{t('a11y.external')}</span>
-        </a>
-      )}
-      {twitch && (
-        <a
-          href={twitch.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClass('secondary')}
-        >
-          <SocialIcon id="twitch" className="size-[18px]" />
-          {t('activities.twitch')}
-          <span className="sr-only">{t('a11y.external')}</span>
-        </a>
-      )}
-    </>
-  )
-
   // Clé YouTube configurée : dernières vidéos des trois chaînes, lues sur l'API YouTube.
   if (isYouTubeConfigured) {
     return (
       <PageSection>
         <PageHeader title={t('activities.title')} lead={t('activities.lead')} />
+        <ChannelStrip />
         <YouTubeChannels />
-        <div className="mt-14 flex flex-col gap-3 sm:flex-row">{channelLinks}</div>
       </PageSection>
     )
   }
@@ -70,30 +35,26 @@ export default function ActivitiesPage() {
   return (
     <PageSection>
       <PageHeader title={t('activities.title')} lead={t('activities.lead')} />
+      <ChannelStrip />
 
       {state.status === 'loading' && <ContentLoading className="mt-12" />}
       {state.status === 'error' && (
-        <div className="mt-12 space-y-6">
+        <div className="mt-12">
           <ContentError onRetry={state.retry} />
-          <div className="flex flex-col gap-3 sm:flex-row">{channelLinks}</div>
         </div>
       )}
       {state.status === 'ready' &&
         (state.data.length === 0 ? (
-          <div className="mt-12 space-y-6">
-            <EmptyState seed="activities-empty" title={t('activities.emptyTitle')} text={t('activities.emptyText')} />
-            <div className="flex flex-col gap-3 sm:flex-row">{channelLinks}</div>
-          </div>
+          <VideoStandby className="mt-12" />
         ) : (
           <>
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {state.data.map((video, i) => (
                 <li key={video.youtubeId} data-reveal style={{ '--i': i } as CSSProperties}>
                   <VideoCard video={video} />
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">{channelLinks}</div>
           </>
         ))}
     </PageSection>

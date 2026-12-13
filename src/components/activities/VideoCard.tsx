@@ -5,7 +5,7 @@ import { buttonClass } from '../ui/buttonStyles'
 import { CoverImage } from '../ui/CoverImage'
 import { PlayIcon } from '../ui/Icons'
 
-/** Carte vidéo : miniature, titre, date et bouton qui ouvre la vidéo sur YouTube. */
+/** Vidéo : un écran (la miniature dans son cadre), puis la date, le titre et le bouton qui ouvre la vidéo sur YouTube. */
 export function VideoCard({ video, headingLevel = 'h2' }: { video: Video; headingLevel?: 'h2' | 'h3' }) {
   const Heading = headingLevel
   const { t } = useTranslation()
@@ -15,21 +15,24 @@ export function VideoCard({ video, headingLevel = 'h2' }: { video: Video; headin
   const date = formatDate(video.publishedAt, locale)
 
   return (
-    <article className="card-lift tilt group flex h-full flex-col rounded-[1.5rem] border border-line bg-raised p-3">
-      <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[1.1rem]" />
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
+    <article className="group flex h-full flex-col">
+      {/* L'écran : la miniature dans un cadre sombre, avec un reflet et des lignes de balayage au survol. */}
+      <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="screen block">
+        <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[0.6rem]" />
+      </a>
+      <div className="flex flex-1 flex-col px-1 pt-4">
         {date && (
           <p className="text-sm text-muted">
             <time dateTime={video.publishedAt}>{date}</time>
           </p>
         )}
         <Heading className="mt-1.5 line-clamp-2 text-[1.15rem] font-semibold leading-snug tracking-[-0.02em]">{video.title}</Heading>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto pt-4">
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClass('secondary', 'w-full hover:border-blue! hover:text-blue')}
+            className={buttonClass('secondary', 'hover:border-blue! hover:text-blue')}
           >
             <PlayIcon className="size-4" />
             {t('activities.watch')}
