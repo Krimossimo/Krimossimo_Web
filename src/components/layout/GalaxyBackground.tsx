@@ -3,9 +3,9 @@ import { prefersReducedMotion } from '../../motion/effects'
 
 /**
  * Fond animé en haut de chaque page (canvas 2D, sans dépendance).
- * Mode sombre : une galaxie. Mode clair : un soleil, à gauche.
- * Au changement de thème, la galaxie s'éloigne et s'efface pendant que le soleil se lève
- * (et l'inverse : le soleil se couche, la galaxie revient).
+ * Mode sombre : une galaxie lumineuse. Mode clair : la même galaxie tracée à l'encre bleue,
+ * comme sur une carte du ciel (orbites en pointillés, constellations, repères).
+ * Au changement de thème, l'une se fond dans l'autre et la carte du ciel apparaît ou s'efface.
  *
  * La galaxie :
  * - une galaxie spirale à trois bras qui tourne lentement (le cœur plus vite que les bras),
@@ -19,7 +19,6 @@ import { prefersReducedMotion } from '../../motion/effects'
 type Star = { x: number; y: number; z: number; s: number; tw: number; sp: number; c: number; glint: boolean }
 type Particle = { r: number; a: number; w: number; size: number; c: number; al: number; off: number }
 type Comet = { x: number; y: number; vx: number; vy: number; life: number }
-type Mote = { x: number; y: number; z: number; s: number; ph: number }
 
 type Palette = {
   stars: string[]
@@ -125,8 +124,8 @@ export function GalaxyBackground() {
     let dust: Particle[] = []
     let hot: Particle[] = []
     let comet: Comet | null = null
-    let motes: Mote[] = []
-    // 0 = galaxie, 1 = soleil ; « target » suit le thème, « mix » y glisse en douceur.
+    let links: [number, number][] = []
+    // 0 = galaxie lumineuse (sombre), 1 = galaxie à l'encre (clair) ; « mix » glisse vers « target ».
     let mix = isDark() ? 0 : 1
     let target = mix
     let nextComet = performance.now() + rand(4000, 9000)
@@ -169,13 +168,21 @@ export function GalaxyBackground() {
           glint: z === 1 && Math.random() < 0.18,
         }
       })
-      motes = Array.from({ length: small ? 28 : 60 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        z: rand(0.3, 1),
-        s: rand(1, 2.6),
-        ph: rand(0, Math.PI * 2),
-      }))
+      links = []
+      const near = stars.map((st, i) => ({ st, i })).filter(({ st }) => st.z === 1)
+      for (const { st, i } of near.slice(0, 22)) {
+        let best = -1
+        let bestD = Infinity
+        for (const { st: o, i: j } of near) {
+          if (j === i) continue
+          const d = Math.hypot(o.x - st.x, o.y - st.y)
+          if (d < bestD && d < Math.min(w, h) * 0.22) {
+            bestD = d
+            best = j
+          }
+        }
+        if (best >= 0) links.push([i, best])
+      }
       // Étoiles des bras : denses près du cœur, plus diffuses au bord.
       arm = Array.from({ length: small ? 1400 : 3200 }, () => {
         const t = Math.random() ** 0.85
@@ -205,9 +212,6 @@ export function GalaxyBackground() {
     const draw = (now: number) => {
       const dt = Math.min(64, now - last) / 1000
       last = now
-      const dark = isDark()
-      const pal = dark ? DARK : LIGHT
-      const sp = dark ? sprites.dark : sprites.light
       // La souris décale doucement les plans ; le défilement fait tourner un peu plus vite.
       px += (mx - px) * 0.05
       py += (my - py) * 0.05
@@ -221,12 +225,27 @@ export function GalaxyBackground() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      if (fade > 0.002) drawGalaxy(now, dt, dark, pal, sp, fade, ease)
-      if (ease > 0.002) drawSun(now, ease)
+      if (fade > 0.002) drawGalaxy(now, dt, true, DARK, sprites.dark, fade, true)
+      if (ease > 0.002) {
+        drawChart(ease)
+        drawGalaxy(now, dt, false, LIGHT, sprites.light, ease, fade <= 0.002)
+      }
       ctx.globalAlpha = 1
     }
 
-    const drawGalaxy = (now: number, dt: number, dark: boolean, pal: Palette, sp: Sprites, fade: number, ease: number) => {
+    /** Position et taille de la galaxie (communes aux deux rendus et à la carte du ciel). */
+    const geometry = () => {
+      const small = w < 768
+      return {
+        R: small ? Math.max(w, h) * 0.5 : Math.min(w, h) * 0.66,
+        cx: (small ? w * 0.62 : w * 0.7) + px * 18,
+        cy: h * 0.34 + py * 12,
+        tilt: 0.42,
+        rot: -0.38,
+      }
+    }
+
+    const drawGalaxy = (now: number, dt: number, dark: boolean, pal: Palette, sp: Sprites, fade: number, withComet: boolean) => {
       ctx.globalCompositeOperation = pal.blend
 
       // Champ d'étoiles : 3 profondeurs, scintillement, parallaxe au défilement et à la souris.
@@ -249,12 +268,7 @@ export function GalaxyBackground() {
       }
 
       // Galaxie spirale, inclinée, qui remonte doucement au fil de la page.
-      const small = w < 768
-      const R = (small ? Math.max(w, h) * 0.5 : Math.min(w, h) * 0.66) * (1 - ease * 0.4)
-      const cx = (small ? w * 0.62 : w * 0.7) + px * 18 + ease * w * 0.22
-      const cy = h * 0.34 + py * 12
-      const tilt = 0.42
-      const rot = -0.38
+      const { R, cx, cy, tilt, rot } = geometry()
       const cr = Math.cos(rot)
       const sr = Math.sin(rot)
       const place = (p: Particle) => {
@@ -330,11 +344,11 @@ export function GalaxyBackground() {
       ctx.globalCompositeOperation = 'source-over'
 
       // Étoile filante de temps en temps.
-      if (!comet && now > nextComet && fade > 0.9) {
+      if (withComet && !comet && now > nextComet && fade > 0.9) {
         const fromLeft = Math.random() < 0.5
         comet = { x: fromLeft ? rand(0, w * 0.5) : rand(w * 0.5, w), y: rand(0, h * 0.35), vx: (fromLeft ? 1 : -1) * rand(700, 1000), vy: rand(250, 420), life: 0 }
       }
-      if (comet) {
+      if (withComet && comet) {
         comet.life += dt
         comet.x += comet.vx * dt
         comet.y += comet.vy * dt
@@ -359,100 +373,46 @@ export function GalaxyBackground() {
     }
 
     /**
-     * Soleil du mode clair, à gauche : halo chaud, rayons qui tournent lentement, couronne,
-     * disque, reflets d'objectif et poussières dorées. « k » (0 → 1) le fait se lever.
+     * Carte du ciel du mode clair : orbites en pointillés dans le plan de la galaxie,
+     * quelques constellations reliant des étoiles du fond, et des repères en croix.
      */
-    const drawSun = (now: number, k: number) => {
-      const small = w < 768
-      const R = Math.min(w, h) * (small ? 0.15 : 0.11)
-      const sx = w * (small ? 0.2 : 0.13) + px * 16
-      const sy = h * (small ? 0.22 : 0.26) + py * 10 + (1 - k) * h * 0.6
-      const radial = (x: number, y: number, r0: number, r1: number, stops: [number, string][]) => {
-        const g = ctx.createRadialGradient(x, y, r0, x, y, r1)
-        for (const [o, c] of stops) g.addColorStop(o, c)
-        return g
-      }
+    const drawChart = (k: number) => {
+      const { R, cx, cy, tilt, rot } = geometry()
+      ctx.save()
       ctx.globalCompositeOperation = 'source-over'
-
-      // Ciel réchauffé autour du soleil.
-      ctx.globalAlpha = k
-      ctx.fillStyle = radial(sx, sy, 0, R * 7.5, [
-        [0, 'rgba(255,212,140,0.55)'],
-        [0.35, 'rgba(255,226,180,0.22)'],
-        [1, 'rgba(255,240,220,0)'],
-      ])
-      ctx.fillRect(0, 0, w, h)
-
-      // Rayons.
-      const rays = 18
-      const turn = now * 0.00004
-      for (let i = 0; i < rays; i++) {
-        const a = turn + (i / rays) * Math.PI * 2
-        const len = R * (3.1 + 1.3 * Math.sin(i * 1.7 + now * 0.0004))
-        const half = 0.05 + (i % 2) * 0.03
-        ctx.globalAlpha = k * 0.85
-        ctx.fillStyle = radial(sx, sy, R * 0.9, len, [
-          [0, 'rgba(255,190,90,0.34)'],
-          [1, 'rgba(255,190,90,0)'],
-        ])
+      ctx.strokeStyle = '#2b4fd0'
+      ctx.lineWidth = 1
+      // Orbites
+      ctx.setLineDash([3, 7])
+      for (const f of [0.55, 0.85, 1.15]) {
+        ctx.globalAlpha = k * 0.22
         ctx.beginPath()
-        ctx.moveTo(sx, sy)
-        ctx.arc(sx, sy, len, a - half, a + half)
-        ctx.closePath()
-        ctx.fill()
+        ctx.ellipse(cx, cy, R * f, R * f * tilt, rot, 0, Math.PI * 2)
+        ctx.stroke()
       }
-
-      // Couronne et disque.
-      ctx.globalAlpha = k
-      ctx.fillStyle = radial(sx, sy, R * 0.8, R * 2.5, [
-        [0, 'rgba(255,180,70,0.55)'],
-        [1, 'rgba(255,180,70,0)'],
-      ])
+      ctx.setLineDash([])
+      // Constellations : des étoiles proches les unes des autres, reliées par de fins traits.
+      ctx.globalAlpha = k * 0.3
       ctx.beginPath()
-      ctx.arc(sx, sy, R * 2.5, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.fillStyle = radial(sx - R * 0.25, sy - R * 0.25, R * 0.1, R * 1.05, [
-        [0, '#fffdf3'],
-        [0.55, '#ffe08a'],
-        [1, '#ffa94d'],
-      ])
-      ctx.beginPath()
-      ctx.arc(sx, sy, R, 0, Math.PI * 2)
-      ctx.fill()
-
-      // Reflets d'objectif, alignés entre le soleil et le centre de l'écran.
-      const flares = [
-        { t: 0.35, r: 0.4, a: 0.16, c: '255,190,110' },
-        { t: 0.62, r: 0.2, a: 0.22, c: '120,170,255' },
-        { t: 0.86, r: 0.6, a: 0.1, c: '255,170,90' },
-        { t: 1.08, r: 0.28, a: 0.16, c: '140,190,255' },
-      ]
-      const dx = w * 0.62 - sx
-      const dy = h * 0.62 - sy
-      for (const f of flares) {
-        const fx = sx + dx * f.t
-        const fy = sy + dy * f.t
-        ctx.globalAlpha = k * f.a
-        ctx.fillStyle = radial(fx, fy, 0, R * f.r, [
-          [0, `rgba(${f.c},0.9)`],
-          [0.7, `rgba(${f.c},0.35)`],
-          [1, `rgba(${f.c},0)`],
-        ])
-        ctx.beginPath()
-        ctx.arc(fx, fy, R * f.r, 0, Math.PI * 2)
-        ctx.fill()
+      for (const [a, b] of links) {
+        const sa = stars[a]
+        const sb = stars[b]
+        if (!sa || !sb) continue
+        ctx.moveTo(sa.x + px * sa.z * 14, sa.y + py * sa.z * 10)
+        ctx.lineTo(sb.x + px * sb.z * 14, sb.y + py * sb.z * 10)
       }
-
-      // Poussières dorées qui flottent dans la lumière.
-      ctx.fillStyle = '#f5a524'
-      for (const m of motes) {
-        const y = (((m.y - now * 0.012 * m.z + py * m.z * 10) % h) + h) % h
-        const x = (((m.x + Math.sin(now * 0.0005 + m.ph) * 12 + px * m.z * 14) % w) + w) % w
-        ctx.globalAlpha = k * (0.25 + 0.35 * m.z) * (0.6 + 0.4 * Math.sin(now * 0.002 + m.ph))
-        ctx.beginPath()
-        ctx.arc(x, y, m.s * m.z, 0, Math.PI * 2)
-        ctx.fill()
+      ctx.stroke()
+      // Repères en croix sur les étoiles reliées.
+      ctx.globalAlpha = k * 0.45
+      for (const i of new Set(links.flat())) {
+        const st = stars[i]
+        if (!st) continue
+        const x = st.x + px * st.z * 14
+        const y = st.y + py * st.z * 10
+        ctx.fillRect(x - 3, y - 0.5, 6, 1)
+        ctx.fillRect(x - 0.5, y - 3, 1, 6)
       }
+      ctx.restore()
     }
 
     const loop = (now: number) => {
