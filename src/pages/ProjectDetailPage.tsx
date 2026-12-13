@@ -114,55 +114,43 @@ function ProjectDetail({ project }: { project: Project }) {
         </div>
       )}
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      {/* « 4ᵉ de couverture » : le livre (la couverture du projet) à gauche, sa fiche à droite. */}
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        <div className="book">
+          <span aria-hidden="true" className="book-spine" />
+          <CoverImage
+            src={project.cover?.src}
+            alt={project.cover ? pick(project.cover.alt, locale) : ''}
+            seed={project.id}
+            className="book-cover aspect-[16/10]"
+            markClassName="size-28 sm:size-40"
+          />
+          <span aria-hidden="true" className="book-pages" />
+        </div>
+
         <div>
-          <h1
-            id="page-title"
-            className="text-[clamp(2.2rem,5.5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.045em]"
-          >
+          <h1 id="page-title" className="over-sky text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
             {pick(project.title, locale)}
           </h1>
-          {project.summary && (
-            <p className="mt-4 max-w-2xl text-[1.15rem] text-ink-soft">{pick(project.summary, locale)}</p>
-          )}
-        </div>
+          {project.summary && <p className="over-sky mt-4 max-w-[52ch] text-[1.15rem] text-ink-soft">{pick(project.summary, locale)}</p>}
 
-        <dl
-          className={`grid gap-4 self-end rounded-[1.25rem] border border-line p-5 lg:grid-cols-1 lg:gap-3 ${
-            facts.length >= 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'
-          }`}
-        >
-          {facts.map((fact) => (
-            <div key={fact.label} className="lg:flex lg:items-baseline lg:justify-between lg:gap-4">
-              <dt className="text-sm text-muted">{fact.label}</dt>
-              <dd className="mt-1 font-medium text-ink lg:mt-0">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+          {/* Fiche du projet, comme le colophon d'un livre : intitulé, pointillés, valeur. */}
+          <dl className="colophon over-sky mt-8">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex items-baseline gap-3 py-2">
+                <dt className="font-nav text-[0.95rem] text-muted">{fact.label}</dt>
+                <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-line-strong" />
+                <dd className="font-medium text-ink">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-      <CoverImage
-        src={project.cover?.src}
-        alt={project.cover ? pick(project.cover.alt, locale) : ''}
-        seed={project.id}
-        className="mt-10 aspect-[16/10] rounded-[1.5rem]"
-        markClassName="size-32 sm:size-44"
-      />
-
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-        <div className="max-w-[40rem] space-y-5 text-[1.08rem] leading-relaxed text-ink-soft">
-          {paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
-
-        <aside className="space-y-8">
           {project.stack && project.stack.length > 0 && (
-            <div>
-              <h2 className="font-sans text-[0.95rem] font-semibold text-ink">{t('projectDetail.stack')}</h2>
+            <div className="mt-7">
+              <h2 className="font-nav text-[0.95rem] font-medium text-muted">{t('projectDetail.stack')}</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <li key={tech} className="rounded-lg border border-line px-2.5 py-1 text-sm font-medium text-ink-soft">
+                  <li key={tech} className="rounded-[var(--r-sm)] border border-line bg-raised/60 px-3 py-1.5 text-sm font-medium text-ink-soft">
                     {tech}
                   </li>
                 ))}
@@ -176,14 +164,21 @@ function ProjectDetail({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               data-burst=""
-              className={buttonClass('primary')}
+              className={buttonClass('primary', 'mt-8')}
             >
               {t('projectDetail.visit')}
               <ArrowUpRightIcon className="size-4" />
               <span className="sr-only">{t('a11y.external')}</span>
             </a>
           )}
-        </aside>
+        </div>
+      </div>
+
+      {/* Le texte du projet, en colonne de lecture. */}
+      <div className="reading mx-auto mt-16 max-w-[42rem] space-y-5 border-t border-line pt-12 text-[1.1rem] leading-[1.75] text-ink-soft">
+        {paragraphs.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
       </div>
     </>
   )
