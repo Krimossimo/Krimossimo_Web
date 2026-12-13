@@ -2279,6 +2279,51 @@ html:not(.dark) .cartridge-grip {
   box-shadow: 0 12px 30px -12px rgb(4 6 30 / 0.7);
 }
 
+/* À propos : la carte de membre, posée légèrement de travers. */
+.library-card-tilt {
+  width: min(100%, 18rem);
+  transform: rotate(-3deg);
+}
+@media (min-width: 640px) {
+  .library-card-tilt {
+    width: 21rem;
+  }
+}
+.library-card {
+  overflow: visible;
+  border: 1px solid var(--k-line);
+  border-radius: var(--r-lg);
+  background: var(--k-raised);
+  box-shadow:
+    var(--k-shadow),
+    0 30px 60px -30px rgb(23 72 208 / 0.55);
+}
+.library-card-barcode {
+  width: 100%;
+  height: 2.6rem;
+  border-radius: 0.3rem;
+  opacity: 0.75;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k-ink) 0 2px,
+    transparent 2px 4px,
+    var(--k-ink) 4px 5px,
+    transparent 5px 8px,
+    var(--k-ink) 8px 11px,
+    transparent 11px 13px,
+    var(--k-ink) 13px 14px,
+    transparent 14px 17px
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .library-card-tilt {
+    transition: transform 500ms var(--ease-snap);
+  }
+  .library-card-tilt:hover {
+    transform: rotate(0deg);
+  }
+}
+
 /* Badge « Nouveau ! » */
 .new-badge {
   display: inline-flex;
@@ -2335,8 +2380,9 @@ html:not(.dark) .cartridge-grip {
 /* Texte posé sur la galaxie (mode sombre) : un halo sombre garde la lecture nette sur le cœur lumineux. */
 .dark .over-sky {
   text-shadow:
-    0 0 28px rgb(4 4 13 / 0.9),
-    0 1px 6px rgb(4 4 13 / 0.7);
+    0 0 3px rgb(4 4 13 / 0.85),
+    0 0 12px rgb(4 4 13 / 0.9),
+    0 0 28px rgb(4 4 13 / 0.9);
 }
 .colophon > div + div {
   border-top: 1px solid transparent;

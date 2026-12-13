@@ -1,12 +1,23 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PixelMark } from '../components/ui/PixelMark'
-import { ButtonLink } from '../components/ui/ButtonLink'
+import { Link } from 'react-router'
+import { ArrowLeftIcon } from '../components/ui/Icons'
 import { PageSection } from '../components/ui/PageHeader'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { assetUrl } from '../hooks/useLocale'
 
 const roles = ['content', 'websites', 'apps', 'uiux', 'streaming', 'ai'] as const
+
+/** Rayon du site où l'on retrouve chaque domaine. */
+const shelves: Record<(typeof roles)[number], { to: string; label: string }> = {
+  content: { to: '/activities', label: 'nav.activities' },
+  websites: { to: '/projects', label: 'nav.projects' },
+  apps: { to: '/shop', label: 'nav.shop' },
+  uiux: { to: '/projects', label: 'nav.projects' },
+  streaming: { to: '/activities', label: 'nav.activities' },
+  ai: { to: '/contact', label: 'nav.contact' },
+}
 
 export default function AboutPage() {
   const { t } = useTranslation()
@@ -25,29 +36,40 @@ export default function AboutPage() {
               <span>{t('about.title')}</span>
             </span>
           </h1>
-          <p className="k-fade-late mt-7 max-w-[38rem] text-[clamp(1.15rem,1.9vw,1.4rem)] leading-relaxed text-ink-soft">
+          <p className="k-fade-late over-sky mt-7 max-w-[38rem] text-[clamp(1.15rem,1.9vw,1.4rem)] leading-relaxed text-ink-soft">
             {t('about.intro')}
           </p>
         </div>
 
-        <figure
-          data-tilt-max="8"
-          className="tilt glow-frame k-pop-in flex items-center gap-5 rounded-[1.75rem] border border-line bg-raised p-6 shadow-lift sm:p-7"
-        >
-          <img
-            src={assetUrl('images/krimossimo-logo-256.webp')}
-            width={256}
-            height={256}
-            alt=""
-            className="size-20 shrink-0 rounded-[1.1rem] dark:ring-1 dark:ring-line-strong sm:size-24"
-          />
-          <figcaption>
-            <p className="font-display text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[1.9rem]">
-              {t('about.name')}
-            </p>
-            <p className="mt-1 text-muted">{t('about.alias')}</p>
-          </figcaption>
-        </figure>
+        {/* Carte de membre de la médiathèque : bandeau aux couleurs du logo, portrait, nom, alias, code-barres. */}
+        <div className="flex justify-center lg:justify-end">
+          <div className="library-card-tilt">
+            <figure data-tilt-max="8" className="tilt k-pop-in library-card">
+              <div aria-hidden="true" className="member-card-band" />
+              <div className="flex flex-col items-center px-7 pb-7 text-center">
+                <img
+                  src={assetUrl('images/krimossimo-logo-256.webp')}
+                  width={256}
+                  height={256}
+                  alt=""
+                  className="member-card-avatar size-24 rounded-[var(--r-md)]"
+                />
+                <figcaption className="mt-4">
+                  <p className="font-display text-[1.9rem] font-semibold leading-tight tracking-[-0.03em] text-ink">{t('about.name')}</p>
+                  <p className="mt-1 text-muted">{t('about.alias')}</p>
+                </figcaption>
+                <ul aria-hidden="true" className="mt-6 flex gap-2.5">
+                  {roles.map((role) => (
+                    <li key={role}>
+                      <PixelMark seed={`role-${role}`} className="size-5 text-blue" />
+                    </li>
+                  ))}
+                </ul>
+                <div aria-hidden="true" className="library-card-barcode mt-6" />
+              </div>
+            </figure>
+          </div>
+        </div>
       </div>
 
       {/* Ce que je fais */}
@@ -55,43 +77,31 @@ export default function AboutPage() {
         <h2 id="roles-title" data-reveal className="text-[clamp(1.6rem,3.2vw,2.3rem)] font-semibold tracking-[-0.035em]">
           {t('about.rolesTitle')}
         </h2>
-        <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {roles.map((role, i) => (
-            <li
-              key={role}
-              data-reveal
-              style={{ '--i': i } as CSSProperties}
-              className="group border-t border-line py-6 transition-colors duration-300 hover:border-blue"
-            >
-              <h3 className="flex items-center gap-3 text-[1.15rem] font-semibold tracking-[-0.02em]">
-                <PixelMark
-                  seed={`role-${role}`}
-                  className="size-6 shrink-0 text-blue transition-transform duration-300 ease-snap group-hover:rotate-90 group-hover:scale-110"
-                />
-                {t(`about.roles.${role}.title`)}
-              </h3>
-              <p className="mt-2 max-w-sm text-muted">{t(`about.roles.${role}.text`)}</p>
+            <li key={role} data-reveal style={{ '--i': i } as CSSProperties}>
+              <Link
+                to={shelves[role].to}
+                className="shelf-card group flex h-full flex-col rounded-[var(--r-md)] border border-line bg-raised/80 p-6 transition-colors duration-200 hover:border-blue focus-visible:border-blue"
+              >
+                <h3 className="flex items-center gap-3 text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">
+                  <PixelMark
+                    seed={`role-${role}`}
+                    className="size-6 shrink-0 text-blue transition-transform duration-300 ease-snap group-hover:rotate-90 group-hover:scale-110"
+                  />
+                  {t(`about.roles.${role}.title`)}
+                </h3>
+                <p className="mt-2 text-muted">{t(`about.roles.${role}.text`)}</p>
+                <span className="mt-auto flex items-center gap-1.5 pt-5 font-nav text-[0.95rem] font-medium text-blue">
+                  {t(shelves[role].label)}
+                  <ArrowLeftIcon className="size-4 rotate-180 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Suite du parcours */}
-      <section
-        aria-labelledby="next-title"
-        data-reveal
-        className="mt-16 flex flex-col gap-5 rounded-[1.5rem] bg-surface p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
-      >
-        <h2 id="next-title" className="text-[1.4rem] font-semibold tracking-[-0.025em]">
-          {t('about.nextTitle')}
-        </h2>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink to="/projects">{t('about.nextProjects')}</ButtonLink>
-          <ButtonLink to="/shop" variant="secondary">
-            {t('about.nextShop')}
-          </ButtonLink>
-        </div>
-      </section>
     </PageSection>
   )
 }
