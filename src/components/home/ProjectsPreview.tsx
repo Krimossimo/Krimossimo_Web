@@ -14,21 +14,20 @@ export function ProjectsPreview() {
   const { t } = useTranslation()
   const state = useContent(contentService.projects)
   const personal = state.status === 'ready' ? splitProjectsByKind(state.data).personal : []
-  const list = selectFeaturedProjects(personal, 8)
+  const list = selectFeaturedProjects(personal, 7)
 
   return (
     <HomeSection
       id="projets"
       tone="surface"
       title={t('projects.title')}
-      more={{ to: '/projects', label: t('projects.all') }}
     >
       {state.status === 'loading' && <ContentLoading />}
       {state.status === 'error' && <ContentError onRetry={state.retry} />}
       {state.status === 'ready' && list.length === 0 && (
         <EmptyState seed="home-projects-empty" title={t('projectsPage.emptyAllTitle')} text={t('projectsPage.emptyAllText')} />
       )}
-      {list.length > 0 && <ProjectLibrary projects={list} />}
+      {list.length > 0 && <ProjectLibrary projects={list} more={{ to: '/projects', label: t('projects.all'), count: personal.length }} />}
     </HomeSection>
   )
 }

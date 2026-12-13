@@ -946,7 +946,11 @@
     "shopAll": "Voir les logiciels",
     "activitiesAll": "Toutes mes vidéos",
     "aboutMore": "En savoir plus",
-    "discOpen": "{{title}} : voir sur la page Logiciels"
+    "discOpen": "{{title}} : voir sur la page Logiciels",
+    "libraryCount_one": "{{count}} projet",
+    "libraryCount_other": "{{count}} projets",
+    "rackCount_one": "{{count}} logiciel",
+    "rackCount_other": "{{count}} logiciels"
   },
   "buddy": {
     "show": "Rappeler Kosmo",

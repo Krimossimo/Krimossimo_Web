@@ -21,7 +21,7 @@ export function Footer() {
     <footer className={`pb-20 ${pathname === '/' ? 'border-t border-line' : 'mt-24 border-t border-line sm:mt-32'}`}>
       <div className="mx-auto max-w-[76rem] px-4 sm:px-6 lg:px-8">
         {/* Appel au contact (l'accueil a déjà le formulaire juste au-dessus) */}
-        {pathname !== '/' && (
+        {pathname !== '/' && pathname !== '/contact' && (
           <div
             data-reveal
             className="flex flex-col gap-5 border-b border-line py-10 sm:flex-row sm:items-center sm:justify-between"

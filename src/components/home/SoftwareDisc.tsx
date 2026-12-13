@@ -40,7 +40,6 @@ export function SoftwareDisc({ offer, index }: { offer: Offer; index: number }) 
             <span className="cd-spine" />
             <span className="cd-cover">
               <PixelMark seed={`offer-${offer.id}`} className="cd-cover-art" />
-              <span className="cd-cover-title">{title}</span>
               {offer.version && <span className="cd-cover-version">v{offer.version}</span>}
             </span>
           </span>
@@ -54,6 +53,26 @@ export function SoftwareDisc({ offer, index }: { offer: Offer; index: number }) 
           {title}
         </span>
         {offer.version && <span className="mt-0.5 block font-nav text-sm text-muted">{t('shop.version', { version: offer.version })}</span>}
+      </Link>
+    </li>
+  )
+}
+
+/** Bout du présentoir : un boîtier vide qui mène à tous les logiciels. */
+export function SoftwareRackMore({ to, label, count, index }: { to: string; label: string; count: number; index: number }) {
+  const { t } = useTranslation()
+  return (
+    <li className="cd-slot" style={{ '--i': index } as CSSProperties}>
+      <Link to={to} className="cd group block rounded-[var(--r-md)]">
+        <span className="cd-stage block">
+          <span aria-hidden="true" className="cd-case cd-case-empty">
+            <span className="cd-empty-plus">+</span>
+          </span>
+        </span>
+        <span className="mt-4 block font-nav text-[0.8125rem] font-medium text-muted">{t('home.rackCount', { count })}</span>
+        <span className="mt-1 block font-display text-[1.1rem] font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-blue">
+          {label}
+        </span>
       </Link>
     </li>
   )

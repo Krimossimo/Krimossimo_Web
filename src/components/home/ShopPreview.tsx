@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { contentService } from '../../content'
 import { useContent } from '../../hooks/useContent'
-import { SoftwareDisc } from './SoftwareDisc'
+import { SoftwareDisc, SoftwareRackMore } from './SoftwareDisc'
 import { ContentError, ContentLoading } from '../ui/ContentStates'
 import { EmptyState } from '../ui/EmptyState'
 import { HomeSection } from './HomeSection'
@@ -15,11 +15,11 @@ export function ShopPreview() {
   const state = useContent(contentService.offers)
   const offers =
     state.status === 'ready'
-      ? [...state.data].sort((a, b) => Number(b.availability === 'available') - Number(a.availability === 'available')).slice(0, 6)
+      ? [...state.data].sort((a, b) => Number(b.availability === 'available') - Number(a.availability === 'available')).slice(0, 5)
       : []
 
   return (
-    <HomeSection id="boutique" tone="bg" title={t('shop.title')} more={{ to: '/shop', label: t('home.shopAll') }}>
+    <HomeSection id="boutique" tone="bg" title={t('shop.title')}>
       {state.status === 'loading' && <ContentLoading />}
       {state.status === 'error' && <ContentError onRetry={state.retry} />}
       {state.status === 'ready' && offers.length === 0 && (
@@ -30,6 +30,7 @@ export function ShopPreview() {
           {offers.map((offer, i) => (
             <SoftwareDisc key={offer.id} offer={offer} index={i} />
           ))}
+          <SoftwareRackMore to="/shop" label={t('home.shopAll')} count={state.status === 'ready' ? state.data.length : offers.length} index={offers.length} />
         </ul>
       )}
     </HomeSection>

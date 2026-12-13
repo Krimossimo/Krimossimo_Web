@@ -59,7 +59,16 @@ export function ActivitiesPreview() {
           ))}
         </ul>
       )}
-      <div data-reveal className="flex flex-col gap-3 sm:flex-row">
+      {videos.length === 0 && (
+        // Pas encore de vidéo : un grand écran en veille, avec les chaînes à portée de clic.
+        <div data-reveal className="video-standby mx-auto max-w-3xl">
+          <div className="video-standby-screen">
+            <p className="font-display text-[clamp(1.3rem,2.6vw,1.8rem)] font-semibold tracking-[-0.03em] text-white">{t('activities.emptyTitle')}</p>
+            <p className="mt-2 max-w-md text-[0.98rem] text-white/75">{t('activities.emptyText')}</p>
+          </div>
+        </div>
+      )}
+      <div data-reveal className={`flex flex-col gap-3 sm:flex-row ${videos.length === 0 ? 'mt-8 justify-center' : ''}`}>
         {youtube && (
           <a href={youtube.url} target="_blank" rel="noopener noreferrer" data-burst="" className={buttonClass('primary')}>
             <SocialIcon id="youtube" className="size-[18px]" />
