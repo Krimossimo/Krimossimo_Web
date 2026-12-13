@@ -201,7 +201,7 @@ function CheckoutContent({ summary, phase, values, onChange, onSubmit }: Content
 
   return (
     <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-10">
-      <div className="rounded-[1.75rem] border border-line bg-raised p-5 shadow-lift sm:p-8">
+      <div className="rounded-[var(--r-lg)] border border-line bg-raised p-5 shadow-lift sm:p-8">
         <div ref={messageRef} className="scroll-mt-28" />
         <div aria-live="polite">
           {phase.kind === 'not-configured' && (
@@ -261,7 +261,7 @@ function CheckoutContent({ summary, phase, values, onChange, onSubmit }: Content
 
       <aside
         aria-labelledby="checkout-summary-title"
-        className="rounded-[1.5rem] border border-line bg-raised p-6 sm:p-7 lg:sticky lg:top-24"
+        className="rounded-[var(--r-lg)] border border-line bg-raised p-6 sm:p-7 lg:sticky lg:top-24"
       >
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="checkout-summary-title" className="font-sans text-[0.95rem] font-semibold text-ink">
@@ -306,7 +306,7 @@ function OrderRequestDone({ reference, firstName, email }: { reference: string; 
   }, [])
 
   return (
-    <div className="mt-10 max-w-3xl rounded-[1.75rem] border border-blue bg-raised p-6 shadow-lift sm:p-9" role="status">
+    <div className="mt-10 max-w-3xl rounded-[var(--r-lg)] border border-blue bg-raised p-6 shadow-lift sm:p-9" role="status">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
         <span className="inline-flex size-20 shrink-0 items-center justify-center rounded-2xl bg-blue-tint">
           <PixelMark seed={reference} animate className="size-12 text-blue" />

@@ -34,7 +34,7 @@ export function YouTubeChannels() {
 
   if (state.status === 'error') {
     return (
-      <div role="alert" className="mt-12 rounded-[1.5rem] border border-line-strong bg-surface p-7 sm:p-9" data-testid="youtube-error">
+      <div role="alert" className="mt-12 rounded-[var(--r-lg)] border border-line-strong bg-surface p-7 sm:p-9" data-testid="youtube-error">
         <p className="flex items-center gap-2 text-[1.25rem] font-semibold tracking-[-0.02em]">
           <AlertIcon className="size-6 shrink-0 text-danger" />
           {t('activities.errorTitle')}

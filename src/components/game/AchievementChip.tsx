@@ -93,7 +93,7 @@ export function AchievementChip({ className = '' }: { className?: string }) {
           role="dialog"
           aria-labelledby={`${id}-title`}
           tabIndex={-1}
-          className="panel-in fixed inset-x-3 bottom-3 z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.5rem] border border-line bg-raised p-5 text-left shadow-lift outline-none sm:absolute sm:inset-x-auto sm:bottom-[calc(100%+0.6rem)] sm:right-0 sm:w-[26rem]"
+          className="panel-in fixed inset-x-3 bottom-3 z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[var(--r-lg)] border border-line bg-raised p-5 text-left shadow-lift outline-none sm:absolute sm:inset-x-auto sm:bottom-[calc(100%+0.6rem)] sm:right-0 sm:w-[26rem]"
         >
           <AchievementsPanel
             titleId={`${id}-title`}

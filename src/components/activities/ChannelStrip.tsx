@@ -1,16 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../config/site'
+import { shortUrl } from '../../lib/shortUrl'
 import { ArrowUpRightIcon, SocialIcon } from '../ui/Icons'
-
-/** Adresse courte d'une chaîne, tirée de son lien (ex. « youtube.com/@krimossimo »). */
-function shortUrl(url: string) {
-  try {
-    const u = new URL(url)
-    return (u.host.replace(/^www\./, '') + u.pathname).replace(/\/$/, '')
-  } catch {
-    return url
-  }
-}
 
 /** Les chaînes (YouTube, Twitch) en haut de la page Vidéos : deux grandes vignettes cliquables. */
 export function ChannelStrip() {

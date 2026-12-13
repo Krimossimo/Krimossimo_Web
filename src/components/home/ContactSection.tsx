@@ -44,7 +44,7 @@ export function ContactSection() {
           </ul>
         </div>
         {/* Le formulaire sort comme une lettre de son enveloppe (voir .letter-rise). */}
-        <div className="letter-rise rounded-[1.75rem] bg-raised p-5 text-ink-soft shadow-lift sm:p-8">
+        <div className="letter-rise rounded-[var(--r-lg)] bg-raised p-5 text-ink-soft shadow-lift sm:p-8">
           <ContactForm />
         </div>
       </div>

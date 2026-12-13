@@ -60,7 +60,7 @@ function CartContent({ catalog }: { catalog: Parameters<typeof summarizeCart>[1]
     <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-10">
       <div className="space-y-6">
         {summary.blocked.length > 0 && (
-          <div role="alert" className="rounded-[1.25rem] bg-danger-tint px-5 py-4 text-danger">
+          <div role="alert" className="rounded-[var(--r-md)] bg-danger-tint px-5 py-4 text-danger">
             <p className="flex items-center gap-2 font-semibold">
               <AlertIcon className="size-5 shrink-0" />
               {t('cart.blockedTitle')}
@@ -69,7 +69,7 @@ function CartContent({ catalog }: { catalog: Parameters<typeof summarizeCart>[1]
           </div>
         )}
 
-        <ul className="divide-y divide-line rounded-[1.5rem] border border-line bg-raised">
+        <ul className="divide-y divide-line rounded-[var(--r-lg)] border border-line bg-raised">
           {summary.lines.map((line) => (
             <CartRow key={line.offer.id} line={line} />
           ))}
@@ -81,7 +81,7 @@ function CartContent({ catalog }: { catalog: Parameters<typeof summarizeCart>[1]
 
       <aside
         aria-labelledby="cart-summary-title"
-        className="rounded-[1.5rem] border border-line bg-raised p-6 shadow-lift sm:p-7 lg:sticky lg:top-24"
+        className="rounded-[var(--r-lg)] border border-line bg-raised p-6 shadow-lift sm:p-7 lg:sticky lg:top-24"
       >
         <h2 id="cart-summary-title" className="font-sans text-[0.95rem] font-semibold text-ink">
           {t('cart.itemCount', { count: summary.itemCount })}

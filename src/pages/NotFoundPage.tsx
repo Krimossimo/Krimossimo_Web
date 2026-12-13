@@ -9,7 +9,18 @@ export default function NotFoundPage() {
 
   return (
     <section aria-labelledby="nf-title" className="mx-auto max-w-[76rem] px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-      <PixelMark seed="404" animate className="size-16 text-blue" />
+      {/* Un rayon avec un livre manquant : la page demandée n'est pas sur l'étagère. */}
+      <div aria-hidden="true" className="missing-shelf">
+        {[72, 88, 64, 0, 80, 92, 70].map((h, i) =>
+          h === 0 ? (
+            <span key={i} className="missing-slot">
+              <PixelMark seed="404" animate className="size-6 text-blue" />
+            </span>
+          ) : (
+            <span key={i} className="missing-spine" style={{ height: `${h}%` }} />
+          ),
+        )}
+      </div>
       <h1
         id="nf-title"
         data-text={t('pages.notFound.title')}

@@ -2324,6 +2324,57 @@ html:not(.dark) .cartridge-grip {
   }
 }
 
+.channel-icon-sm {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Contact : la fiche de demande, avec le bandeau du logo en haut. */
+.request-slip {
+  position: relative;
+  overflow: hidden;
+}
+.request-slip::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.5rem;
+  background: linear-gradient(90deg, #0a0a24, #1b1a68 35%, #322fbb 75%, #4a46e0);
+}
+
+/* 404 : un rayon de livres avec une place vide. */
+.missing-shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  width: fit-content;
+  height: 6rem;
+  padding: 0 0.5rem;
+  border-bottom: 4px solid var(--k-line-strong);
+}
+.missing-spine {
+  width: 1.1rem;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #4a46e0, #1b1a68);
+  box-shadow: inset -3px 0 0 rgb(0 0 0 / 0.25);
+}
+.missing-spine:nth-child(2n) {
+  width: 1.4rem;
+  background: linear-gradient(180deg, #322fbb, #0a0a24);
+}
+.missing-spine:nth-child(3n) {
+  background: linear-gradient(180deg, #5b8cff, #1748d0);
+}
+.missing-slot {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 85%;
+  border: 1.5px dashed var(--k-line-strong);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+
 /* Badge « Nouveau ! » */
 .new-badge {
   display: inline-flex;

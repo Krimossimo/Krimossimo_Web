@@ -86,7 +86,7 @@ function DetailLoading() {
         <div aria-hidden="true">
           <div className="h-14 w-2/3 rounded-2xl bg-surface sm:w-1/2" />
           <div className="mt-5 h-4 w-full max-w-xl rounded-full bg-surface" />
-          <div className="mt-10 aspect-[16/10] rounded-[1.5rem] bg-surface" />
+          <div className="mt-10 aspect-[16/10] rounded-[var(--r-lg)] bg-surface" />
         </div>
       )}
     </div>

@@ -76,7 +76,7 @@ export function OrderPanel({ order, payment, priceChanged, paymentError, onState
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-10">
-      <section aria-labelledby="order-status-title" className="rounded-[1.75rem] border border-line bg-raised p-6 shadow-lift sm:p-8">
+      <section aria-labelledby="order-status-title" className="rounded-[var(--r-lg)] border border-line bg-raised p-6 shadow-lift sm:p-8">
         {order.payment.env === 'sandbox' && (
           <div className="mb-6 rounded-xl border border-dashed border-line-strong bg-surface px-4 py-3" data-testid="sandbox-notice">
             <p className="font-semibold text-ink">{t('order.sandboxTitle')}</p>
@@ -174,7 +174,7 @@ export function OrderPanel({ order, payment, priceChanged, paymentError, onState
         )}
       </section>
 
-      <aside aria-labelledby="order-summary-title" className="rounded-[1.5rem] border border-line bg-raised p-6 sm:p-7">
+      <aside aria-labelledby="order-summary-title" className="rounded-[var(--r-lg)] border border-line bg-raised p-6 sm:p-7">
         <h2 id="order-summary-title" className="font-sans text-[0.95rem] font-semibold text-ink">
           {t('checkout.summaryTitle')}
         </h2>

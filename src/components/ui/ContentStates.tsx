@@ -18,8 +18,8 @@ export function ContentLoading({ count = 3, className = '' }: { count?: number; 
       {visible && (
         <ul aria-hidden="true" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: count }, (_, i) => (
-            <li key={i} className="rounded-[1.5rem] border border-line bg-raised p-3">
-              <div className="aspect-[16/10] rounded-[1.1rem] bg-surface" />
+            <li key={i} className="rounded-[var(--r-lg)] border border-line bg-raised p-3">
+              <div className="aspect-[16/10] rounded-[var(--r-md)] bg-surface" />
               <div className="space-y-3 px-2 pb-3 pt-5">
                 <div className="h-3 w-1/3 rounded-full bg-surface" />
                 <div className="h-5 w-2/3 rounded-full bg-surface" />
@@ -40,7 +40,7 @@ export function ContentError({ onRetry }: { onRetry: () => void }) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-start gap-5 rounded-[1.5rem] border border-line-strong bg-surface p-7 sm:flex-row sm:items-center sm:p-9"
+      className="flex flex-col items-start gap-5 rounded-[var(--r-lg)] border border-line-strong bg-surface p-7 sm:flex-row sm:items-center sm:p-9"
     >
       <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-danger-tint text-danger">
         <AlertIcon className="size-6" />
