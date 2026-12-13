@@ -75,11 +75,12 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
         </div>
       )}
 
-      <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Filtres : onglets posés sur le bord de l'étagère. */}
+      <div className="shelf-tabs mt-10 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div
           role="group"
           aria-label={t('projectsPage.filterLabel')}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
         >
           {filters.map((filter) => {
             const selected = filter === active
@@ -89,21 +90,19 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setFilter(filter)}
-                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border px-4 text-[0.95rem] font-medium transition-colors duration-150 ${
-                  selected
-                    ? 'border-blue bg-blue-tint text-ink'
-                    : 'border-line-strong text-muted hover:border-ink hover:text-ink'
+                className={`shelf-tab inline-flex h-11 shrink-0 items-center gap-2 px-4 font-nav text-[0.95rem] font-medium transition-colors duration-150 ${
+                  selected ? 'is-on text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {filter === 'all' ? t('projectsPage.all') : t(`categories.${filter}`)}
-                <span aria-hidden="true" className={`text-sm tabular-nums ${selected ? 'text-blue' : 'text-muted'}`}>
+                <span aria-hidden="true" className={`shelf-tab-count tabular-nums ${selected ? 'text-blue' : 'text-muted'}`}>
                   {counts[filter]}
                 </span>
               </button>
             )
           })}
         </div>
-        <p aria-live="polite" className="text-sm text-muted">
+        <p aria-live="polite" className="pb-2.5 font-nav text-sm text-muted">
           {t('projectsPage.count', { count: visible.length })}
         </p>
       </div>
@@ -159,7 +158,11 @@ function PersonalProjects({ projects }: { projects: Project[] }) {
 function ClientProjects({ projects, separated }: { projects: Project[]; separated: boolean }) {
   const { t } = useTranslation()
   return (
-    <section aria-labelledby="client-projects-title" data-say="projects.client" className={separated ? 'mt-20 border-t border-line pt-12' : 'mt-12'}>
+    <section
+      aria-labelledby="client-projects-title"
+      data-say="projects.client"
+      className={`client-aisle ${separated ? 'mt-20' : 'mt-12'}`}
+    >
       <div data-reveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="client-projects-title" className="font-sans text-[1.3rem] font-semibold tracking-[-0.02em]">
@@ -203,7 +206,7 @@ function GamesSection() {
         </h2>
         <p className="mt-2 max-w-2xl text-muted">{t('games.lead')}</p>
       </div>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {state.data.map((game, i) => (
           <li key={game.id} data-reveal style={{ '--i': i } as CSSProperties}>
             <GameCard game={game} headingLevel="h3" />

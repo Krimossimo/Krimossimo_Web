@@ -2007,6 +2007,117 @@ html[data-hero='on'] .k-ambient-inner > span {
   }
 }
 
+/* Page Projets : filtres en onglets posés sur le bord de l'étagère. */
+.shelf-tabs {
+  border-bottom: 2px solid var(--k-line-strong);
+}
+.shelf-tab {
+  position: relative;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  margin-bottom: -2px;
+}
+.shelf-tab.is-on {
+  border-color: var(--k-line-strong);
+  background: var(--k-raised);
+  box-shadow: inset 0 3px 0 var(--k-blue);
+}
+.shelf-tab:not(.is-on):hover {
+  background: color-mix(in srgb, var(--k-surface) 60%, transparent);
+}
+.shelf-tab-count {
+  min-width: 1.6rem;
+  border-radius: 9999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.8125rem;
+  background: color-mix(in srgb, var(--k-surface) 80%, transparent);
+}
+
+/* Projets pour des tiers : un rayon à part, en retrait. */
+.client-aisle {
+  border: 1px solid var(--k-line);
+  border-radius: var(--r-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--k-surface) 45%, transparent);
+}
+
+/* Jeux : cartouches (dessin générique). */
+.cartridge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 5 / 5.6;
+  padding: 0.9rem 0.9rem 0;
+  border-radius: var(--r-md) var(--r-md) 0.4rem 0.4rem;
+  background: linear-gradient(160deg, #2a2f5e, #14183a 60%, #0d1030);
+  border: 1px solid rgb(150 160 255 / 0.25);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 22px 40px -24px rgb(4 6 30 / 0.85);
+  transition:
+    transform 320ms var(--ease-snap),
+    box-shadow 320ms var(--ease-snap);
+}
+html:not(.dark) .cartridge {
+  background: linear-gradient(160deg, #e6eaf6, #c9d0e6 70%, #b7bfda);
+  border-color: rgb(40 50 110 / 0.18);
+}
+.cartridge-grip {
+  display: block;
+  height: 0.85rem;
+  margin: 0 22% 0.7rem;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 6px);
+}
+html:not(.dark) .cartridge-grip {
+  background: repeating-linear-gradient(90deg, rgb(20 30 80 / 0.25) 0 2px, transparent 2px 6px);
+}
+.cartridge-label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+.cartridge-label-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(3 5 20 / 0.85), transparent 55%);
+}
+.cartridge-title {
+  position: relative;
+  padding: 0.75rem 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.cartridge-pins {
+  display: block;
+  height: 1.1rem;
+  margin: 0.7rem 12% 0;
+  border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(90deg, #d9b54a 0 5px, #8a6b1c 5px 7px);
+  opacity: 0.85;
+}
+.cartridge:focus-visible {
+  outline: 2px solid var(--k-blue);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  /* Survol : on soulève la cartouche, comme pour l'insérer. */
+  .group:hover .cartridge {
+    transform: translateY(-10px) rotate(-1.5deg);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 34px 50px -26px rgb(23 72 208 / 0.6);
+  }
+}
+
 /* Bout d'étagère : pile de tranches de livres, mène à toute la bibliothèque. */
 .tile-more {
   background: var(--k-raised);

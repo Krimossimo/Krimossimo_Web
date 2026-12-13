@@ -7,8 +7,9 @@ import { CoverImage } from '../ui/CoverImage'
 import { ArrowUpRightIcon, DownloadIcon } from '../ui/Icons'
 
 /**
- * Carte de jeu : couverture, titre, description, tag Gratuit / prix / Payant,
- * et lien vers le téléchargement ou la boutique officielle.
+ * Jeu présenté comme une cartouche : coque avec stries de prise en haut, étiquette illustrée
+ * (la couverture du jeu), contacts dorés en bas. Sous la cartouche : prix et lien
+ * (téléchargement ou boutique officielle). Au survol, la cartouche se soulève.
  */
 export function GameCard({ game, headingLevel = 'h2' }: { game: Game; headingLevel?: 'h2' | 'h3' }) {
   const Heading = headingLevel
@@ -30,31 +31,36 @@ export function GameCard({ game, headingLevel = 'h2' }: { game: Game; headingLev
         : t('games.store')
 
   return (
-    <article className="card-lift tilt group flex h-full flex-col rounded-[1.5rem] border border-line bg-raised p-3">
-      <div className="relative">
-        <CoverImage
-          src={game.cover.src}
-          alt={pick(game.cover.alt, locale)}
-          seed={game.id}
-          className="aspect-[16/10] rounded-[1.1rem]"
-        />
-        <span
-          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-sm font-semibold ${
-            game.pricing.type === 'free' ? 'bg-blue-fill text-on-blue' : 'bg-bg text-ink'
-          }`}
-        >
-          {priceLabel}
+    <article className="group flex h-full flex-col">
+      <a
+        href={game.link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cartridge block outline-none"
+        aria-label={`${title} : ${linkLabel} ${t('a11y.external')}`}
+      >
+        <span aria-hidden="true" className="cartridge-grip" />
+        <span className="cartridge-label">
+          <CoverImage src={game.cover.src} alt={pick(game.cover.alt, locale)} seed={game.id} className="absolute inset-0 size-full" />
+          <span aria-hidden="true" className="cartridge-label-shade" />
+          <span className="cartridge-title font-display">{title}</span>
+          {game.isDemo && <DemoBadge className="absolute right-2 top-2" />}
         </span>
-        {game.isDemo && <DemoBadge className="absolute right-3 top-3" />}
-      </div>
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-        <Heading className="text-[1.25rem] font-semibold tracking-[-0.025em]">{title}</Heading>
+        <span aria-hidden="true" className="cartridge-pins" />
+      </a>
+
+      <div className="flex flex-1 flex-col px-1 pt-5">
+        <div className="flex items-center justify-between gap-3">
+          <Heading className="text-[1.2rem] font-semibold tracking-[-0.025em]">{title}</Heading>
+          <span className={game.pricing.type === 'free' ? 'plan-badge-free' : 'plan-badge-premium'}>{priceLabel}</span>
+        </div>
         <p className="mt-2 line-clamp-3 text-[0.97rem] text-muted">{pick(game.description, locale)}</p>
         <div className="mt-auto pt-5">
           <a
             href={game.link.url}
             target="_blank"
             rel="noopener noreferrer"
+            tabIndex={-1}
             className={buttonClass('secondary', 'w-full hover:border-blue! hover:text-blue')}
           >
             {game.link.kind === 'download' ? (
