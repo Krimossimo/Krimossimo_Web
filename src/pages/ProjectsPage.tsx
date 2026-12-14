@@ -47,7 +47,10 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
   // Le filtre actif vit dans l'URL (?category=website) : lien partageable, bouton Précédent fonctionnel.
   const [params, setParams] = useSearchParams()
   const raw = params.get('category')
-  const active: ProjectFilter = isProjectFilter(raw) ? raw : 'all'
+  // Une catégorie sans projet n'a pas d'onglet (elle apparaît dès qu'un projet y est ajouté dans l'admin) ;
+  // un ancien lien vers une catégorie vide affiche donc tous les projets.
+  const counts = countProjectsByCategory(projects)
+  const active: ProjectFilter = isProjectFilter(raw) && (raw === 'all' || counts[raw] > 0) ? raw : 'all'
   const setFilter = (filter: ProjectFilter) =>
     setParams(filter === 'all' ? {} : { category: filter }, { replace: true, preventScrollReset: true })
 
@@ -64,8 +67,7 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
 
   const visible = filterProjects(projects, active)
   const { personal, client } = splitProjectsByKind(visible)
-  const counts = countProjectsByCategory(projects)
-  const filters: ProjectFilter[] = ['all', ...projectCategories]
+  const filters: ProjectFilter[] = ['all', ...projectCategories.filter((category) => counts[category] > 0)]
 
   return (
     <>
