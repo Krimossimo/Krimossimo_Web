@@ -154,7 +154,14 @@ export type Offer = ContentBase & {
   version?: string
   /** Affiche le badge « Nouveau ! ». */
   isNew?: boolean
+  /** Image du logiciel, affichée sur la pochette du CD (sinon : motif en pixels). */
+  cover?: ImageAsset
+  /** Captures d'écran (6 au maximum) : chemins d'images de public/ ou URL https. */
+  screenshots?: string[]
 }
+
+/** Nombre maximal de captures d'écran par logiciel. */
+export const MAX_SCREENSHOTS = 6
 
 /** Formule de vente effective (prix unique par défaut). */
 export function pricingOf(offer: Pick<Offer, 'pricing'>): OfferPricing {

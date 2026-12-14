@@ -4,17 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { contactSubjects, currencies, offerAvailabilities, subscriptionPeriods } from '../../types/content'
 import { EditorActions, EditorFeedbackNotice, EditorStatus, FormSection, PublicationAndDate, SlugField } from '../components/EditorParts'
-import { AdminHeading, BilingualField, ConfirmDialog, Field, inputClass } from '../components/ui'
+import { AdminHeading, BilingualField, ConfirmDialog, Field, inputClass, textareaClass } from '../components/ui'
+import { ImageField } from '../components/ImageField'
+import { assetUrl } from '../../hooks/useLocale'
 import { useFieldError } from '../editorHooks'
-import { emptyOfferForm, limits, offerFormFromDoc, offerInput, priceModes, slugify, validateOfferForm, type OfferForm } from '../forms'
+import { emptyOfferForm, limits, offerFormFromDoc, offerInput, priceModes, screenshotList, slugify, validateOfferForm, type OfferForm } from '../forms'
 import { RequireAdmin } from '../RequireAdmin'
-import { downloadHref, safeDownload } from '../../content/validation'
+import { downloadHref, safeDownload, safeImageSrc } from '../../content/validation'
 import { DownloadIcon } from '../../components/ui/Icons'
 import { useContentEditor } from '../useContentEditor'
 
 const LIST = '/admin/shop'
 const editPath = (id: string) => `${LIST}/${id}`
-const build = (form: OfferForm) => offerInput(form)
+const build = (form: OfferForm, imageSrc: string) => offerInput(form, imageSrc)
 
 function OfferEditor({ id }: { id: string | null }) {
   const { t } = useTranslation()
@@ -30,7 +32,8 @@ function OfferEditor({ id }: { id: string | null }) {
     listPath: LIST,
     editPath,
   })
-  const { form, setForm, errors, busy, isNew } = editor
+  const { form, setForm, image, setImage, errors, busy, isNew } = editor
+  const shots = screenshotList(form.screenshots)
   const fieldError = useFieldError(errors)
   const [slugTouched, setSlugTouched] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -94,6 +97,50 @@ function OfferEditor({ id }: { id: string | null }) {
             onDate={(createdAt) => setForm((f) => ({ ...f, createdAt }))}
             dateError={fieldError('createdAt')}
           />
+        </FormSection>
+
+        <FormSection title={t('admin.shop.sections.images')}>
+          <ImageField
+            folder="offers"
+            label={t('admin.shop.fields.image')}
+            draft={image}
+            onChange={setImage}
+            alt={form.image.alt}
+            onAltChange={(alt) => setForm((f) => ({ ...f, image: { ...f.image, alt } }))}
+            altErrors={{ fr: fieldError('alt.fr'), en: fieldError('alt.en') }}
+            error={fieldError('image')}
+          />
+          <Field id={`${uid}-screenshots`} label={t('admin.shop.fields.screenshots')} hint={t('admin.shop.fields.screenshotsHint')} error={fieldError('screenshots')}>
+            <textarea
+              id={`${uid}-screenshots`}
+              name="screenshots"
+              rows={4}
+              placeholder={'bubble-1.webp\nbubble-2.webp'}
+              value={form.screenshots}
+              onChange={(e) => setForm((f) => ({ ...f, screenshots: e.target.value }))}
+              aria-invalid={fieldError('screenshots') ? true : undefined}
+              aria-describedby={`${uid}-screenshots-hint`}
+              className={`${textareaClass} font-mono text-[0.9rem]`}
+            />
+          </Field>
+          {/* Aperçu des captures : une adresse incorrecte est signalée tout de suite. */}
+          {shots.length > 0 && (
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {shots.map((src, i) => {
+                const safe = safeImageSrc(src)
+                return (
+                  <li key={`${src}-${i}`} className="overflow-hidden rounded-xl border border-line-strong bg-bg">
+                    {safe ? (
+                      <img src={assetUrl(safe)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                    ) : (
+                      <p className="flex aspect-[16/10] items-center justify-center p-3 text-center text-sm text-danger">{t('admin.shop.fields.screenshotInvalid')}</p>
+                    )}
+                    <p className="truncate px-3 py-2 font-mono text-[0.8rem] text-muted">{src}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </FormSection>
 
         <FormSection title={t('admin.shop.sections.price')}>

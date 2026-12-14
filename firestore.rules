@@ -135,7 +135,7 @@ service cloud.firestore {
         && d.keys().hasOnly(['title', 'description', 'price', 'currency', 'priceFrom', 'maxQuantity', 'availability',
                              'conditions', 'contactSubject', 'createdAt', 'publication', 'order', 'updatedAt', 'updatedBy',
                              'pricing', 'premiumPrice', 'premiumPeriod', 'premiumPerks', 'freeUrl',
-                             'download', 'version', 'isNew'])
+                             'download', 'version', 'isNew', 'cover', 'screenshots'])
         && validBase(d)
         && isTranslatable(d.title, 140)
         && isTranslatable(d.description, 6000)
@@ -158,7 +158,16 @@ service cloud.firestore {
               && (d.download.matches('^https://[^\\s]+$')
                 || (d.download.matches('^[A-Za-z0-9_][A-Za-z0-9_.-]*[.]zip$') && !d.download.matches('.*[.][.].*')))))
         && (!('version' in d) || (d.version is string && d.version.size() >= 1 && d.version.size() <= 30))
-        && (!('isNew' in d) || d.isNew is bool);
+        && (!('isNew' in d) || d.isNew is bool)
+        // Image de la pochette et captures d'écran (6 au maximum, chemins d'images de public/ ou URL https).
+        && (!('cover' in d) || isImage(d.cover))
+        && (!('screenshots' in d) || (d.screenshots is list && d.screenshots.size() <= 6
+              && screenshotOk(d.screenshots, 0) && screenshotOk(d.screenshots, 1) && screenshotOk(d.screenshots, 2)
+              && screenshotOk(d.screenshots, 3) && screenshotOk(d.screenshots, 4) && screenshotOk(d.screenshots, 5)));
+    }
+
+    function screenshotOk(list, i) {
+      return list.size() <= i || isImageSrc(list[i]);
     }
 
     match /offers/{offerId} {

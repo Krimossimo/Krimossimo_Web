@@ -11,6 +11,7 @@ import { DemoBadge } from '../ui/ContentStates'
 import { AlertIcon, CartIcon, CheckIcon, DownloadIcon, InfoIcon } from '../ui/Icons'
 import { downloadHref } from '../../content/validation'
 import { CdJacket } from './CdJacket'
+import { ScreenshotGallery } from './ScreenshotGallery'
 
 /**
  * Produit de la page Logiciels, en rangée : pochette de CD à gauche (le disque sort au survol),
@@ -75,6 +76,7 @@ function OneTimeOfferCard({ offer, catalog, headingLevel }: { offer: Offer; cata
         <Heading className="mt-3 text-[clamp(1.35rem,2.4vw,1.7rem)] font-semibold leading-snug tracking-[-0.025em]">{title}</Heading>
         <VersionLine offer={offer} />
         <p className="mt-3 max-w-[62ch] text-muted">{pick(offer.description, locale)}</p>
+        {offer.screenshots && <ScreenshotGallery shots={offer.screenshots} title={pick(offer.title, locale)} />}
       </div>
 
       <div className="offer-row-plans w-full max-w-md">
@@ -226,6 +228,7 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
         <Heading className="mt-3 text-[clamp(1.35rem,2.4vw,1.7rem)] font-semibold leading-snug tracking-[-0.025em]">{pick(offer.title, locale)}</Heading>
         <VersionLine offer={offer} />
         <p className="mt-3 max-w-[62ch] text-muted">{pick(offer.description, locale)}</p>
+        {offer.screenshots && <ScreenshotGallery shots={offer.screenshots} title={pick(offer.title, locale)} />}
       </div>
 
       <div className="offer-row-plans space-y-4">

@@ -10,7 +10,7 @@
  * - les images sont soit un chemin relatif sans "..", soit une URL https ;
  * - les textes ont une longueur maximale, les identifiants un format strict.
  */
-import {
+import { MAX_SCREENSHOTS,
   contactSubjects,
   currencies,
   offerAvailabilities,
@@ -302,6 +302,13 @@ export function parseProject(input: unknown): ParseResult<Project> {
   return r.result(value)
 }
 
+/** Captures d'écran : seules les adresses d'image sûres sont gardées (6 au maximum). */
+function readScreenshots(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const list = value.map(safeImageSrc).filter((src): src is string => src !== null).slice(0, MAX_SCREENSHOTS)
+  return list.length ? list : undefined
+}
+
 export function parseOffer(input: unknown): ParseResult<Offer> {
   if (!isRecord(input)) return { ok: false, errors: ['document : objet attendu'] }
   const r = new FieldReader(input)
@@ -332,6 +339,8 @@ export function parseOffer(input: unknown): ParseResult<Offer> {
       download: safeDownload(input.download) ?? undefined,
       version: typeof input.version === 'string' && input.version.trim() ? input.version.trim().slice(0, 30) : undefined,
       isNew: input.isNew === true ? true : undefined,
+      cover: r.image('cover', true),
+      screenshots: readScreenshots(input.screenshots),
     },
   )
   // Hors prix unique, aucun prix unique n'est affiché ni commandable.

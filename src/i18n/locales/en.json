@@ -153,7 +153,17 @@
     "new": "New!",
     "version": "Version {{version}}",
     "download": "Download",
-    "downloadVersion": "Download v{{version}}"
+    "downloadVersion": "Download v{{version}}",
+    "gallery": {
+      "label_one": "{{count}} screenshot",
+      "label_other": "{{count}} screenshots",
+      "alt": "{{title}}, screenshot {{n}}",
+      "open": "Enlarge screenshot {{n}} of {{total}}",
+      "position": "{{n}} / {{total}}",
+      "prev": "Previous screenshot",
+      "next": "Next screenshot",
+      "close": "Close"
+    }
   },
   "cart": {
     "title": "Cart",
@@ -688,7 +698,8 @@
         "imageRequired": "An image is required.",
         "stack": "20 items maximum, 40 characters each.",
         "plans": "Tick at least one version: free or premium.",
-        "download": "Simple .zip file name (letters, digits, dashes, e.g. my-app-1.2.zip) or an https:// address."
+        "download": "Simple .zip file name (letters, digits, dashes, e.g. my-app-1.2.zip) or an https:// address.",
+        "screenshots": "At most {{max}} images, one per line: file name, site image path or https:// address."
       }
     },
     "image": {
@@ -772,7 +783,8 @@
         "main": "Details",
         "price": "Plan and price",
         "availability": "Availability and terms",
-        "download": "Download and version"
+        "download": "Download and version",
+        "images": "Images"
       },
       "fields": {
         "title": "Title",
@@ -804,7 +816,11 @@
         "downloadEnabledHint": "Visitors download the software (.zip) directly from the site.",
         "download": ".zip file",
         "downloadHint": "Name of the file placed in the site’s public/downloads/ folder (e.g. my-app-1.2.zip), then pushed to GitHub. Or an https:// address (e.g. a GitHub release for files over 100 MB).",
-        "downloadTest": "Test the link"
+        "downloadTest": "Test the link",
+        "image": "Software image (CD cover)",
+        "screenshots": "Screenshots (optional)",
+        "screenshotsHint": "One image per line, 6 at most. Put the files in public/images/offers/, push to GitHub, then write their name here (e.g. bubble-1.webp). An https:// address works too.",
+        "screenshotInvalid": "Invalid address: .webp, .png, .jpg, .gif, .avif or .svg, or an https:// address."
       },
       "priceModes": {
         "fixed": {

@@ -153,7 +153,17 @@
     "new": "Nouveau !",
     "version": "Version {{version}}",
     "download": "Télécharger",
-    "downloadVersion": "Télécharger la v{{version}}"
+    "downloadVersion": "Télécharger la v{{version}}",
+    "gallery": {
+      "label_one": "{{count}} capture d’écran",
+      "label_other": "{{count}} captures d’écran",
+      "alt": "{{title}}, capture d’écran {{n}}",
+      "open": "Agrandir la capture {{n}} sur {{total}}",
+      "position": "{{n}} / {{total}}",
+      "prev": "Capture précédente",
+      "next": "Capture suivante",
+      "close": "Fermer"
+    }
   },
   "cart": {
     "title": "Panier",
@@ -688,7 +698,8 @@
         "imageRequired": "Une image est obligatoire.",
         "stack": "20 éléments maximum, 40 caractères chacun.",
         "plans": "Cochez au moins une version : gratuite ou premium.",
-        "download": "Nom de fichier .zip simple (lettres, chiffres, tirets, ex. mon-logiciel-1.2.zip) ou adresse https://."
+        "download": "Nom de fichier .zip simple (lettres, chiffres, tirets, ex. mon-logiciel-1.2.zip) ou adresse https://.",
+        "screenshots": "Au plus {{max}} images, une par ligne : nom de fichier, chemin d’image du site ou adresse https://."
       }
     },
     "image": {
@@ -772,7 +783,8 @@
         "main": "Informations",
         "price": "Formule et prix",
         "availability": "Disponibilité et conditions",
-        "download": "Téléchargement et version"
+        "download": "Téléchargement et version",
+        "images": "Images"
       },
       "fields": {
         "title": "Titre",
@@ -804,7 +816,11 @@
         "downloadEnabledHint": "Les visiteurs téléchargent le logiciel (.zip) directement depuis le site.",
         "download": "Fichier .zip",
         "downloadHint": "Nom du fichier déposé dans le dossier public/downloads/ du site (ex. mon-logiciel-1.2.zip), puis poussé sur GitHub. Ou une adresse https:// (ex. une release GitHub pour un fichier de plus de 100 Mo).",
-        "downloadTest": "Tester le lien"
+        "downloadTest": "Tester le lien",
+        "image": "Image du logiciel (pochette du CD)",
+        "screenshots": "Captures d’écran (facultatif)",
+        "screenshotsHint": "Une image par ligne, 6 au maximum. Déposez les fichiers dans public/images/offers/ puis poussez sur GitHub, et écrivez ici leur nom (ex. bubble-1.webp). Une adresse https:// fonctionne aussi.",
+        "screenshotInvalid": "Adresse non valide : .webp, .png, .jpg, .gif, .avif ou .svg, ou une adresse https://."
       },
       "priceModes": {
         "fixed": {

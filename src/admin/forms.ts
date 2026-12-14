@@ -9,6 +9,7 @@
  */
 import { isRecord, safeDownload, safeExternalUrl, safeImageSrc, toIsoDate } from '../content/validation'
 import {
+  MAX_SCREENSHOTS,
   contactSubjects,
   currencies,
   offerAvailabilities,
@@ -64,6 +65,7 @@ export type FieldError =
   | { code: 'quantity' }
   | { code: 'imageRequired' }
   | { code: 'stack' }
+  | { code: 'screenshots'; max: number }
 
 export type FormErrors = Record<string, FieldError>
 
@@ -282,6 +284,10 @@ export type OfferForm = {
   download: string
   version: string
   isNew: boolean
+  /** Image de la pochette (adresse + texte alternatif). */
+  image: ImageFormValue
+  /** Captures d'écran : une adresse par ligne (nom de fichier de images/offers/, chemin du site ou URL https). */
+  screenshots: string
   priceMode: PriceMode
   price: string
   currency: Currency
@@ -310,6 +316,8 @@ export function emptyOfferForm(): OfferForm {
     download: '',
     version: '',
     isNew: false,
+    image: { src: '', alt: { ...emptyBilingual } },
+    screenshots: '',
     priceMode: 'quote',
     price: '',
     currency: 'EUR',
@@ -341,6 +349,8 @@ export function offerFormFromDoc(id: string, data: Record<string, unknown>): Off
     download: typeof data.download === 'string' ? data.download : '',
     version: typeof data.version === 'string' ? data.version : '',
     isNew: data.isNew === true,
+    image: imageFromDoc(data.cover),
+    screenshots: Array.isArray(data.screenshots) ? data.screenshots.filter((s): s is string => typeof s === 'string').join('\n') : '',
     priceMode: !hasPrice ? 'quote' : data.priceFrom === true ? 'from' : 'fixed',
     price: amountField(data.price),
     currency: (currencies as readonly unknown[]).includes(data.currency) ? (data.currency as Currency) : 'EUR',
@@ -354,9 +364,21 @@ export function offerFormFromDoc(id: string, data: Record<string, unknown>): Off
   }
 }
 
-export function validateOfferForm(form: OfferForm): FormErrors {
+/** Une adresse de capture par ligne ; un simple nom de fichier désigne le dossier images/offers/. */
+export function screenshotList(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => (/^https?:\/\//i.test(line) || line.includes('/') ? line : `images/offers/${line}`))
+}
+
+export function validateOfferForm(form: OfferForm, options: { hasNewFile: boolean } = { hasNewFile: false }): FormErrors {
   const errors: FormErrors = {}
   checkSlug(errors, form.id)
+  checkImage(errors, form.image, options.hasNewFile, false)
+  const shots = screenshotList(form.screenshots)
+  if (shots.length > MAX_SCREENSHOTS || shots.some((src) => !safeImageSrc(src))) errors.screenshots = { code: 'screenshots', max: MAX_SCREENSHOTS }
   checkBilingual(errors, 'title', form.title, limits.title)
   checkBilingual(errors, 'description', form.description, limits.description)
   checkBilingual(errors, 'conditions', form.conditions, limits.conditions, false)
@@ -391,7 +413,7 @@ export function validateOfferForm(form: OfferForm): FormErrors {
   return errors
 }
 
-export function offerInput(form: OfferForm): Record<string, unknown> {
+export function offerInput(form: OfferForm, imageSrc = ''): Record<string, unknown> {
   const doc: Record<string, unknown> = {
     ...form.preserved,
     id: form.id,
@@ -408,6 +430,9 @@ export function offerInput(form: OfferForm): Record<string, unknown> {
   if (form.downloadEnabled && form.download.trim()) doc.download = form.download.trim()
   if (form.version.trim()) doc.version = form.version.trim()
   if (form.isNew) doc.isNew = true
+  if (imageSrc) doc.cover = { src: imageSrc, alt: toTranslatable(form.image.alt) }
+  const shots = screenshotList(form.screenshots).map((src) => safeImageSrc(src)).filter((src): src is string => src !== null)
+  if (shots.length) doc.screenshots = shots.slice(0, MAX_SCREENSHOTS)
   if (form.saleMode === 'plans') {
     // Gratuit et/ou premium : pas de prix unique (donc jamais commandable en ligne).
     doc.price = null
