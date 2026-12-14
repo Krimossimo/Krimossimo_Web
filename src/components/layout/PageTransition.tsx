@@ -7,6 +7,8 @@ import { routerBase } from '../../lib/proMode'
 const base = routerBase
 /** Durée de la sortie de page (doit rester égale à celle de `html[data-page='leaving']` dans index.css). */
 const LEAVE_MS = 220
+/** Départ de Kosmo (accueil → autre page) : doit rester égal à la durée de `k-buddy-depart` dans index.css. */
+const KOSMO_DEPART_MS = 460
 
 /** Chemin interne (sans le préfixe du site sur GitHub Pages). */
 const inner = (path: string) => (base && path.startsWith(base) ? path.slice(base.length) : path) || '/'
@@ -41,18 +43,25 @@ export function PageTransition() {
       if (to === inner(window.location.pathname) || prefersReducedMotion()) return
       e.preventDefault()
       root.dataset.page = 'leaving'
+      // Kosmo est à l'écran (accueil, pas rangé) : il décolle avant que la page change.
+      const kosmo = document.querySelector('.buddy:not([data-menu="1"]) .buddy-float')
+      if (kosmo) root.dataset.kosmo = 'depart'
       window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => {
         navigate(to + url.search + url.hash)
         // Filet de sécurité : si la navigation n'a pas lieu, la page revient.
-        timer.current = window.setTimeout(() => delete root.dataset.page, 1200)
-      }, LEAVE_MS)
+        timer.current = window.setTimeout(() => {
+          delete root.dataset.page
+          delete root.dataset.kosmo
+        }, 1200)
+      }, kosmo ? KOSMO_DEPART_MS : LEAVE_MS)
     }
     document.addEventListener('click', onClick, true)
     return () => {
       document.removeEventListener('click', onClick, true)
       window.clearTimeout(timer.current)
       delete root.dataset.page
+      delete root.dataset.kosmo
     }
   }, [navigate])
 
@@ -60,6 +69,7 @@ export function PageTransition() {
   useLayoutEffect(() => {
     window.clearTimeout(timer.current)
     delete document.documentElement.dataset.page
+    delete document.documentElement.dataset.kosmo
   }, [pathname])
 
   return null
