@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { assetUrl } from '../../hooks/useLocale'
 import { PixelMark } from '../ui/PixelMark'
 import { HomeSection } from './HomeSection'
+import { isProMode, visibleRoles } from '../../lib/proMode'
 
-const roles = ['websites', 'apps', 'uiux', 'content', 'streaming', 'ai'] as const
+const roles = visibleRoles(['websites', 'apps', 'uiux', 'content', 'streaming', 'ai'] as const)
 
 /** Accueil : nom et alias au centre, puis ce que je fais, en rectangles sur deux lignes. */
 export function AboutPreview() {
@@ -26,7 +27,7 @@ export function AboutPreview() {
           <p className="mt-4 font-display text-[clamp(1.7rem,3vw,2.2rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">{t('about.name')}</p>
           <p className="mt-1 text-[1.05rem] text-muted">{t('about.alias')}</p>
 
-          <ul className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
+          <ul className={`mt-8 grid w-full grid-cols-2 gap-3 ${isProMode ? 'lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
             {roles.map((role, i) => (
               <li
                 key={role}

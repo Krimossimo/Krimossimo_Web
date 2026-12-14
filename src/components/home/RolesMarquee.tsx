@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { PixelMark } from '../ui/PixelMark'
+import { visibleRoles } from '../../lib/proMode'
 
-const roles = ['websites', 'apps', 'uiux', 'content', 'streaming', 'ai'] as const
+const roles = visibleRoles(['websites', 'apps', 'uiux', 'content', 'streaming', 'ai'] as const)
 
 /**
  * Bandeau défilant des activités, façon écran d'attente de borne d'arcade.

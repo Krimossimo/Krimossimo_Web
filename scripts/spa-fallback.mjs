@@ -1,7 +1,7 @@
 // GitHub Pages ne connaît pas les routes de React Router.
 // En copiant index.html vers 404.html, toute URL profonde (ex. /projects)
 // charge l'application, qui affiche ensuite la bonne page.
-import { copyFileSync, writeFileSync, existsSync } from 'node:fs'
+import { copyFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const dist = resolve(import.meta.dirname, '..', 'dist')
@@ -13,6 +13,9 @@ if (!existsSync(index)) {
 }
 
 copyFileSync(index, resolve(dist, '404.html'))
+// Version recruteur (lien du CV) : /pro/ répond directement, sans passer par la page 404.
+mkdirSync(resolve(dist, 'pro'), { recursive: true })
+copyFileSync(index, resolve(dist, 'pro', 'index.html'))
 // Empêche GitHub Pages d’appliquer Jekyll (qui ignore les fichiers commençant par "_").
 writeFileSync(resolve(dist, '.nojekyll'), '')
-console.log('spa-fallback: 404.html et .nojekyll créés.')
+console.log('spa-fallback: 404.html, pro/index.html et .nojekyll créés.')

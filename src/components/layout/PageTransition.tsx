@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { prefersReducedMotion } from '../../motion/effects'
+import { routerBase } from '../../lib/proMode'
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+// Préfixe des routes (celui du site, plus /pro dans la version recruteur).
+const base = routerBase
 /** Durée de la sortie de page (doit rester égale à celle de `html[data-page='leaving']` dans index.css). */
 const LEAVE_MS = 220
 

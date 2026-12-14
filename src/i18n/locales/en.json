@@ -992,8 +992,39 @@
       "arrive": "Here I cooome!",
       "bye": "See you later! Call me back anytime.",
       "back": "I’m back! Did you miss me?",
-      "home": "Heading back to my spot, watch out!"
+      "home": "Heading back to my spot, watch out!",
+      "home.profil": "Karim’s profile at a glance: education, work-study and skills.",
+      "about.profile": "Education, work-study, experience: the whole path is right here."
     },
     "reset": "Put back in place"
+  },
+  "pro": {
+    "tagline": "Full-stack development and cybersecurity",
+    "profileTitle": "Profile",
+    "name": "Karim SAID",
+    "headline": "Full-stack development and cybersecurity",
+    "aboutIntro": "I’m Karim SAID, a student in the ICE-LD Master’s programme at Université Toulouse II Jean Jaurès and a work-study student at BTECH. I build websites and applications, and I have experience in offensive security (Red Team).",
+    "fields": {
+      "education": "Education",
+      "situation": "Current position",
+      "experience": "Key experience",
+      "skills": "Skills"
+    },
+    "education": "ICE-LD Master’s degree (Collaborative Computing in the Enterprise)",
+    "educationDetail": "Université Toulouse II Jean Jaurès, 2026–2028",
+    "situation": "Work-study student at BTECH",
+    "situationDetail": "Schedule: 1 month at the company, 1 month at university",
+    "experience": "Offensive security internship (Red Team)",
+    "experienceDetail": "DATAPROTECT",
+    "skillGroups": {
+      "fullstack": "Full-stack development",
+      "devops": "DevOps",
+      "security": "Cybersecurity"
+    },
+    "skills": {
+      "networkAudit": "Network audits",
+      "internalPentest": "Internal pentesting"
+    },
+    "cv": "Download my CV"
   }
 }

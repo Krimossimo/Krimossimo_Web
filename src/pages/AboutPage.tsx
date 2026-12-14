@@ -6,11 +6,14 @@ import { ArrowLeftIcon } from '../components/ui/Icons'
 import { PageSection } from '../components/ui/PageHeader'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { assetUrl } from '../hooks/useLocale'
+import { ProProfile } from '../components/pro/ProProfile'
+import { isProMode, visibleRoles } from '../lib/proMode'
 
-const roles = ['content', 'websites', 'apps', 'uiux', 'streaming', 'ai'] as const
+const allRoles = ['content', 'websites', 'apps', 'uiux', 'streaming', 'ai'] as const
+const roles = visibleRoles(allRoles)
 
 /** Rayon du site où l'on retrouve chaque domaine. */
-const shelves: Record<(typeof roles)[number], { to: string; label: string }> = {
+const shelves: Record<(typeof allRoles)[number], { to: string; label: string }> = {
   content: { to: '/activities', label: 'nav.activities' },
   websites: { to: '/projects', label: 'nav.projects' },
   apps: { to: '/shop', label: 'nav.shop' },
@@ -37,7 +40,7 @@ export default function AboutPage() {
             </span>
           </h1>
           <p className="k-fade-late over-sky mt-7 max-w-[38rem] text-[clamp(1.15rem,1.9vw,1.4rem)] leading-relaxed text-ink-soft">
-            {t('about.intro')}
+            {t(isProMode ? 'pro.aboutIntro' : 'about.intro')}
           </p>
         </div>
 
@@ -72,12 +75,24 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* Version recruteur : le profil complet avant les domaines. */}
+      {isProMode && (
+        <section aria-labelledby="profile-title" data-say="about.profile" className="mt-20 sm:mt-28">
+          <h2 id="profile-title" data-reveal className="text-[clamp(1.6rem,3.2vw,2.3rem)] font-semibold tracking-[-0.035em]">
+            {t('pro.profileTitle')}
+          </h2>
+          <div className="mt-8">
+            <ProProfile />
+          </div>
+        </section>
+      )}
+
       {/* Ce que je fais */}
       <section aria-labelledby="roles-title" data-say="about.roles" className="mt-20 sm:mt-28">
         <h2 id="roles-title" data-reveal className="text-[clamp(1.6rem,3.2vw,2.3rem)] font-semibold tracking-[-0.035em]">
           {t('about.rolesTitle')}
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={`mt-8 grid gap-4 sm:grid-cols-2 ${isProMode ? '' : 'lg:grid-cols-3'}`}>
           {roles.map((role, i) => (
             <li key={role} data-reveal style={{ '--i': i } as CSSProperties}>
               <Link

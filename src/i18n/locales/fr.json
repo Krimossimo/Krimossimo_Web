@@ -992,8 +992,39 @@
       "arrive": "J’arriiiive !",
       "bye": "À plus tard ! Rappelle-moi quand tu veux.",
       "back": "Me revoilà ! Tu m’as manqué ?",
-      "home": "Je retourne à ma place, attention !"
+      "home": "Je retourne à ma place, attention !",
+      "home.profil": "Le profil de Karim en un coup d’œil : formation, alternance et compétences.",
+      "about.profile": "Formation, alternance, expérience : tout le parcours est ici."
     },
     "reset": "Remettre à sa place"
+  },
+  "pro": {
+    "tagline": "Développement full-stack et cybersécurité",
+    "profileTitle": "Profil",
+    "name": "Karim SAID",
+    "headline": "Développement full-stack et cybersécurité",
+    "aboutIntro": "Je suis Karim SAID, étudiant en Master ICE-LD à l’Université Toulouse II Jean Jaurès et en alternance chez BTECH. Je développe des sites web et des applications, et j’ai une expérience en sécurité offensive (Red Team).",
+    "fields": {
+      "education": "Formation",
+      "situation": "Situation",
+      "experience": "Expérience clé",
+      "skills": "Compétences"
+    },
+    "education": "Master ICE-LD (Informatique Collaborative en Entreprise)",
+    "educationDetail": "Université Toulouse II Jean Jaurès, 2026–2028",
+    "situation": "En alternance chez BTECH",
+    "situationDetail": "Rythme : 1 mois en entreprise, 1 mois en formation",
+    "experience": "Stage en sécurité offensive (Red Team)",
+    "experienceDetail": "DATAPROTECT",
+    "skillGroups": {
+      "fullstack": "Développement full-stack",
+      "devops": "DevOps",
+      "security": "Cybersécurité"
+    },
+    "skills": {
+      "networkAudit": "Audits réseau",
+      "internalPentest": "Pentest interne"
+    },
+    "cv": "Télécharger mon CV"
   }
 }

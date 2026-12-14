@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { navItems } from '../../config/site'
+import { visibleNavItems } from '../../lib/proMode'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { LanguageToggle } from '../ui/LanguageToggle'
@@ -104,7 +104,7 @@ export function Header() {
           <div className="flex items-center justify-self-end">
             <nav aria-label={t('a11y.mainNav')} className="hidden xl:block">
               <ul className="nav-links flex items-center gap-0.5">
-                {navItems.map((item) =>
+                {visibleNavItems.map((item) =>
                   item.key === 'contact' ? null : (
                     <li key={item.key}>
                       <NavLink

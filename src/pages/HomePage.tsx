@@ -7,6 +7,9 @@ import { AboutPreview } from '../components/home/AboutPreview'
 import { ContactSection } from '../components/home/ContactSection'
 import { StoryRail } from '../components/home/StoryRail'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { ProProfile } from '../components/pro/ProProfile'
+import { HomeSection } from '../components/home/HomeSection'
+import { isProMode } from '../lib/proMode'
 
 /**
  * Accueil : un parcours en défilement à travers les pages du site
@@ -14,16 +17,22 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
  */
 export default function HomePage() {
   const { t } = useTranslation()
-  useDocumentTitle(t('meta.tagline'))
+  useDocumentTitle(t(isProMode ? 'pro.tagline' : 'meta.tagline'))
 
   return (
     // .home-story : active le scrollytelling (animations liées au défilement, voir index.css).
     <div className="home-story">
       <StoryRail />
       <Hero />
+      {/* Version recruteur (/pro) : le profil d'abord, et pas de vidéos. */}
+      {isProMode && (
+        <HomeSection id="profil" tone="tint" title={t('pro.profileTitle')}>
+          <ProProfile />
+        </HomeSection>
+      )}
       <ProjectsPreview />
       <ShopPreview />
-      <ActivitiesPreview />
+      {!isProMode && <ActivitiesPreview />}
       <AboutPreview />
       <ContactSection />
     </div>

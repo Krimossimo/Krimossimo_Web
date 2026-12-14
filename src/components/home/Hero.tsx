@@ -4,6 +4,7 @@ import { ButtonLink } from '../ui/ButtonLink'
 import { PixelField } from './PixelField'
 import { ScrollCue } from './ScrollCue'
 import { RolesMarquee } from './RolesMarquee'
+import { isProMode } from '../../lib/proMode'
 
 export function Hero() {
   const { t } = useTranslation()
@@ -53,7 +54,7 @@ export function Hero() {
               {t('hero.secondaryCta')}
             </ButtonLink>
           </div>
-          <ScrollCue target="projets" />
+          <ScrollCue target={isProMode ? 'profil' : 'projets'} />
           </div>
         </div>
       </section>

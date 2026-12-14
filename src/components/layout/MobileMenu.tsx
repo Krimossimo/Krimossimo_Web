@@ -1,7 +1,8 @@
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { navItems, socials } from '../../config/site'
+import { socials } from '../../config/site'
+import { visibleNavItems } from '../../lib/proMode'
 import { LanguageSwitcher } from '../ui/LanguageSwitcher'
 import { SocialIcon } from '../ui/Icons'
 
@@ -66,7 +67,7 @@ export function MobileMenu({ open, onClose, toggleRef }: Props) {
       <div className="swap-in flex min-h-full w-full flex-col px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         <nav aria-label={t('a11y.mainNav')}>
           <ul className="divide-y divide-line border-b border-line">
-            {navItems.map((item, i) => (
+            {visibleNavItems.map((item, i) => (
               <li key={item.key} className="menu-in" style={{ '--i': i } as CSSProperties}>
                 <NavLink
                   to={item.path}

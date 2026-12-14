@@ -1,15 +1,18 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { prefersReducedMotion } from '../../motion/effects'
+import { isProMode } from '../../lib/proMode'
 
-/** Les chapitres du parcours de l'accueil, dans l'ordre de la page. */
-const chapters = [
+/** Les chapitres du parcours de l'accueil, dans l'ordre de la page (version recruteur : profil d'abord, sans vidéos). */
+const allChapters = [
+  { id: 'profil', label: 'pro.profileTitle', pro: true },
   { id: 'projets', label: 'nav.projects' },
   { id: 'boutique', label: 'nav.shop' },
-  { id: 'activites', label: 'nav.activities' },
+  { id: 'activites', label: 'nav.activities', pro: false },
   { id: 'a-propos', label: 'nav.about' },
   { id: 'contact', label: 'nav.contact' },
 ] as const
+const chapters = allChapters.filter((c) => !('pro' in c) || c.pro === isProMode)
 
 /**
  * Sommaire du parcours, collé à droite sur les grands écrans :

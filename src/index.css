@@ -2375,6 +2375,28 @@ html:not(.dark) .cartridge-grip {
   border-radius: 4px 4px 0 0;
 }
 
+/* Version recruteur : la fiche du profil, avec le bandeau du logo en haut. */
+.catalog-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--k-shadow);
+}
+.catalog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.4rem;
+  background: linear-gradient(90deg, #0a0a24, #1b1a68 35%, #322fbb 75%, #4a46e0);
+}
+.skill-chip {
+  border: 1px solid var(--k-line);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--k-bg) 45%, transparent);
+  padding: 0.25rem 0.65rem;
+  font-size: 0.875rem;
+  color: var(--k-ink-soft);
+}
+
 /* Badge « Nouveau ! » */
 .new-badge {
   display: inline-flex;

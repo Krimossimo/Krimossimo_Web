@@ -11,6 +11,7 @@ import ContactPage from './pages/ContactPage'
 import CartPage from './pages/CartPage'
 import CheckoutPage from './pages/CheckoutPage'
 import NotFoundPage from './pages/NotFoundPage'
+import { isProMode, routerBase } from './lib/proMode'
 
 // Administration : chargée uniquement quand on visite /admin (aucun coût pour les visiteurs).
 // Son accès réel est contrôlé par Firebase (claim admin, règles, fonctions), pas par ces routes.
@@ -27,8 +28,9 @@ const AdminOrdersPage = lazy(() => import('./admin/pages/OrdersPage'))
 const AdminMessagesPage = lazy(() => import('./admin/pages/MessagesPage'))
 const AdminAccountPage = lazy(() => import('./admin/pages/AccountPage'))
 
-// BASE_URL vient de l'option "base" de Vite (ex. "/" ou "/krimossimo-web/").
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+// BASE_URL vient de l'option "base" de Vite (ex. "/" ou "/krimossimo-web/"),
+// suivi de /pro dans la version recruteur (voir lib/proMode.ts).
+const basename = routerBase || '/'
 
 export default function App() {
   return (
@@ -42,12 +44,15 @@ export default function App() {
           <Route path="shop" element={<ShopPage />} />
           {/* Les jeux vidéo sont désormais une section de la page Projets (anciens liens conservés). */}
           <Route path="games" element={<Navigate to="/projects#games" replace />} />
-          <Route path="activities" element={<ActivitiesPage />} />
+          {/* Version recruteur : pas de page Vidéos. */}
+          <Route path="activities" element={isProMode ? <Navigate to="/" replace /> : <ActivitiesPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="cart" element={<CartPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+        {/* L'administration n'existe pas sous /pro. */}
+        {!isProMode && (
         <Route
           path="admin"
           element={
@@ -72,6 +77,7 @@ export default function App() {
           <Route path="account" element={<AdminAccountPage />} />
           <Route path="*" element={<AdminOverviewPage />} />
         </Route>
+        )}
       </Routes>
     </BrowserRouter>
   )

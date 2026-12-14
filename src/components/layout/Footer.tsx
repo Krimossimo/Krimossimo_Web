@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { navItems, socials } from '../../config/site'
+import { socials } from '../../config/site'
+import { visibleNavItems } from '../../lib/proMode'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ButtonLink } from '../ui/ButtonLink'
 import { MailIcon, SocialIcon } from '../ui/Icons'
@@ -50,7 +51,7 @@ export function Footer() {
 
           <nav aria-label={t('footer.explore')}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {navItems.map((item) => (
+              {visibleNavItems.map((item) => (
                 <li key={item.key}>
                   <Link to={item.path} className="font-nav text-[0.98rem] font-medium text-muted transition-colors hover:text-ink">
                     {t(`nav.${item.key}`)}

@@ -10,7 +10,16 @@ export const navItems = [
 export type NavKey = (typeof navItems)[number]['key']
 
 /** Icône d'un réseau (plusieurs liens peuvent partager la même icône, ex. les chaînes YouTube). */
-export type SocialIcon = 'x' | 'twitch' | 'youtube' | 'instagram' | 'tiktok' | 'github'
+export type SocialIcon = 'x' | 'twitch' | 'youtube' | 'instagram' | 'tiktok' | 'github' | 'linkedin'
+
+/** Profil LinkedIn, affiché dans la version recruteur (/pro). */
+export const linkedinUrl = 'https://www.linkedin.com/in/karimsa%C3%AFd/'
+
+/**
+ * CV en PDF pour la version recruteur (/pro) : déposer le fichier dans public/cv/
+ * puis indiquer son nom ici (ex. 'cv/Karim-SAID-CV.pdf'). null = pas de bouton.
+ */
+export const cvFile: string | null = null
 
 /** Profils officiels de la marque (liste fournie par Krimossimo). */
 export const socials: ReadonlyArray<{ id: string; icon: SocialIcon; label: string; url: string }> = [
