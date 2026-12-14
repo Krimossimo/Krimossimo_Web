@@ -51,7 +51,8 @@ export function Layout() {
         </main>
         <Footer />
       </div>
-      <SpaceBuddy />
+      {/* Kosmo n'accompagne que l'accueil (celui du site et celui de la version /pro). */}
+      {pathname === '/' && <SpaceBuddy />}
       <BackToTop />
       <AchievementToasts />
       <PageTransition />
