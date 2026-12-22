@@ -8,17 +8,17 @@ type Props = {
   id?: string
 }
 
-/** En-tête commun des pages intérieures : grand titre Unbounded + introduction. */
+/** En-tête commun des pages intérieures : grand titre + introduction. */
 export function PageHeader({ title, lead, aside, id = 'page-title' }: Props) {
   return (
     <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-3xl">
-        <h1 id={id} className="text-[clamp(2.3rem,6vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
+        <h1 id={id} className="over-sky text-[clamp(2.5rem,6.5vw,4.75rem)] font-semibold leading-[1] tracking-[-0.05em]">
           <span className="rise-line">
             <span>{title}</span>
           </span>
         </h1>
-        {lead && <p className="k-fade-late mt-5 max-w-2xl text-[1.1rem] leading-relaxed text-ink-soft">{lead}</p>}
+        {lead && <p className="k-fade-late over-sky mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-muted">{lead}</p>}
       </div>
       {aside && <div className="k-fade-later shrink-0">{aside}</div>}
     </header>

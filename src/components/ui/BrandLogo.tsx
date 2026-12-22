@@ -46,7 +46,7 @@ export function BrandLogo({ size = 'sm', className = '', spin = 0, compact = fal
       </span>
       <span
         key={`word-${spin}`}
-        className={`font-display font-semibold leading-none tracking-[-0.03em] text-ink ${compact ? 'max-[379px]:hidden' : 'max-[359px]:hidden'} ${text}`}
+        className={`font-brand font-semibold leading-none tracking-[-0.03em] text-ink ${compact ? 'max-[379px]:hidden' : 'max-[359px]:hidden'} ${text}`}
       >
         {spin > 0
           ? // Chaque lettre rebondit à son tour (la vague).

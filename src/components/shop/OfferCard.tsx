@@ -287,7 +287,7 @@ function PlanOfferCard({ offer, headingLevel }: { offer: Offer; headingLevel: 'h
               </ul>
             )}
             {available && (
-              <ButtonLink to={contact} className="btn-premium mt-5 w-full text-[#1b1a68]!">
+              <ButtonLink to={contact} className="btn-premium mt-5 w-full text-[#141c46]!">
                 <CrownIcon className="size-4" />
                 {t('shop.premiumCta')}
               </ButtonLink>

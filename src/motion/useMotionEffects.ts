@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
-import { startBurstOnClick, startGlow, startReveal, startTilt } from './effects'
+import { startGlow, startReveal, startTilt } from './effects'
 
-/** Active les effets globaux (apparitions, inclinaison, pixels au clic, halo de souris) pour tout le site public. */
+/**
+ * Active les effets globaux (apparitions, reflet des cartes, halo de souris) pour tout le site public.
+ * Les explosions de pixels au clic sur les boutons sont désactivées : le site reste sobre.
+ */
 export function useMotionEffects() {
   useEffect(() => {
-    const stops = [startReveal(), startTilt(), startBurstOnClick(), startGlow()]
+    const stops = [startReveal(), startTilt(), startGlow()]
     return () => stops.forEach((stop) => stop())
   }, [])
 }

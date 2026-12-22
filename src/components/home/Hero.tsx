@@ -38,9 +38,13 @@ export function Hero() {
       >
         {/* Au défilement, chaque couche du héros part à sa vitesse (voir .story-hero dans index.css). */}
         <div className="flex flex-col items-center">
+          <p className="k-fade-late mb-[min(1.75rem,3svh)] inline-flex items-center gap-2.5 rounded-full border border-line bg-bg/40 py-1.5 pl-3 pr-4 text-[0.85rem] font-medium text-ink-soft backdrop-blur-md">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-blue shadow-[0_0_10px_var(--k-blue)]" />
+            {t('hero.eyebrow')}
+          </p>
           <h1
             id="hero-title"
-            className="hero-title text-[clamp(2.4rem,min(7vw,9.5svh),5.6rem)] font-semibold leading-[1.0] tracking-[-0.045em]"
+            className="hero-title over-sky text-[clamp(2.75rem,min(8.5vw,11svh),7rem)] font-semibold leading-[0.95] tracking-[-0.055em]"
           >
             <span className="rise-line">
               <span>{t('hero.title')}</span>

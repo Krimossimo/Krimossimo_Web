@@ -104,7 +104,7 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
             )
           })}
         </div>
-        <p aria-live="polite" className="pb-2.5 font-nav text-sm text-muted">
+        <p aria-live="polite" className="font-nav text-sm text-muted lg:pb-2">
           {t('projectsPage.count', { count: visible.length })}
         </p>
       </div>

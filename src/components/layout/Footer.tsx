@@ -30,10 +30,6 @@ export function Footer() {
             <div>
               <h2 className="text-[clamp(1.35rem,2.6vw,1.8rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
                 {t('footer.ctaTitle')}
-                <span
-                  aria-hidden="true"
-                  className="blink ml-2 inline-block h-[0.8em] w-[0.42em] translate-y-[0.08em] rounded-[2px] bg-blue"
-                />
               </h2>
               <p className="mt-1.5 text-[0.95rem] text-muted">{t('footer.ctaText')}</p>
             </div>
@@ -53,7 +49,7 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {visibleNavItems.map((item) => (
                 <li key={item.key}>
-                  <Link to={item.path} className="font-nav text-[0.98rem] font-medium text-muted transition-colors hover:text-ink">
+                  <Link to={item.path} className="text-[0.92rem] font-medium text-muted transition-colors hover:text-ink">
                     {t(`nav.${item.key}`)}
                   </Link>
                 </li>
@@ -69,7 +65,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={s.label}
-                  className="inline-flex size-10 items-center justify-center rounded-lg text-muted transition-[color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-surface hover:text-blue"
+                  className="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface hover:text-ink"
                 >
                   <SocialIcon id={s.icon} className="size-[18px]" />
                   <span className="sr-only">

@@ -92,7 +92,7 @@ export function SpaceBuddy() {
   const motionTimer = useRef(0)
   const [carried, setCarried] = useState(false)
   const [drop, setDrop] = useState<Drop | null>(null)
-  const [bubbleOpen, setBubbleOpen] = useState(true)
+  const [bubbleOpen, setBubbleOpen] = useState(false)
   const [typed, setTyped] = useState('')
   const [anim, setAnim] = useState<{ name: 'hop' | 'land'; n: number } | null>(null)
 
@@ -114,9 +114,16 @@ export function SpaceBuddy() {
   const key = launching ? 'launch' : motion ? motionKey[motion] : carried ? 'carry' : drop ? drop.key : atEnd ? 'end' : (section ?? routeKey(pathname))
   const message = t(`buddy.say.${key}`, { name: drop?.name ?? '' })
 
-  // Nouvelle partie de page : la bulle se rouvre et le texte s'écrit lettre par lettre.
+  // Kosmo reste discret : sa bulle ne s'ouvre d'elle-même qu'en réaction à un geste du visiteur
+  // (le déplacer, le poser, le ranger, le rappeler, « retour en haut »). Sinon, un clic sur lui l'ouvre.
+  const reacting = launching || carried || drop !== null || (motion !== null && motion !== 'arrive')
   useEffect(() => {
-    setBubbleOpen(true)
+    if (reacting) setBubbleOpen(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand le message change
+  }, [message])
+
+  // Nouveau message : le texte s'écrit lettre par lettre.
+  useEffect(() => {
     window.clearTimeout(hideTimer.current)
     if (prefersReducedMotion()) {
       setTyped(message)
@@ -135,7 +142,7 @@ export function SpaceBuddy() {
   // La bulle se referme toute seule (sauf en bas de page et pendant qu'on le porte).
   useEffect(() => {
     window.clearTimeout(hideTimer.current)
-    if (bubbleOpen && key !== 'end' && key !== 'carry') hideTimer.current = window.setTimeout(() => setBubbleOpen(false), 7000)
+    if (bubbleOpen && key !== 'carry') hideTimer.current = window.setTimeout(() => setBubbleOpen(false), 9000)
     return () => window.clearTimeout(hideTimer.current)
   }, [bubbleOpen, key])
 
@@ -387,7 +394,7 @@ export function SpaceBuddy() {
     // Ce qu'il y a sous lui (au niveau de son corps) décide de sa petite phrase.
     setDrop({ ...placeAt(x + size / 2, y + h * 0.45, rootRef.current), at: Date.now() })
     setAnim((a) => ({ name: 'land', n: (a?.n ?? 0) + 1 }))
-    pixelBurst(x + size / 2, y + h * 0.9, 16, 46)
+    pixelBurst(x + size / 2, y + h * 0.9)
   }
 
   const onBuddyClick = () => {
@@ -396,9 +403,9 @@ export function SpaceBuddy() {
       return
     }
     const r = bodyRef.current?.getBoundingClientRect()
-    if (r) pixelBurst(r.left + r.width / 2, r.top + r.height / 2, 14, 48)
+    if (r) pixelBurst(r.left + r.width / 2, r.top + r.height / 2)
     setAnim((a) => ({ name: 'hop', n: (a?.n ?? 0) + 1 }))
-    setBubbleOpen((open) => !open || key === 'end')
+    setBubbleOpen((open) => !open)
   }
 
   if (hidden) {

@@ -120,7 +120,7 @@ export function startTilt(): () => void {
    ------------------------------------------------------------------ */
 const burstColors = ['var(--k-blue)', 'var(--k-blue)', 'var(--k-ink)', 'var(--k-blue-hover)']
 
-export function pixelBurst(x: number, y: number, count = 14, spread = 70) {
+export function pixelBurst(x: number, y: number, count = 8, spread = 50) {
   if (prefersReducedMotion()) return
   const host = document.createElement('div')
   host.className = 'k-burst'

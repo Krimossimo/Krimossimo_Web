@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../../game/game-context'
-import { pixelBurst } from '../../motion/effects'
 import { PixelMark } from '../ui/PixelMark'
 import { CloseIcon } from '../ui/Icons'
 import type { AchievementId } from '../../game/achievements'
@@ -43,28 +41,15 @@ type ToastProps = {
 }
 
 function Toast({ id, label, title, text, dismissLabel, onDismiss }: ToastProps) {
-  const markRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const r = markRef.current?.getBoundingClientRect()
-      if (r) pixelBurst(r.left + r.width / 2, r.top + r.height / 2, 18, 60)
-    }, 260)
-    return () => window.clearTimeout(timer)
-  }, [])
-
   return (
-    <div className="toast-in pointer-events-auto flex items-center gap-4 rounded-2xl border border-blue bg-raised p-3.5 pr-2 shadow-lift">
-      <div
-        ref={markRef}
-        className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-blue-tint"
-      >
-        <PixelMark seed={`achievement-${id}`} animate className="size-9 text-blue" />
+    <div className="toast-in pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-line bg-raised/85 p-3 pr-2 shadow-lift backdrop-blur-xl">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface">
+        <PixelMark seed={`achievement-${id}`} className="size-6 text-blue" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="hud-chip text-[0.8rem] font-semibold text-blue">{label}</p>
-        <p className="font-display text-[1.02rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</p>
-        <p className="mt-0.5 text-[0.88rem] leading-snug text-muted">{text}</p>
+        <p className="text-[0.75rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</p>
+        <p className="text-[0.95rem] font-semibold leading-tight tracking-[-0.01em] text-ink">{title}</p>
+        <p className="mt-0.5 text-[0.85rem] leading-snug text-muted">{text}</p>
       </div>
       <button
         type="button"

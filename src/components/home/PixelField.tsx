@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react'
 import { prefersReducedMotion } from '../../motion/effects'
 
 /**
- * Fond du hero : des pixels (invisibles au repos) qui s'allument sous le pointeur (ou le doigt)
+ * Fond du hero : de petits points (invisibles au repos) qui s'allument sous le pointeur (ou le doigt)
  * et laissent une traînée, avec quelques étincelles au repos.
  * Dessiné sur un <canvas>, en pause hors écran ou onglet masqué.
  * Avec « réduire les animations » : grille fixe, sans mouvement.
@@ -69,9 +69,12 @@ export function PixelField({ areaRef }: { areaRef: RefObject<HTMLElement | null>
           const cy = offY + y * CELL
           // Seules les cellules « chargées » (souris, étincelles) s'affichent : pas de grille de points au repos.
           if (e > 0.02) {
-            const size = 3 + e * (CELL - 9)
-            ctx.fillStyle = `rgb(${blue[0]} ${blue[1]} ${blue[2]} / ${Math.min(1, 0.15 + e * (dark ? 0.85 : 0.75))})`
-            ctx.fillRect(cx - size / 2, cy - size / 2, size, size)
+            // Petits points ronds et pâles (traînée d'étoiles discrète, pas de gros pixels).
+            const r = 0.8 + e * 1.8
+            ctx.fillStyle = `rgb(${blue[0]} ${blue[1]} ${blue[2]} / ${Math.min(0.55, 0.08 + e * (dark ? 0.5 : 0.4))})`
+            ctx.beginPath()
+            ctx.arc(cx, cy, r, 0, Math.PI * 2)
+            ctx.fill()
           }
         }
       }

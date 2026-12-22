@@ -1,17 +1,17 @@
 /**
- * Styles des boutons « touche d'arcade » (voir .btn-key dans index.css) :
- * relief, petit saut au survol, enfoncement au clic, reflet qui balaie le bouton.
+ * Styles des boutons (voir .btn-key dans index.css) :
+ * principal plein (couleur de l'encre), secondaire au trait fin, fantôme en texte seul.
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 
 const base =
-  'group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-[0.98rem] font-medium ' +
+  'group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium tracking-[-0.01em] ' +
   'select-none [-webkit-tap-highlight-color:transparent]'
 
 const variants: Record<ButtonVariant, string> = {
-  // Dégradé du logo (voir .btn-logo dans index.css) : même couleur que le bouton Contact.
-  primary: 'btn-key btn-logo text-on-blue',
-  secondary: 'btn-key border border-line-strong bg-raised text-ink hover:border-ink',
+  primary: 'btn-key btn-logo',
+  secondary:
+    'btn-key border-line-strong! bg-bg/40 text-ink backdrop-blur-md hover:border-ink/30! hover:bg-surface/80',
   ghost: 'text-ink transition-colors hover:text-blue',
 }
 

@@ -34,13 +34,13 @@ export function AboutPreview() {
                 tabIndex={0}
                 aria-describedby={`role-${role}-text`}
                 style={{ '--i': i } as CSSProperties}
-                className="role-chip group relative flex min-h-14 items-center justify-center gap-2.5 rounded-[var(--r-sm)] border border-line bg-bg/40 px-3 py-3 outline-none transition-colors hover:border-blue focus-visible:border-blue"
+                className="role-chip group relative flex min-h-14 items-center justify-center gap-2.5 rounded-[var(--r-sm)] border border-line bg-bg/40 px-3 py-3 outline-none transition-colors hover:border-line-strong hover:bg-surface/60 focus-visible:border-blue"
               >
                 <PixelMark
                   seed={`role-${role}`}
-                  className="size-5 shrink-0 text-blue transition-transform duration-300 ease-snap group-hover:rotate-90 group-focus-visible:rotate-90"
+                  className="size-4 shrink-0 text-blue/80"
                 />
-                <span className="font-sans text-[0.98rem] font-semibold text-ink">{t(`about.roles.${role}.title`)}</span>
+                <span className="font-sans text-[0.95rem] font-medium text-ink">{t(`about.roles.${role}.title`)}</span>
                 {/* Court descriptif : apparaît sous le rectangle au survol. */}
                 <span id={`role-${role}-text`} role="tooltip" className="role-tip">
                   {t(`about.roles.${role}.text`)}

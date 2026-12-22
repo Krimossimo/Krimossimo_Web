@@ -22,7 +22,7 @@ import { GameContext, type GameApi } from './game-context'
 
 type Result = { state: GameState; unlocked: AchievementId[] }
 
-const TOAST_MS = 5200
+const TOAST_MS = 4500
 
 /**
  * Petit jeu d'exploration : des succès se débloquent en parcourant le site.

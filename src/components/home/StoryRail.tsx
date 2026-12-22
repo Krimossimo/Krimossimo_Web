@@ -81,7 +81,7 @@ export function StoryRail() {
               >
                 <span
                   aria-hidden="true"
-                  className={`size-[11px] shrink-0 rounded-[3px] border transition-[background-color,border-color,transform] duration-300 ${
+                  className={`size-[9px] shrink-0 rounded-full border transition-[background-color,border-color,transform] duration-300 ${
                     on
                       ? 'scale-125 border-blue bg-blue'
                       : done
