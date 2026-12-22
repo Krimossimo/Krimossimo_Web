@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import {
   AboutPage,
   ActivitiesPage,
+  AutomationPage,
   CartPage,
   CheckoutPage,
   ContactPage,
@@ -54,6 +55,15 @@ export default function App() {
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+        {/* Offre d'automatisation : page autonome et sobre, avec son propre en-tête (ni Kosmo, ni trophées). */}
+        <Route
+          path="automatisation"
+          element={
+            <Suspense fallback={null}>
+              <AutomationPage />
+            </Suspense>
+          }
+        />
         {/* L'administration n'existe pas sous /pro. */}
         {!isProMode && (
         <Route

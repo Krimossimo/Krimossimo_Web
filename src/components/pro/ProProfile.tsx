@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cvFile, linkedinUrl, socials } from '../../config/site'
 import { assetUrl } from '../../hooks/useLocale'
+import { automationHref } from '../../lib/proMode'
 import { buttonClass } from '../ui/buttonStyles'
 import { DownloadIcon, SocialIcon } from '../ui/Icons'
 
@@ -67,6 +68,9 @@ export function ProProfile() {
               </a>
             )}
           </div>
+          <a href={automationHref} className="text-[0.95rem] text-muted underline underline-offset-4 transition-colors hover:text-ink">
+            {t('automation.proLink')}
+          </a>
         </div>
 
         {/* Parcours et compétences */}

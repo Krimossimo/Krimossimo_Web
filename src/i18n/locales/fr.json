@@ -1043,5 +1043,127 @@
       "internalPentest": "Pentest interne"
     },
     "cv": "Télécharger mon CV"
+  },
+  "automation": {
+    "link": "Automatisation",
+    "proLink": "Automatisation pour les petites entreprises",
+    "title": "Vos devis et vos relances, préparés automatiquement.",
+    "subtitle": "Vous gardez la main : rien ne part sans votre accord.",
+    "cta": "Parler de mon besoin",
+    "steps": {
+      "title": "Comment ça marche",
+      "request": {
+        "title": "Une demande arrive",
+        "text": "Un client vous écrit pour un devis."
+      },
+      "draft": {
+        "title": "L’IA prépare un brouillon",
+        "text": "Le devis est rédigé à partir de sa demande."
+      },
+      "approve": {
+        "title": "Vous validez",
+        "text": "Vous relisez le devis et ses relances, vous corrigez, vous donnez votre accord."
+      },
+      "remind": {
+        "title": "Les relances partent",
+        "text": "Elles sont envoyées aux dates prévues, sans que vous ayez à y penser."
+      }
+    },
+    "demo": {
+      "title": "À quoi ça ressemble",
+      "badge": "Exemple de démonstration",
+      "caption": "Plombier et cliente fictifs.",
+      "requestTitle": "La demande reçue",
+      "request": "Bonjour, mon chauffe-eau fuit. Pouvez-vous me faire un devis pour le remplacer ?",
+      "requestFrom": "E-mail d’une cliente",
+      "quoteTitle": "Le brouillon de devis",
+      "quoteState": "En attente de votre accord",
+      "line1": "Dépose de l’ancien chauffe-eau",
+      "line2": "Fourniture du nouveau chauffe-eau",
+      "line3": "Pose et mise en service",
+      "price": "Votre tarif",
+      "approve": "Valider le devis et ses relances",
+      "remindersTitle": "Les relances prévues",
+      "reminder1When": "3 jours après l’envoi",
+      "reminder1": "« Avez-vous bien reçu mon devis ? »",
+      "reminder2When": "10 jours après l’envoi",
+      "reminder2": "« Souhaitez-vous que l’on fixe une date ? »",
+      "stop": "Vous choisissez les dates et le texte.",
+      "video": "Vidéo de démonstration"
+    },
+    "tasks": {
+      "title": "Ce que je peux automatiser",
+      "quotes": {
+        "title": "Les devis",
+        "text": "Un brouillon prêt à relire pour chaque demande reçue."
+      },
+      "reminders": {
+        "title": "Les relances",
+        "text": "Des messages prêts à partir quand un client ne répond pas."
+      },
+      "inbox": {
+        "title": "Le tri des e-mails",
+        "text": "Les demandes de devis, les factures et les urgences rangées à part."
+      },
+      "faq": {
+        "title": "Les questions fréquentes",
+        "text": "Des réponses préparées pour les questions qui reviennent : horaires, zone d’intervention, délais."
+      }
+    },
+    "commitments": {
+      "title": "Mes engagements",
+      "human": {
+        "title": "Vous validez avant l’envoi",
+        "text": "L’IA prépare, vous décidez. Rien ne part sans votre accord."
+      },
+      "data": {
+        "title": "Seulement les données nécessaires",
+        "text": "Je n’utilise que les informations utiles à la tâche à automatiser."
+      },
+      "ownership": {
+        "title": "Des outils à votre nom",
+        "text": "Les outils sont installés au nom de votre entreprise, pas au mien."
+      }
+    },
+    "about": {
+      "title": "Qui je suis",
+      "text": "Je suis Karim Saïd, étudiant en master d’informatique à l’Université Toulouse II Jean Jaurès, en alternance. Je développe des sites web et des applications. J’ai aussi une expérience en cybersécurité, acquise en stage.",
+      "linkedin": "Voir mon profil LinkedIn"
+    },
+    "form": {
+      "title": "Parlons de votre besoin",
+      "lead": "Décrivez la tâche qui vous prend du temps. Je vous réponds par e-mail.",
+      "fields": {
+        "name": "Votre nom",
+        "company": "Votre entreprise",
+        "trade": "Votre métier",
+        "email": "Votre e-mail",
+        "phone": "Votre téléphone",
+        "task": "Quelle tâche vous prend le plus de temps ?"
+      },
+      "optional": "(facultatif)",
+      "submit": "Envoyer ma demande",
+      "sending": "Envoi en cours…",
+      "privacy": "Vos informations servent uniquement à répondre à votre demande. Elles me sont transmises par e-mail grâce au service Web3Forms et ne sont pas enregistrées sur ce site.",
+      "notice": "L’envoi en ligne n’est pas activé pour le moment : aucun message ne sera envoyé.",
+      "successTitle": "Demande envoyée",
+      "successText": "Merci, votre demande m’a bien été transmise. Je vous réponds à l’adresse indiquée.",
+      "errorTitle": "Votre demande n’a pas été envoyée",
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "email": "Saisissez une adresse e-mail valide, par exemple nom@domaine.fr.",
+        "phone": "Saisissez un numéro valide, ou laissez ce champ vide.",
+        "tooLong": "Ce champ ne doit pas dépasser {{max}} caractères."
+      },
+      "sendErrors": {
+        "network": "Vérifiez votre connexion internet, puis réessayez. Votre texte est conservé.",
+        "timeout": "Le service d’envoi ne répond pas : l’envoi n’est pas confirmé. Réessayez dans un instant.",
+        "rate-limited": "Trop de demandes ont été envoyées depuis votre connexion. Réessayez plus tard.",
+        "server": "Le service d’envoi a rencontré une erreur. Réessayez plus tard ; votre texte est conservé.",
+        "not-configured": "L’envoi en ligne n’est pas activé pour le moment. Vous pouvez me contacter sur LinkedIn.",
+        "too-fast": "L’envoi a été trop rapide après l’ouverture de la page. Relisez votre demande, puis renvoyez-la.",
+        "invalid": "Certaines informations ont été refusées. Rechargez la page, puis réessayez."
+      }
+    }
   }
 }

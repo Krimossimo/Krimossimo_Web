@@ -1043,5 +1043,127 @@
       "internalPentest": "Internal pentesting"
     },
     "cv": "Download my CV"
+  },
+  "automation": {
+    "link": "Automation",
+    "proLink": "Automation for small businesses",
+    "title": "Your quotes and follow‑ups, prepared automatically.",
+    "subtitle": "You stay in control: nothing is sent without your approval.",
+    "cta": "Talk about my needs",
+    "steps": {
+      "title": "How it works",
+      "request": {
+        "title": "A request comes in",
+        "text": "A customer writes to you for a quote."
+      },
+      "draft": {
+        "title": "AI prepares a draft",
+        "text": "The quote is written from their request."
+      },
+      "approve": {
+        "title": "You approve",
+        "text": "You review the quote and its follow-ups, make changes and give the go-ahead."
+      },
+      "remind": {
+        "title": "Follow-ups go out",
+        "text": "They are sent on the planned dates, without you having to think about it."
+      }
+    },
+    "demo": {
+      "title": "What it looks like",
+      "badge": "Demonstration example",
+      "caption": "Fictional plumber and customer.",
+      "requestTitle": "The request",
+      "request": "Hello, my water heater is leaking. Could you send me a quote to replace it?",
+      "requestFrom": "Email from a customer",
+      "quoteTitle": "The draft quote",
+      "quoteState": "Waiting for your approval",
+      "line1": "Removal of the old water heater",
+      "line2": "Supply of the new water heater",
+      "line3": "Installation and start-up",
+      "price": "Your price",
+      "approve": "Approve the quote and follow-ups",
+      "remindersTitle": "The planned follow-ups",
+      "reminder1When": "3 days after sending",
+      "reminder1": "“Did you receive my quote?”",
+      "reminder2When": "10 days after sending",
+      "reminder2": "“Would you like to set a date?”",
+      "stop": "You choose the dates and the wording.",
+      "video": "Demonstration video"
+    },
+    "tasks": {
+      "title": "What I can automate",
+      "quotes": {
+        "title": "Quotes",
+        "text": "A draft ready to review for every request you receive."
+      },
+      "reminders": {
+        "title": "Follow-ups",
+        "text": "Messages ready to go when a customer doesn’t reply."
+      },
+      "inbox": {
+        "title": "Email sorting",
+        "text": "Quote requests, invoices and urgent messages set apart."
+      },
+      "faq": {
+        "title": "Common questions",
+        "text": "Prepared answers to the questions that keep coming back: opening hours, service area, lead times."
+      }
+    },
+    "commitments": {
+      "title": "My commitments",
+      "human": {
+        "title": "You approve before sending",
+        "text": "AI prepares, you decide. Nothing is sent without your approval."
+      },
+      "data": {
+        "title": "Only the data that’s needed",
+        "text": "I only use the information required for the task being automated."
+      },
+      "ownership": {
+        "title": "Tools in your name",
+        "text": "The tools are set up in your company’s name, not mine."
+      }
+    },
+    "about": {
+      "title": "Who I am",
+      "text": "I’m Karim Saïd, a work-study student in a computing master’s programme at Université Toulouse II Jean Jaurès. I build websites and applications. I also have cybersecurity experience, gained during an internship.",
+      "linkedin": "See my LinkedIn profile"
+    },
+    "form": {
+      "title": "Let’s talk about your needs",
+      "lead": "Describe the task that takes up your time. I’ll reply by email.",
+      "fields": {
+        "name": "Your name",
+        "company": "Your company",
+        "trade": "Your trade",
+        "email": "Your email",
+        "phone": "Your phone number",
+        "task": "Which task takes up most of your time?"
+      },
+      "optional": "(optional)",
+      "submit": "Send my request",
+      "sending": "Sending…",
+      "privacy": "Your information is only used to answer your request. It is sent to me by email through the Web3Forms service and is not stored on this site.",
+      "notice": "Online sending is not enabled at the moment: no message will be sent.",
+      "successTitle": "Request sent",
+      "successText": "Thank you, your request has reached me. I will reply to the address you provided.",
+      "errorTitle": "Your request was not sent",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address, for example name@domain.com.",
+        "phone": "Enter a valid number, or leave this field empty.",
+        "tooLong": "This field must not exceed {{max}} characters."
+      },
+      "sendErrors": {
+        "network": "Check your internet connection, then try again. Your text has been kept.",
+        "timeout": "The sending service is not responding: delivery is not confirmed. Try again in a moment.",
+        "rate-limited": "Too many requests were sent from your connection. Try again later.",
+        "server": "The sending service ran into an error. Try again later; your text has been kept.",
+        "not-configured": "Online sending is not enabled at the moment. You can reach me on LinkedIn.",
+        "too-fast": "The request was sent too quickly after opening the page. Review it, then send it again.",
+        "invalid": "Some information was rejected. Reload the page, then try again."
+      }
+    }
   }
 }

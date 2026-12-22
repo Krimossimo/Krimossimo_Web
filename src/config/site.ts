@@ -21,6 +21,13 @@ export const linkedinUrl = 'https://www.linkedin.com/in/karimsa%C3%AFd/'
  */
 export const cvFile: string | null = null
 
+/**
+ * Vidéo de démonstration de la page Automatisation : déposer le fichier dans public/videos/
+ * puis l'indiquer ici (ex. { src: 'videos/automatisation.mp4', poster: 'images/automatisation.webp' }).
+ * null = l'emplacement reste masqué.
+ */
+export const automationVideo: { src: string; poster?: string } | null = null
+
 /** Profils officiels de la marque (liste fournie par Krimossimo). */
 export const socials: ReadonlyArray<{ id: string; icon: SocialIcon; label: string; url: string }> = [
   { id: 'youtube', icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Krimossimo' },

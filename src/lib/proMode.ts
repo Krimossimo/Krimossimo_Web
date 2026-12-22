@@ -21,6 +21,12 @@ export const isProMode = path === proBase || path.startsWith(`${proBase}/`)
 /** Préfixe des routes : celui du site, plus /pro en mode recruteur. */
 export const routerBase = isProMode ? proBase : siteBase
 
+/**
+ * Adresse complète de la page Automatisation, la même depuis tout le site : le lien quitte /pro,
+ * pour que l'adresse partagée soit toujours <site>/automatisation.
+ */
+export const automationHref = `${siteBase}/automatisation`
+
 /** Pages de la navigation (sans Vidéos en mode pro). */
 export const visibleNavItems = isProMode ? navItems.filter((item) => item.key !== 'activities') : navItems
 

@@ -23,6 +23,7 @@ export const ActivitiesPage = page(() => import('../pages/ActivitiesPage'))
 export const ContactPage = page(() => import('../pages/ContactPage'))
 export const CartPage = page(() => import('../pages/CartPage'))
 export const CheckoutPage = page(() => import('../pages/CheckoutPage'))
+export const AutomationPage = page(() => import('../pages/AutomationPage'))
 export const NotFoundPage = page(() => import('../pages/NotFoundPage'))
 
 /** Page correspondant à un chemin interne (sans le préfixe du site). */
@@ -41,6 +42,8 @@ function pageFor(path: string): PreloadablePage | null {
       return ActivitiesPage
     case 'contact':
       return ContactPage
+    case 'automatisation':
+      return AutomationPage
     case 'cart':
       return CartPage
     case 'checkout':
@@ -58,7 +61,7 @@ export function preloadRoute(path: string): Promise<void> {
 
 /** Précharge les pages principales pendant les temps morts, une à une. */
 export function preloadWhenIdle() {
-  const queue = [ProjectsPage, ShopPage, ActivitiesPage, AboutPage, ContactPage, ProjectDetailPage, CartPage]
+  const queue = [ProjectsPage, ShopPage, ActivitiesPage, AboutPage, ContactPage, ProjectDetailPage, CartPage, AutomationPage]
   const idle = (cb: () => void) => {
     if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 4000 })
     else setTimeout(cb, 1200)
