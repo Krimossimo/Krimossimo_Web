@@ -2413,6 +2413,21 @@ html:not(.dark) .cartridge-grip {
 .rise-line:nth-child(2) > span {
   animation-delay: 90ms;
 }
+/* Titre de l'accueil : l'interlettrage serré rend la ligne plus étroite que sa dernière lettre, et
+   l'ombre du texte dépasse de la ligne. Un masque « overflow: hidden » rognait les deux. Ici, le masque
+   laisse de la marge sur les côtés, puis s'ouvre en haut et en bas pendant que le titre monte. */
+.hero-title .rise-line {
+  overflow: visible;
+  animation: k-hero-unmask 900ms var(--ease-snap) both;
+}
+@keyframes k-hero-unmask {
+  from {
+    clip-path: inset(0 -1em);
+  }
+  to {
+    clip-path: inset(-1em);
+  }
+}
 
 /* Suite de la séquence d'entrée de l'accueil. */
 .k-fade-late {
