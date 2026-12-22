@@ -105,6 +105,7 @@ export function SpaceBuddy() {
   const grab = useRef<{ id: number; ox: number; oy: number; sx: number; sy: number; moved: boolean } | null>(null)
   const pointer = useRef<Pos | null>(null)
   const suppressClick = useRef(false)
+  const wakeRef = useRef<() => void>(() => {})
 
   useEffect(() => {
     customRef.current = custom
@@ -193,15 +194,20 @@ export function SpaceBuddy() {
 
   // Boucle d'animation : position (descente avec la page, ou là où on l'a posé, ou sous le doigt),
   // inclinaison, flamme, côté de la bulle.
+  // Performance : la boucle s'endort dès que Kosmo est immobile et se réveille au moindre
+  // défilement, redimensionnement ou geste (aucun calcul quand rien ne bouge).
   useEffect(() => {
     if (hidden) return
     let raf = 0
+    let running = false
+    let still = 0
     let x = -1
     let y = -1
     let lastScroll = window.scrollY
     let vel = 0
     let vx = 0
     let eyesY = 0
+    const coarse = !window.matchMedia('(pointer: fine)').matches
     const tick = () => {
       const el = rootRef.current
       const body = bodyRef.current
@@ -259,16 +265,42 @@ export function SpaceBuddy() {
         body.style.setProperty('--buddy-tilt', `${tilt.toFixed(1)}deg`)
         flameRef.current?.style.setProperty('--flame', (1 + Math.min(Math.abs(vel) / 18, 1.3)).toFixed(2))
         // Au doigt (pas de souris), les yeux regardent dans le sens du défilement.
-        if (!window.matchMedia('(pointer: fine)').matches && eyesRef.current && !held) {
+        if (coarse && eyesRef.current && !held) {
           eyesY += (Math.max(-3, Math.min(3, vel * 0.3)) - eyesY) * 0.2
           eyesRef.current.style.transform = `translate(0px, ${eyesY.toFixed(2)}px)`
         }
+        // Immobile (arrivé, pas de défilement, pas tenu) pendant une demi-seconde : on s'endort.
+        const settled = !held && Math.abs(tx - x) < 0.3 && Math.abs(ty - y) < 0.3 && Math.abs(vel) < 0.05 && Math.abs(vx) < 0.05 && Math.abs(eyesY) < 0.05
+        still = settled ? still + 1 : 0
+      }
+      if (still > 30) {
+        running = false
+        return
       }
       raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const wake = () => {
+      still = 0
+      if (running) return
+      running = true
+      raf = requestAnimationFrame(tick)
+    }
+    wakeRef.current = wake
+    wake()
+    const events = ['scroll', 'resize', 'pointermove', 'pointerdown', 'pointerup', 'click', 'keydown'] as const
+    for (const name of events) window.addEventListener(name, wake, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      running = false
+      wakeRef.current = () => {}
+      for (const name of events) window.removeEventListener(name, wake)
+    }
   }, [hidden])
+
+  // Changement d'état (posé, grand déplacement, décollage, porté) : la boucle repart.
+  useEffect(() => {
+    wakeRef.current()
+  }, [custom, motion, launching, carried])
 
   // Les yeux suivent la souris.
   useEffect(() => {
@@ -413,7 +445,7 @@ export function SpaceBuddy() {
       <button
         type="button"
         onClick={callBack}
-        className="buddy-tab fixed bottom-4 left-0 z-30 inline-flex h-11 items-center gap-2 rounded-r-full border border-l-0 border-line bg-raised/90 pl-2 pr-3.5 font-nav text-[0.85rem] font-medium text-ink shadow-lift backdrop-blur-md transition-colors hover:border-blue"
+        className="buddy-tab fixed bottom-4 left-0 z-30 inline-flex h-11 items-center gap-2 rounded-r-full border border-l-0 border-line bg-raised pl-2 pr-3.5 font-nav text-[0.85rem] font-medium text-ink shadow-lift transition-colors hover:border-blue"
       >
         <BuddyFace />
         {t('buddy.show')}

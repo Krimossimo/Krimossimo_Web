@@ -18,7 +18,7 @@ export function VideoCard({ video, headingLevel = 'h2' }: { video: Video; headin
     <article className="group flex h-full flex-col">
       {/* L'écran : la miniature dans un cadre sombre, avec un reflet et des lignes de balayage au survol. */}
       <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="screen block">
-        <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[0.6rem]" />
+        <CoverImage src={thumbnail} alt="" seed={video.youtubeId} className="aspect-video rounded-[0.6rem]" sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" />
       </a>
       <div className="flex flex-1 flex-col px-1 pt-4">
         {date && (

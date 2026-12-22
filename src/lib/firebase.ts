@@ -9,6 +9,7 @@
 import type { FirebaseApp, FirebaseOptions } from 'firebase/app'
 import type { Auth } from 'firebase/auth'
 import type { Firestore } from 'firebase/firestore'
+import type { Firestore as LiteFirestore } from 'firebase/firestore/lite'
 import type { FirebaseStorage } from 'firebase/storage'
 
 const env: Partial<ImportMetaEnv> = import.meta.env ?? {}
@@ -34,6 +35,7 @@ const EMULATOR_HOST = '127.0.0.1'
 let appPromise: Promise<FirebaseApp> | undefined
 let authPromise: Promise<Auth> | undefined
 let dbPromise: Promise<Firestore> | undefined
+let liteDbPromise: Promise<LiteFirestore> | undefined
 let storagePromise: Promise<FirebaseStorage> | undefined
 
 export function getFirebaseApp(): Promise<FirebaseApp> {
@@ -68,6 +70,22 @@ export function getDb(): Promise<Firestore> {
     return db
   })
   return dbPromise
+}
+
+/**
+ * Firestore « lite » (requêtes REST simples, sans connexion temps réel) : environ trois fois
+ * plus léger que le SDK complet. Utilisé pour les lectures publiques et les demandes de
+ * commande ; l'administration garde le SDK complet (getDb).
+ */
+export function getLiteDb(): Promise<LiteFirestore> {
+  liteDbPromise ??= Promise.all([getFirebaseApp(), import('firebase/firestore/lite')]).then(
+    ([app, { getFirestore, connectFirestoreEmulator }]) => {
+      const db = getFirestore(app)
+      if (usesEmulators) connectFirestoreEmulator(db, EMULATOR_HOST, 8080)
+      return db
+    },
+  )
+  return liteDbPromise
 }
 
 export function getFileStorage(): Promise<FirebaseStorage> {

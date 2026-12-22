@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Offer } from '../../types/content'
 import { PixelMark } from '../ui/PixelMark'
-import { assetUrl } from '../../hooks/useLocale'
+import { responsiveImage } from '../../lib/responsiveImage'
 
 /** Teinte du disque, dérivée de l'identifiant (stable d'une visite à l'autre), dans les bleus. */
 function hueOf(id: string) {
@@ -30,7 +30,7 @@ export function CdJacket({ offer }: { offer: Offer }) {
         <span className="cd-cover">
           {/* Image du logiciel (choisie dans l'admin) ; sinon, le motif en pixels. */}
           {offer.cover ? (
-            <img src={assetUrl(offer.cover.src)} alt="" loading="lazy" decoding="async" className="cd-cover-img" />
+            <img {...responsiveImage(offer.cover.src)} sizes="14rem" alt="" loading="lazy" decoding="async" className="cd-cover-img" />
           ) : (
             <PixelMark seed={`offer-${offer.id}`} className="cd-cover-art" />
           )}

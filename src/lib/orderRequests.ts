@@ -14,7 +14,7 @@
  */
 import type { CartSummary } from '../cart/cart'
 import type { Currency } from '../types/content'
-import { getDb, isFirebaseConfigured } from './firebase'
+import { getLiteDb, isFirebaseConfigured } from './firebase'
 import { buildOrderRequest, type CheckoutValues } from './checkout'
 import { postWeb3Forms, web3formsAccessKey } from './web3forms'
 import fr from '../i18n/locales/fr.json'
@@ -128,7 +128,7 @@ type Deps = {
 
 /** Enregistrement Firestore réel : création seule, horodatage serveur. */
 async function saveToFirestore(reference: string, doc: OrderRequestDoc): Promise<void> {
-  const [db, { doc: docRef, setDoc, serverTimestamp }] = await Promise.all([getDb(), import('firebase/firestore')])
+  const [db, { doc: docRef, setDoc, serverTimestamp }] = await Promise.all([getLiteDb(), import('firebase/firestore/lite')])
   await setDoc(docRef(db, ORDER_REQUESTS, reference), { ...doc, createdAt: serverTimestamp() })
 }
 

@@ -33,5 +33,15 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Bibliothèques stables dans des fichiers à part : le navigateur les garde en cache
+        // d'une mise à jour du site à l'autre (seul le code du site est retéléchargé).
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router'],
+          i18n: ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
+        },
+      },
+    },
   },
 })

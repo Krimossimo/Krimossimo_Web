@@ -296,7 +296,7 @@
 
 /* Transition entre les pages : fondu discret, le fond galaxie reste toujours visible. */
 .page-enter {
-  animation: k-page 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: k-page 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes k-page {
   from {
@@ -308,21 +308,13 @@
     transform: none;
   }
 }
-/* Sortie : posée par PageTransition.tsx sur <html> le temps de 220 ms avant de changer de page. */
+/* Sortie : posée par PageTransition.tsx sur <html> le temps de 140 ms avant de changer de page. */
 html[data-page='leaving'] .page-enter {
   opacity: 0;
   transform: translate3d(0, -6px, 0);
   transition:
-    opacity 220ms ease-in,
-    transform 220ms ease-in;
-}
-/* Le fond s'éclaircit à peine pendant le changement de page. */
-.k-ambient {
-  transition: filter 500ms ease;
-}
-html[data-page='leaving'] .k-ambient {
-  filter: brightness(1.2) saturate(1.1);
-  transition-duration: 220ms;
+    opacity 140ms ease-in,
+    transform 140ms ease-in;
 }
 
 /* Pixels du pixel-mark qui s'assemblent un par un. */
@@ -504,15 +496,16 @@ html[data-page='leaving'] .k-ambient {
     height: 48rem;
     border-radius: 9999px;
     pointer-events: none;
-    background: radial-gradient(closest-side, var(--k-glow), var(--k-glow-soft) 55%, transparent);
-    filter: blur(40px);
+    /* Dégradé très progressif : aussi doux qu'un flou, sans le coût d'un filtre. */
+    background: radial-gradient(closest-side, var(--k-glow), var(--k-glow-soft) 50%, transparent 100%);
     opacity: 0;
     transform: translate(calc(var(--gx, -100rem) - 50%), calc(var(--gy, -100rem) - 50%));
     transition: opacity 800ms ease;
-    will-change: transform;
   }
+  /* Calque promu seulement pour la section survolée (pas un grand calque par section). */
   [data-glow][data-glow-on]::before {
     opacity: 1;
+    will-change: transform;
   }
 }
 
@@ -763,9 +756,9 @@ html[data-hero='on'] .k-ambient-inner > span {
   box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.45);
 }
 .nav-shell.is-floating .nav-shell-bg {
-  background: color-mix(in srgb, var(--k-bg) 68%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
+  background: color-mix(in srgb, var(--k-bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .nav-shell.is-floating .nav-link {
   padding-inline: 0.6rem;
@@ -941,8 +934,7 @@ html[data-hero='on'] .k-ambient-inner > span {
   padding: 0.7rem 0.85rem 0.55rem;
   border: 1px solid var(--k-line);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--k-raised) 92%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--k-raised);
   box-shadow: var(--k-shadow);
   opacity: 0;
   transform: scale(0.94);
@@ -1182,7 +1174,7 @@ html[data-hero='on'] .k-ambient-inner > span {
 }
 /* Départ vers une autre page : il s'accroupit, puis décolle vers la galaxie (en haut à droite). */
 html[data-kosmo='depart'] .buddy .buddy-float {
-  animation: k-buddy-depart 460ms cubic-bezier(0.55, 0, 0.75, 0.2) both;
+  animation: k-buddy-depart 300ms cubic-bezier(0.55, 0, 0.75, 0.2) both;
 }
 html[data-kosmo='depart'] .buddy .buddy-flame {
   transform: scaleY(2.4);
@@ -2100,9 +2092,7 @@ html:not(.dark) .cartridge-grip {
   overflow: visible;
   border: 1px solid var(--k-line);
   border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--k-raised) 60%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--k-raised) 88%, transparent);
   box-shadow: var(--k-shadow);
 }
 .member-card-band {

@@ -42,7 +42,7 @@ type ToastProps = {
 
 function Toast({ id, label, title, text, dismissLabel, onDismiss }: ToastProps) {
   return (
-    <div className="toast-in pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-line bg-raised/85 p-3 pr-2 shadow-lift backdrop-blur-xl">
+    <div className="toast-in pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-line bg-raised p-3 pr-2 shadow-lift">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface">
         <PixelMark seed={`achievement-${id}`} className="size-6 text-blue" />
       </div>

@@ -93,7 +93,7 @@ export function BackToTop() {
         onClick={onClick}
         tabIndex={show ? 0 : -1}
         aria-hidden={!show}
-        className="back-top-btn group pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-line bg-raised/85 py-1.5 pl-1.5 pr-4 font-nav text-[0.95rem] font-medium text-ink shadow-lift backdrop-blur-md transition-colors hover:border-blue"
+        className="back-top-btn group pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-line bg-raised py-1.5 pl-1.5 pr-4 font-nav text-[0.95rem] font-medium text-ink shadow-lift transition-colors hover:border-blue"
       >
         <span key={launch} className={`relative inline-flex size-9 items-center justify-center rounded-full bg-blue-fill text-on-blue ${launch ? 'back-top-launch' : ''}`}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="back-top-arrow">

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ButtonLink } from '../ui/ButtonLink'
-import { PixelField } from './PixelField'
 import { ScrollCue } from './ScrollCue'
 import { RolesMarquee } from './RolesMarquee'
 import { isProMode } from '../../lib/proMode'
@@ -30,15 +29,13 @@ export function Hero() {
   return (
     // Le premier écran contient le titre ET le bandeau défilant, visible dès l'arrivée.
     <div ref={areaRef} data-say="home.hero" className="story-hero relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-clip">
-      <PixelField areaRef={areaRef} />
-
       <section
         aria-labelledby="hero-title"
         className="mx-auto flex w-full max-w-[76rem] flex-1 flex-col items-center justify-center px-4 py-[min(3rem,4svh)] text-center sm:px-6"
       >
         {/* Au défilement, chaque couche du héros part à sa vitesse (voir .story-hero dans index.css). */}
         <div className="flex flex-col items-center">
-          <p className="k-fade-late mb-[min(1.75rem,3svh)] inline-flex items-center gap-2.5 rounded-full border border-line bg-bg/40 py-1.5 pl-3 pr-4 text-[0.85rem] font-medium text-ink-soft backdrop-blur-md">
+          <p className="k-fade-late mb-[min(1.75rem,3svh)] inline-flex items-center gap-2.5 rounded-full border border-line bg-bg/70 py-1.5 pl-3 pr-4 text-[0.85rem] font-medium text-ink-soft">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-blue shadow-[0_0_10px_var(--k-blue)]" />
             {t('hero.eyebrow')}
           </p>

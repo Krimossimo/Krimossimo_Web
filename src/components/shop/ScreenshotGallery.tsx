@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { assetUrl } from '../../hooks/useLocale'
+import { responsiveImage } from '../../lib/responsiveImage'
 import { ArrowLeftIcon, CloseIcon } from '../ui/Icons'
 
 /**
@@ -36,7 +36,7 @@ export function ScreenshotGallery({ shots, title }: { shots: readonly string[]; 
               aria-label={t('shop.gallery.open', { n: i + 1, total })}
               className="shot-thumb group block w-36 overflow-hidden rounded-[var(--r-sm)] border border-line bg-surface sm:w-44"
             >
-              <img src={assetUrl(src)} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition-transform duration-300 ease-snap group-hover:scale-[1.04]" />
+              <img {...responsiveImage(src)} sizes="(min-width: 768px) 20rem, 50vw" alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition-transform duration-300 ease-snap group-hover:scale-[1.04]" />
             </button>
           </li>
         ))}
@@ -58,7 +58,7 @@ export function ScreenshotGallery({ shots, title }: { shots: readonly string[]; 
       >
         {open !== null && (
           <figure className="flex flex-col items-center gap-3">
-            <img src={assetUrl(shots[open])} alt={alt(open)} className="max-h-[78vh] w-auto max-w-full rounded-[var(--r-md)] object-contain" />
+            <img {...responsiveImage(shots[open])} sizes="90vw" alt={alt(open)} className="max-h-[78vh] w-auto max-w-full rounded-[var(--r-md)] object-contain" />
             <figcaption className="flex items-center gap-3 font-nav text-[0.95rem] text-white/85">
               {total > 1 && (
                 <button type="button" onClick={() => go(-1)} aria-label={t('shop.gallery.prev')} className="shot-nav">

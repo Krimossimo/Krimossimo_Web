@@ -2,15 +2,18 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import HomePage from './pages/HomePage'
-import AboutPage from './pages/AboutPage'
-import ProjectsPage from './pages/ProjectsPage'
-import ProjectDetailPage from './pages/ProjectDetailPage'
-import ShopPage from './pages/ShopPage'
-import ActivitiesPage from './pages/ActivitiesPage'
-import ContactPage from './pages/ContactPage'
-import CartPage from './pages/CartPage'
-import CheckoutPage from './pages/CheckoutPage'
-import NotFoundPage from './pages/NotFoundPage'
+// Pages secondaires : chargées à la demande et préchargées à l'avance (voir lib/routePreload.ts).
+import {
+  AboutPage,
+  ActivitiesPage,
+  CartPage,
+  CheckoutPage,
+  ContactPage,
+  NotFoundPage,
+  ProjectDetailPage,
+  ProjectsPage,
+  ShopPage,
+} from './lib/routePreload'
 import { isProMode, routerBase } from './lib/proMode'
 
 // Administration : chargée uniquement quand on visite /admin (aucun coût pour les visiteurs).

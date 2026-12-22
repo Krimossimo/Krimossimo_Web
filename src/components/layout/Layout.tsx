@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Header } from './Header'
@@ -10,11 +10,17 @@ import { PageTransition } from './PageTransition'
 import { GameProvider } from '../../game/GameProvider'
 import { AchievementToasts } from '../game/AchievementToasts'
 import { useMotionEffects } from '../../motion/useMotionEffects'
+import { preloadWhenIdle } from '../../lib/routePreload'
 
 export function Layout() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   useMotionEffects()
+
+  // Les autres pages se téléchargent en arrière-plan une fois la première affichée.
+  useEffect(() => {
+    preloadWhenIdle()
+  }, [])
 
   // Remonte en haut de page à chaque navigation.
   useEffect(() => {
@@ -45,9 +51,11 @@ export function Layout() {
         <Header />
         <main id="main" tabIndex={-1} data-glow className="flex-1 outline-none">
           {/* La clé rejoue l'entrée de page à chaque navigation. */}
-          <div key={pathname} className="page-enter">
-            <Outlet />
-          </div>
+          <Suspense fallback={null}>
+            <div key={pathname} className="page-enter">
+              <Outlet />
+            </div>
+          </Suspense>
         </main>
         <Footer />
       </div>

@@ -124,6 +124,8 @@ function ProjectDetail({ project }: { project: Project }) {
             seed={project.id}
             className="book-cover aspect-[16/10]"
             markClassName="size-28 sm:size-40"
+            sizes="(min-width: 1024px) 40rem, 100vw"
+            eager
           />
           <span aria-hidden="true" className="book-pages" />
         </div>

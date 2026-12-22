@@ -26,6 +26,7 @@ export function ProjectRow({ project }: { project: Project }) {
         seed={project.id}
         className="aspect-[4/3] w-24 shrink-0 rounded-xl sm:w-28"
         markClassName="size-10"
+        sizes="7rem"
       />
       <div className="min-w-0 flex-1">
         <h3 className="line-clamp-2 font-sans text-[1.02rem] font-semibold leading-snug text-ink transition-colors group-hover:text-blue">

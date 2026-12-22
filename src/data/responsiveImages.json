@@ -1,0 +1,72 @@
+{
+  "images/projects/battlebot.png": [
+    [
+      "images/projects/battlebot-640.webp",
+      640
+    ],
+    [
+      "images/projects/battlebot-1280.webp",
+      1280
+    ]
+  ],
+  "images/projects/cut.png": [
+    [
+      "images/projects/cut-640.webp",
+      640
+    ],
+    [
+      "images/projects/cut-1280.webp",
+      1280
+    ]
+  ],
+  "images/projects/mllefeuillantine.png": [
+    [
+      "images/projects/mllefeuillantine-640.webp",
+      640
+    ],
+    [
+      "images/projects/mllefeuillantine-1280.webp",
+      1213
+    ]
+  ],
+  "images/projects/patisserieparty.png": [
+    [
+      "images/projects/patisserieparty-640.webp",
+      640
+    ],
+    [
+      "images/projects/patisserieparty-1280.webp",
+      801
+    ]
+  ],
+  "images/projects/vertical.png": [
+    [
+      "images/projects/vertical-640.webp",
+      640
+    ],
+    [
+      "images/projects/vertical-1280.webp",
+      1243
+    ]
+  ],
+  "images/offers/bubble.png": [
+    [
+      "images/offers/bubble-640.webp",
+      640
+    ],
+    [
+      "images/offers/bubble-1280.webp",
+      1200
+    ]
+  ],
+  "images/offers/screens.jpeg": [
+    [
+      "images/offers/screens-640.webp",
+      640
+    ],
+    [
+      "images/offers/screens-1280.webp",
+      1280
+    ]
+  ]
+}
