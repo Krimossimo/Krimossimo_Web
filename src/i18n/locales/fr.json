@@ -45,7 +45,9 @@
     "secondaryCta": "Me contacter"
   },
   "projects": {
-    "title": "Projets à la une",
+    "titleTop": "Projets",
+    "titleBottom": "à la une",
+    "open": "Voir le projet",
     "all": "Tous les projets"
   },
   "footer": {
@@ -961,11 +963,7 @@
     "shopAll": "Voir les logiciels",
     "activitiesAll": "Toutes mes vidéos",
     "aboutMore": "En savoir plus",
-    "discOpen": "{{title}} : voir sur la page Logiciels",
-    "libraryCount_one": "{{count}} projet",
-    "libraryCount_other": "{{count}} projets",
-    "rackCount_one": "{{count}} logiciel",
-    "rackCount_other": "{{count}} logiciels"
+    "discOpen": "{{title}} : voir sur la page Logiciels"
   },
   "buddy": {
     "show": "Rappeler Kosmo",
@@ -974,7 +972,7 @@
     "talk": "Parler à Kosmo (tu peux aussi le déplacer)",
     "say": {
       "home.hero": "Salut, moi c’est Kosmo ! Je t’accompagne pendant toute la visite.",
-      "home.projets": "Voici les projets à la une. Passe la souris dessus, ils bougent !",
+      "home.projets": "Voici les projets à la une. Continue de défiler pour passer de l’un à l’autre !",
       "home.boutique": "Des logiciels gratuits ou premium, c’est juste ici !",
       "home.activites": "Les dernières vidéos et les lives, c’est par là. Ça s’allume !",
       "home.a-propos": "Tu veux savoir qui se cache derrière Krimossimo ?",

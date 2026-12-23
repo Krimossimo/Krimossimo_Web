@@ -3,7 +3,7 @@ import { socials } from '../../config/site'
 import { ContactForm } from '../contact/ContactForm'
 import { SocialIcon } from '../ui/Icons'
 
-/** Fin du parcours de l'accueil : le formulaire de contact, comme sur la page Contact. */
+/** Accueil, scène 5 « l'étoile » : une lumière s'ouvre depuis le haut de l'écran et devient la page de contact. */
 export function ContactSection() {
   const { t } = useTranslation()
   return (
@@ -12,14 +12,14 @@ export function ContactSection() {
       aria-labelledby="home-contact-title"
       data-glow="on-blue"
       data-say="home.contact"
-      className="story-band contact-band isolate overflow-clip border-t border-white/10 py-24 text-on-blue sm:py-32"
+      className="scene scene-contact contact-band isolate overflow-clip py-24 text-on-blue sm:py-32"
     >
-      <div className="mx-auto grid max-w-[76rem] gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:px-8">
-        <div className="letter-slide">
-          <h2 id="home-contact-title" className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-on-blue">
-            {t('footer.ctaTitle')}
-          </h2>
-          <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-on-blue/70">{t('contact.lead')}</p>
+      <h2 id="home-contact-title" className="scene-big mx-auto max-w-[76rem] px-4 text-on-blue! sm:px-6 lg:px-8">
+        {t('footer.ctaTitle')}
+      </h2>
+      <div className="mx-auto mt-12 grid max-w-[76rem] gap-10 px-4 sm:mt-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-14 lg:px-8">
+        <div>
+          <p className="max-w-md text-[1.05rem] leading-relaxed text-on-blue/70">{t('contact.lead')}</p>
           <ul aria-label={t('a11y.socials')} className="mt-8 flex flex-wrap gap-2">
             {socials.map((s) => (
               <li key={s.id}>

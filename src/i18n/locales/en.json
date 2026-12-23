@@ -45,7 +45,9 @@
     "secondaryCta": "Get in touch"
   },
   "projects": {
-    "title": "Featured projects",
+    "titleTop": "Featured",
+    "titleBottom": "projects",
+    "open": "View project",
     "all": "All projects"
   },
   "footer": {
@@ -961,11 +963,7 @@
     "shopAll": "See the software",
     "activitiesAll": "All my videos",
     "aboutMore": "Learn more",
-    "discOpen": "{{title}}: see it on the Software page",
-    "libraryCount_one": "{{count}} project",
-    "libraryCount_other": "{{count}} projects",
-    "rackCount_one": "{{count}} product",
-    "rackCount_other": "{{count}} products"
+    "discOpen": "{{title}}: see it on the Software page"
   },
   "buddy": {
     "show": "Call Kosmo back",
@@ -974,7 +972,7 @@
     "talk": "Talk to Kosmo (you can also move him)",
     "say": {
       "home.hero": "Hi, I’m Kosmo! I’ll keep you company during the whole visit.",
-      "home.projets": "Here are the featured projects. Hover them, they move!",
+      "home.projets": "Here are the featured projects. Keep scrolling to go from one to the next!",
       "home.boutique": "Free or premium software, right here!",
       "home.activites": "The latest videos and streams are this way. Switching on!",
       "home.a-propos": "Want to know who’s behind Krimossimo?",

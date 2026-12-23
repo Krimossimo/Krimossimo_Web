@@ -10,10 +10,12 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { ProProfile } from '../components/pro/ProProfile'
 import { HomeSection } from '../components/home/HomeSection'
 import { isProMode } from '../lib/proMode'
+import './home-scenes.css'
 
 /**
  * Accueil : un parcours en défilement à travers les pages du site
- * (Projets, Logiciels, Activités, À propos), qui se termine par le formulaire de contact.
+ * (Projets, Logiciels, Vidéos, À propos), qui se termine par le formulaire de contact.
+ * Chaque partie est une scène différente ; toute la mise en scène est dans home-scenes.css.
  */
 export default function HomePage() {
   const { t } = useTranslation()

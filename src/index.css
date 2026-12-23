@@ -1287,55 +1287,6 @@ html[data-kosmo='depart'] .buddy-bubble {
   }
 }
 
-/* À propos (accueil) : court descriptif sous chaque rectangle, au survol ou au focus. */
-.role-tip {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 0.55rem);
-  z-index: 5;
-  width: max(100%, 15rem);
-  max-width: calc(100vw - 2rem);
-  padding: 0.65rem 0.85rem;
-  border: 1px solid var(--k-line);
-  border-radius: 0.85rem;
-  background: color-mix(in srgb, var(--k-raised) 94%, transparent);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--k-shadow);
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--k-ink-soft);
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  translate: -50% -6px;
-  transition:
-    opacity 200ms ease,
-    translate 260ms var(--ease-snap);
-}
-.role-tip::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -6px;
-  width: 11px;
-  height: 11px;
-  margin-left: -5.5px;
-  background: var(--k-raised);
-  border-left: 1px solid var(--k-line);
-  border-top: 1px solid var(--k-line);
-  transform: rotate(45deg);
-}
-.role-chip:hover,
-.role-chip:focus-visible {
-  z-index: 6;
-}
-.role-chip:hover .role-tip,
-.role-chip:focus-visible .role-tip,
-.role-chip:focus .role-tip {
-  opacity: 1;
-  translate: -50% 0;
-}
-
 /* Bande « Un projet, une collaboration ou une idée ? » : dégradé du logo (bleu nuit → indigo). */
 .contact-band {
   background:
@@ -1520,58 +1471,7 @@ html[data-kosmo='depart'] .buddy-bubble {
       animation-name: k-sd-card-in, k-sd-card-out;
     }
 
-    /* ---- Une animation différente pour chaque partie de l'accueil ---- */
-    /* Projets (bibliothèque) : chaque tuile pivote depuis sa tranche, comme un livre qu'on sort. */
-    .home-story .shelf-book {
-      transform-origin: 0% 50%;
-      animation:
-        k-book-in linear both,
-        k-sd-out linear forwards;
-      animation-timeline: view(block 5.5rem 0px), view(block 5.5rem 0px);
-      animation-range:
-        entry calc(var(--col, 0) * 5%) cover calc(26% + var(--col, 0) * 5%),
-        exit 0% exit 100%;
-    }
-    /* Logiciels (CD) : les pochettes montent en place, disque rangé dedans. */
-    .home-story .cd-case {
-      animation:
-        k-cd-case linear both,
-        k-sd-out linear forwards;
-      animation-timeline: view(block 5.5rem 0px), view(block 5.5rem 0px);
-      animation-range:
-        entry 0% cover 22%,
-        exit 0% exit 100%;
-    }
-    /* Vidéos : chaque vignette s'ouvre comme un lecteur qui s'agrandit depuis son centre
-       (coins arrondis qui se détendent), pendant que l'image recule doucement (effet « Ken Burns »).
-       Elles se succèdent de gauche à droite, comme une rangée de catalogue de streaming. */
-    .home-story .reel-in {
-      animation:
-        k-reel-in linear both,
-        k-sd-out linear forwards;
-      animation-timeline: view(block 5.5rem 0px), view(block 5.5rem 0px);
-      animation-range:
-        entry calc(var(--i, 0) * 7%) cover calc(30% + var(--i, 0) * 7%),
-        exit 0% exit 100%;
-    }
-    .home-story .reel-in img {
-      animation: k-reel-zoom linear both;
-      animation-timeline: view(block 5.5rem 0px);
-      animation-range: entry 0% cover 45%;
-    }
-    /* Contact : le texte glisse, et le formulaire sort comme une lettre de son enveloppe. */
-    .home-story .letter-slide {
-      animation: k-letter-slide linear both;
-      animation-timeline: view(block 5.5rem 0px);
-      animation-range: entry 0% cover 35%;
-    }
-    .home-story .letter-rise {
-      transform-origin: 50% 100%;
-      animation: k-letter-rise linear both;
-      animation-timeline: view(block 5.5rem 0px);
-      animation-range: entry 0% cover 40%;
-    }
-
+    /* Accueil : chaque partie a sa propre mise en scène, voir pages/home-scenes.css. */
   }
 }
 @keyframes k-amb-scroll {
@@ -1627,65 +1527,6 @@ html[data-kosmo='depart'] .buddy-bubble {
     opacity: 0.15;
   }
 }
-@keyframes k-book-in {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes k-cd-case {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes k-reel-in {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes k-reel-zoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes k-letter-slide {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes k-letter-rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ------------------------------------------------------------------
    Bibliothèque de projets : tuiles carrées posées sur des étagères.
    ------------------------------------------------------------------ */
@@ -1960,48 +1801,6 @@ html:not(.dark) .cartridge-grip {
       inset 0 1px 0 rgb(255 255 255 / 0.12),
       0 30px 50px -30px rgb(0 0 0 / 0.7);
   }
-}
-
-/* Bout d'étagère : pile de tranches de livres, mène à toute la bibliothèque. */
-.tile-more {
-  background: var(--k-raised);
-}
-.tile-spines {
-  position: absolute;
-  inset: 12% 14% auto 14%;
-  height: 52%;
-  border-radius: 4px;
-  background:
-    linear-gradient(to top, var(--k-raised), transparent 40%),
-    repeating-linear-gradient(90deg, var(--k-line-strong) 0 1px, transparent 1px 11%);
-  opacity: 1;
-  transition: transform 320ms var(--ease-snap);
-}
-.tile-more:hover .tile-spines {
-  transform: translateY(-4px) skewX(-3deg);
-}
-
-/* Bout du présentoir à CD : boîtier vide. */
-.cd-case-empty {
-  display: grid;
-  place-items: center;
-  background: transparent;
-  border: 1.5px dashed var(--k-line-strong);
-  box-shadow: none;
-}
-.cd:hover .cd-case-empty {
-  border-color: var(--k-blue);
-}
-.cd-empty-plus {
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: var(--k-muted);
-  transition: color 200ms ease, transform 300ms var(--ease-snap);
-}
-.cd:hover .cd-empty-plus {
-  color: var(--k-blue);
-  transform: rotate(90deg);
 }
 
 /* Vidéos sans contenu : un écran en veille (lignes de balayage et léger reflet). */

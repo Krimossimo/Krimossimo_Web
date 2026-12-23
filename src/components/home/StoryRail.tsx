@@ -91,7 +91,7 @@ export function StoryRail() {
                 />
                 <span
                   className={`whitespace-nowrap transition-[opacity,transform,color] duration-300 ${
-                    on ? 'text-ink' : 'text-muted opacity-0 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
+                    on ? 'rounded-full bg-bg/85 px-2.5 py-0.5 text-ink' : 'text-muted opacity-0 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
                   }`}
                 >
                   {t(c.label)}

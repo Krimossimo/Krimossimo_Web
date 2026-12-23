@@ -1,0 +1,766 @@
+/* ==================================================================
+   Accueil : une scène différente par partie.
+   1. Projets      « le rideau »        le titre géant s'ouvre sur les projets
+   2. Logiciels    « la planète »       un CD géant se lève et tourne
+   3. Vidéos       « la pellicule »     un film traverse l'écran
+   4. À propos     « la constellation » les étoiles dessinent le K
+   5. Contact      « l'étoile »         une lumière s'ouvre et devient la page
+
+   Principe : la première moitié du fichier décrit la version simple (mobile, « réduire les
+   animations », navigateurs sans animations liées au défilement). La seconde ajoute le mouvement.
+   Tout est lié à la position de défilement : on remonte, ça revient en arrière.
+   ================================================================== */
+
+.scene {
+  position: relative;
+  overflow: clip;
+}
+/* Mots géants : chaque scène les utilise à sa façon. */
+.scene-giant {
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+.scene-big {
+  font-size: clamp(2.7rem, 8vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+/* ---------------------------------------------------------------- 1. Projets */
+.projects-stage {
+  max-width: 92rem;
+  margin-inline: auto;
+  padding: 6rem 1rem 4rem;
+}
+.projects-title {
+  margin-bottom: 3rem;
+  font-size: min(21vw, 15rem);
+}
+.projects-title > span {
+  display: block;
+}
+.projects-list {
+  display: grid;
+  gap: 4.5rem;
+}
+.project-window {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  aspect-ratio: 4 / 3;
+}
+.project-window-img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-md);
+}
+.project-window-img img {
+  object-position: 50% 0;
+}
+.project-caption {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.project-name {
+  margin-top: 0.35rem;
+  font-size: clamp(2.6rem, 6.6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.project-summary {
+  margin-bottom: 1.1rem;
+  max-width: 26rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.projects-all {
+  margin-top: 4rem;
+}
+
+/* -------------------------------------------------------------- 2. Logiciels */
+.scene-software {
+  --word: min(20.5vw, 22rem);
+  --sky: 7rem;
+  --planet: max(135vw, 58rem);
+  padding-bottom: 6rem;
+}
+.software-title {
+  padding-top: var(--sky);
+  text-align: center;
+  font-size: var(--word);
+}
+/* Cadre plus grand que la planète : le fondu du bas ne coupe pas le halo du haut. */
+.planet {
+  --halo: 14rem;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--sky) + var(--word) * 0.97 - var(--halo));
+  width: calc(var(--planet) + var(--halo) * 2);
+  height: calc(var(--planet) * 0.65 + var(--halo));
+  margin-left: calc(var(--planet) / -2 - var(--halo));
+  padding: var(--halo) var(--halo) 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+.planet-ball {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0, #1b2f7a, #0a1030 26%, var(--k-bg) 58%);
+  box-shadow:
+    0 -1px 0 0 rgb(160 190 255 / 0.7),
+    0 -14px 60px -8px rgb(70 115 255 / 0.55),
+    0 -50px 140px -40px rgb(52 97 232 / 0.45);
+}
+/* La surface : les sillons et les reflets irisés d'un CD. */
+.planet-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, rgb(170 195 255 / 0.07) 0 1px, transparent 1px 11px),
+    conic-gradient(
+      rgb(126 162 255 / 0) 0 4%,
+      rgb(126 162 255 / 0.3) 9%,
+      rgb(130 235 255 / 0.18) 12%,
+      rgb(126 162 255 / 0) 18% 30%,
+      rgb(126 162 255 / 0.24) 36%,
+      rgb(126 162 255 / 0) 43% 55%,
+      rgb(130 235 255 / 0.2) 61%,
+      rgb(126 162 255 / 0.26) 64%,
+      rgb(126 162 255 / 0) 71% 82%,
+      rgb(126 162 255 / 0.22) 89%,
+      rgb(126 162 255 / 0) 96%
+    );
+}
+html:not(.dark) .planet-ball {
+  background: radial-gradient(circle at 50% 0, #c9d8ff, #e6edff 26%, var(--k-bg) 58%);
+  box-shadow:
+    0 -1px 0 0 rgb(36 82 214 / 0.45),
+    0 -14px 60px -8px rgb(36 82 214 / 0.28),
+    0 -50px 140px -40px rgb(36 82 214 / 0.22);
+}
+.software-ground {
+  position: relative;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(3.5rem, 9vw, 9rem) 1rem 0;
+}
+.software-orbit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3.5rem clamp(2.5rem, 9vw, 9rem);
+}
+.software-orbit > li {
+  width: clamp(11.5rem, 21vw, 18rem);
+}
+.software-orbit .cd-stage {
+  width: 100%;
+}
+
+/* ----------------------------------------------------------------- 3. Vidéos */
+.scene-videos {
+  --frame: min(80vw, 34rem);
+  padding-block: 6rem 5rem;
+}
+.videos-title {
+  padding-left: 1rem;
+  font-size: min(27vw, 21rem);
+}
+.film {
+  position: relative;
+  margin-top: -0.6rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: #0b0e18;
+  color: var(--k-ink-soft);
+}
+.film::-webkit-scrollbar {
+  display: none;
+}
+.film-strip {
+  position: relative;
+  display: flex;
+  width: max-content;
+  padding: 2.9rem 1rem;
+  gap: 1rem;
+}
+/* Les perforations, en haut et en bas : elles avancent avec le film. */
+.film-strip::before,
+.film-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.05rem;
+  background: repeating-linear-gradient(90deg, transparent 0 0.8rem, rgb(214 224 255 / 0.2) 0.8rem 2.2rem, transparent 2.2rem 3rem);
+}
+.film-strip::before {
+  top: 0.95rem;
+}
+.film-strip::after {
+  bottom: 0.95rem;
+}
+.film-frame {
+  width: var(--frame);
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+.film-link {
+  display: block;
+  border-radius: 0.4rem;
+}
+.film-picture {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 0.4rem;
+}
+.film-blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: radial-gradient(90% 120% at 50% 0%, #1d3180, #0d1431 70%);
+}
+.film-text {
+  display: flex;
+  min-height: 4.6rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.25rem 0;
+}
+.videos-more {
+  margin-top: 2.5rem;
+  padding-inline: 1rem;
+}
+
+/* --------------------------------------------------------------- 4. À propos */
+.about-grid {
+  display: grid;
+  gap: 3.5rem;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding: 6rem 1rem;
+}
+.constellation-sky {
+  position: relative;
+  width: min(100%, 24rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.constellation-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.constellation-sky path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--k-blue) 65%, transparent);
+  stroke-width: 0.28;
+}
+.star,
+.dust,
+.constellation-heart {
+  position: absolute;
+  translate: -50% -50%;
+}
+.star {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 30%, var(--k-blue) 45%);
+  box-shadow:
+    0 0 0 0.35rem color-mix(in srgb, var(--k-blue) 18%, transparent),
+    0 0 1.8rem 0.3rem color-mix(in srgb, var(--k-blue) 55%, transparent);
+}
+.dust {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--k-muted);
+  opacity: 0.7;
+}
+.constellation-heart {
+  width: clamp(3.5rem, 6vw, 5.5rem);
+  height: auto;
+  border-radius: 24%;
+  box-shadow: 0 0 4rem 0.5rem color-mix(in srgb, var(--k-blue) 45%, transparent);
+}
+.constellation-list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 640px) {
+  .projects-stage,
+  .about-grid,
+  .software-ground {
+    padding-inline: 1.5rem;
+  }
+  .videos-title,
+  .videos-more {
+    padding-inline: 1.5rem;
+  }
+  .constellation-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .projects-stage,
+  .about-grid,
+  .software-ground {
+    padding-inline: 2rem;
+  }
+  .videos-title,
+  .videos-more {
+    padding-inline: 2rem;
+  }
+  .project-window {
+    aspect-ratio: 16 / 9;
+  }
+  .project-caption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: end;
+  }
+  .about-grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 7rem;
+  }
+}
+@media (min-width: 1280px) {
+  /* Les domaines viennent se poser à côté de leur étoile. */
+  .constellation {
+    position: relative;
+    aspect-ratio: 1 / 0.95;
+  }
+  .constellation-sky {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+  }
+  .constellation-list {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+  }
+  .constellation-list > li {
+    position: absolute;
+    left: calc(var(--x) + 1.6rem);
+    top: calc(var(--y) - 0.85rem);
+    width: min(14rem, calc(100% - var(--x) - 1.6rem));
+  }
+  .constellation-list > li[data-place='above'] {
+    top: auto;
+    bottom: calc(100% - var(--y) - 0.85rem);
+  }
+}
+
+/* ==================================================================
+   Le mouvement
+   ================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---- Logiciels : le mot se lève derrière la planète, qui tourne ; les disques sortent. ---- */
+    .scene-software {
+      view-timeline: --planet block;
+    }
+    .software-title {
+      animation: scene-sunrise linear both;
+      animation-timeline: --planet;
+      animation-range: entry 10% entry 85%;
+    }
+    .planet-disc {
+      animation: scene-spin linear both;
+      animation-timeline: --planet;
+      animation-range: cover;
+    }
+    .software-orbit .cd-stage {
+      view-timeline: --cd block;
+    }
+    .software-orbit .cd-case {
+      animation: scene-case linear both;
+      animation-timeline: --cd;
+      animation-range: cover 22% cover 52%;
+    }
+    .software-orbit .cd-disc {
+      animation: scene-disc linear both;
+      animation-timeline: --cd;
+      animation-range: cover 22% cover 58%;
+    }
+
+    /* ---- À propos : les traits se dessinent, les étoiles s'allument une à une. ---- */
+    .constellation {
+      view-timeline: --stars block;
+    }
+    .constellation-sky path {
+      stroke-dasharray: 1;
+      animation: scene-draw linear both;
+      animation-timeline: --stars;
+      animation-range: entry calc(25% + var(--i) * 14%) entry calc(75% + var(--i) * 14%);
+    }
+    .star {
+      animation: scene-star linear both;
+      animation-timeline: --stars;
+      animation-range: entry calc(30% + var(--i) * 9%) entry calc(48% + var(--i) * 9%);
+    }
+    .constellation-heart {
+      animation: scene-star linear both;
+      animation-timeline: --stars;
+      animation-range: entry 15% entry 40%;
+    }
+
+    /* ---- Contact : la lumière s'ouvre depuis une étoile, en haut au centre. ---- */
+    .scene-contact {
+      animation: scene-flare linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* ---- Mobile et petits écrans : les projets se dévoilent un par un, sans épinglage. ---- */
+    @media (max-width: 1279px) {
+      .constellation-list > li {
+        animation: scene-fade linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 100%;
+      }
+    }
+    @media (max-width: 1023px), (max-height: 599px) {
+      .project-window {
+        animation: scene-window-small linear both;
+        animation-timeline: view(block);
+        animation-range: entry 10% cover 40%;
+      }
+      .projects-title-top {
+        animation: scene-from-left linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 35%;
+      }
+      .projects-title-bottom {
+        animation: scene-from-right linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 35%;
+      }
+    }
+    @media (min-width: 1280px) {
+      .constellation-list > li {
+        animation: scene-fade linear both;
+        animation-timeline: --stars;
+        animation-range: entry calc(38% + var(--i) * 9%) entry calc(55% + var(--i) * 9%);
+      }
+    }
+
+    @media (min-width: 1024px) and (min-height: 600px) {
+      /* ---- Projets : une seule scène épinglée. Le temps est compté en « actes » (--acts) :
+              l'acte 0 ouvre le rideau, puis un acte par projet. ---- */
+      .scene-projects.is-ready {
+        --acts: calc(var(--n) + 0.7);
+        height: calc(100svh + var(--acts) * 80svh);
+        scroll-margin-top: -5.5rem;
+        view-timeline: --projects block;
+      }
+      .is-ready .projects-stage {
+        position: sticky;
+        top: 0;
+        display: grid;
+        height: 100svh;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+        gap: 1.4rem 2rem;
+        padding-block: 5rem 1.75rem;
+      }
+      .is-ready .projects-list,
+      .is-ready .project-act {
+        display: contents;
+      }
+      .is-ready .projects-title {
+        z-index: 2;
+        display: grid;
+        grid-area: 1 / 1 / 2 / 3;
+        grid-template-rows: 1fr 1fr;
+        justify-items: center;
+        margin: 0;
+        font-size: min(21.5vw, 34svh);
+        pointer-events: none;
+      }
+      .is-ready .projects-title-top {
+        align-self: end;
+        animation: scene-curtain-up linear both;
+      }
+      .is-ready .projects-title-bottom {
+        align-self: start;
+        animation: scene-curtain-down linear both;
+      }
+      .is-ready .projects-title > span {
+        animation-timeline: --projects;
+        animation-range: contain 0% contain calc(85% / var(--acts));
+      }
+      .is-ready .project-window {
+        grid-area: 1 / 1 / 2 / 3;
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 0;
+        animation: scene-window linear both;
+        animation-timeline: --projects;
+        animation-range: contain calc((var(--i) + 0.55) / var(--acts) * 100%) contain calc((var(--i) + 1) / var(--acts) * 100%);
+      }
+      .is-ready .project-window-img {
+        animation: scene-window-img linear both;
+        animation-timeline: --projects;
+        animation-range: contain calc((var(--i) + 0.55) / var(--acts) * 100%) contain calc((var(--i) + 1) / var(--acts) * 100%);
+      }
+      .is-ready .project-act[data-first] .project-window {
+        animation-name: scene-curtain;
+        animation-range: contain 0% contain calc(85% / var(--acts));
+      }
+      .is-ready .project-act[data-first] .project-window-img {
+        animation: none;
+      }
+      .is-ready .project-act[data-first] {
+        --late: 0.12;
+      }
+      .is-ready .project-caption {
+        grid-area: 2 / 1;
+        margin: 0;
+        animation:
+          scene-name-in linear both,
+          scene-name-out linear forwards;
+        animation-timeline: --projects, --projects;
+        animation-range:
+          contain calc((var(--i) + 0.72 + var(--late, 0)) / var(--acts) * 100%) contain calc((var(--i) + 0.98 + var(--late, 0)) / var(--acts) * 100%),
+          contain calc((var(--i) + 1.52) / var(--acts) * 100%) contain calc((var(--i) + 1.72) / var(--acts) * 100%);
+      }
+      .is-ready .project-act[data-last] .project-caption {
+        animation-name: scene-name-in, none;
+      }
+      .is-ready .project-summary {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .is-ready .projects-all {
+        grid-area: 2 / 2;
+        align-self: end;
+        margin: 0;
+      }
+
+      /* ---- Vidéos : le film avance vers la gauche, le titre part vers la droite. ---- */
+      .scene-videos {
+        --frame: min(44vw, calc((53svh - 10.4rem) * 1.7778));
+        height: calc(100svh + var(--frames) * 42svh);
+        padding: 0;
+        scroll-margin-top: -5.5rem;
+        view-timeline: --film block;
+      }
+      .videos-stage {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100svh;
+        flex-direction: column;
+        justify-content: center;
+        overflow: clip;
+        padding-top: 4.5rem;
+      }
+      .videos-title {
+        width: max-content;
+        padding: 0;
+        font-size: min(25vw, 28svh);
+        animation: scene-title-right linear both;
+        animation-timeline: --film;
+        animation-range: entry 40% contain 100%;
+      }
+      .film {
+        margin: -2.2svh -2vw 0;
+        overflow: visible;
+        rotate: -1.6deg;
+      }
+      .film-strip {
+        padding-inline: 10vw;
+        animation: scene-film linear both;
+        animation-timeline: --film;
+        animation-range: contain;
+      }
+      /* Le film dépasse des deux côtés de l'écran, même au début et à la fin. */
+      .film-strip::before,
+      .film-strip::after {
+        left: -30vw;
+        right: -30vw;
+      }
+      .videos-more {
+        margin-top: 1.5rem;
+      }
+    }
+  }
+}
+
+@keyframes scene-curtain-up {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-85%);
+  }
+}
+@keyframes scene-curtain-down {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(85%);
+  }
+}
+@keyframes scene-curtain {
+  from {
+    clip-path: inset(49.85% 0 49.85% 0 round 0);
+  }
+  to {
+    clip-path: inset(0 round 0.875rem);
+  }
+}
+@keyframes scene-window {
+  from {
+    clip-path: inset(100% 0 0 0 round 0.875rem);
+  }
+  to {
+    clip-path: inset(0 round 0.875rem);
+  }
+}
+@keyframes scene-window-img {
+  from {
+    transform: translateY(35%);
+  }
+}
+/* « visibility » retire aussi les liens cachés du parcours au clavier. */
+@keyframes scene-name-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+  to {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scene-name-out {
+  from {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+@keyframes scene-window-small {
+  from {
+    clip-path: inset(0 0 100% 0 round 0.875rem);
+  }
+  to {
+    clip-path: inset(0 round 0.875rem);
+  }
+}
+@keyframes scene-from-left {
+  from {
+    transform: translateX(-35%);
+  }
+}
+@keyframes scene-from-right {
+  from {
+    transform: translateX(35%);
+  }
+}
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+@keyframes scene-sunrise {
+  from {
+    transform: translateY(75%);
+  }
+}
+@keyframes scene-spin {
+  to {
+    transform: rotate(150deg);
+  }
+}
+@keyframes scene-case {
+  to {
+    transform: translateX(-9%);
+  }
+}
+@keyframes scene-disc {
+  to {
+    transform: translateX(38%) rotate(220deg);
+  }
+}
+@keyframes scene-film {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+@keyframes scene-title-right {
+  from {
+    transform: translateX(-14vw);
+  }
+  to {
+    transform: translateX(38vw);
+  }
+}
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scene-star {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  70% {
+    scale: 1.35;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes scene-flare {
+  from {
+    clip-path: circle(0 at 50% 0);
+  }
+  70% {
+    clip-path: circle(90vmax at 50% 0);
+  }
+  to {
+    clip-path: circle(400vmax at 50% 0);
+  }
+}
