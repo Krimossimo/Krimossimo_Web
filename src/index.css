@@ -747,7 +747,7 @@ html[data-hero='on'] .k-ambient-inner > span {
   background: var(--k-bg);
 }
 .nav-shell.is-floating {
-  max-width: min(66rem, calc(100% - 1.25rem));
+  max-width: min(70rem, calc(100% - 1.25rem));
   height: 3.5rem;
   margin-top: 0.5rem;
   padding-inline: 0.5rem;

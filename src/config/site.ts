@@ -2,6 +2,7 @@
 export const navItems = [
   { key: 'projects', path: '/projects' },
   { key: 'shop', path: '/shop' },
+  { key: 'services', path: '/services' },
   { key: 'activities', path: '/activities' },
   { key: 'about', path: '/about' },
   { key: 'contact', path: '/contact' },

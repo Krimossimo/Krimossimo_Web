@@ -19,6 +19,7 @@ export const AboutPage = page(() => import('../pages/AboutPage'))
 export const ProjectsPage = page(() => import('../pages/ProjectsPage'))
 export const ProjectDetailPage = page(() => import('../pages/ProjectDetailPage'))
 export const ShopPage = page(() => import('../pages/ShopPage'))
+export const ServicesPage = page(() => import('../pages/ServicesPage'))
 export const ActivitiesPage = page(() => import('../pages/ActivitiesPage'))
 export const ContactPage = page(() => import('../pages/ContactPage'))
 export const CartPage = page(() => import('../pages/CartPage'))
@@ -39,6 +40,8 @@ function pageFor(path: string): PreloadablePage | null {
       return second ? ProjectDetailPage : ProjectsPage
     case 'shop':
       return ShopPage
+    case 'services':
+      return ServicesPage
     case 'activities':
       return ActivitiesPage
     case 'contact':
@@ -64,7 +67,7 @@ export function preloadRoute(path: string): Promise<void> {
 
 /** Précharge les pages principales pendant les temps morts, une à une. */
 export function preloadWhenIdle() {
-  const queue = [ProjectsPage, ShopPage, ActivitiesPage, AboutPage, ContactPage, ProjectDetailPage, CartPage, AutomationPage]
+  const queue = [ProjectsPage, ShopPage, ServicesPage, ActivitiesPage, AboutPage, ContactPage, ProjectDetailPage, CartPage, AutomationPage]
   const idle = (cb: () => void) => {
     if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 4000 })
     else setTimeout(cb, 1200)

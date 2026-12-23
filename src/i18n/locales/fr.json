@@ -18,6 +18,7 @@
     "about": "À propos",
     "projects": "Projets",
     "shop": "Logiciels",
+    "services": "Services",
     "games": "Jeux vidéo",
     "activities": "Vidéos",
     "contact": "Contact"
@@ -1218,6 +1219,29 @@
     "content": {
       "title": "Contenus du site",
       "text": "Sauf indication contraire, les textes, les visuels et les créations présentés sur ce site appartiennent à {{name}}. Toute réutilisation nécessite son accord. Les marques citées appartiennent à leurs propriétaires."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "lead": "Ce que je peux faire pour votre entreprise ou votre projet.",
+    "automation": {
+      "title": "Automatisation avec l’IA",
+      "text": "L’IA prépare vos devis, vos relances et vos réponses. Vous gardez la main : rien ne part sans votre accord.",
+      "cta": "Voir comment ça marche"
+    },
+    "redesign": {
+      "title": "Refonte complète de site web",
+      "text": "Votre site a vieilli ou ne vous ressemble plus ? Je le reprends entièrement, du design à la mise en ligne.",
+      "items": {
+        "design": "Un nouveau design, à votre image",
+        "content": "Des pages et des textes réorganisés",
+        "mobile": "Un affichage soigné sur mobile, tablette et ordinateur",
+        "launch": "La mise en ligne de la nouvelle version"
+      },
+      "cta": "Parler de ma refonte",
+      "before": "Avant",
+      "after": "Après",
+      "picture": "Illustration : un ancien site chargé, puis sa nouvelle version, plus claire."
     }
   }
 }

@@ -14,6 +14,7 @@ import {
   NotFoundPage,
   ProjectDetailPage,
   ProjectsPage,
+  ServicesPage,
   ShopPage,
 } from './lib/routePreload'
 import { isProMode, routerBase } from './lib/proMode'
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="shop" element={<ShopPage />} />
+          <Route path="services" element={<ServicesPage />} />
           {/* Les jeux vidéo sont désormais une section de la page Projets (anciens liens conservés). */}
           <Route path="games" element={<Navigate to="/projects#games" replace />} />
           {/* Version recruteur : pas de page Vidéos. */}

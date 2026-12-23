@@ -18,6 +18,7 @@
     "about": "About",
     "projects": "Projects",
     "shop": "Software",
+    "services": "Services",
     "games": "Video games",
     "activities": "Videos",
     "contact": "Contact"
@@ -1218,6 +1219,29 @@
     "content": {
       "title": "Site content",
       "text": "Unless stated otherwise, the texts, visuals and creations shown on this site belong to {{name}}. Any reuse requires permission. Trademarks mentioned belong to their owners."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "lead": "What I can do for your business or your project.",
+    "automation": {
+      "title": "Automation with AI",
+      "text": "AI prepares your quotes, follow-ups and replies. You stay in control: nothing is sent without your approval.",
+      "cta": "See how it works"
+    },
+    "redesign": {
+      "title": "Complete website redesign",
+      "text": "Is your website dated, or no longer like you? I rebuild it entirely, from design to launch.",
+      "items": {
+        "design": "A new design that reflects you",
+        "content": "Reorganised pages and copy",
+        "mobile": "A polished display on mobile, tablet and desktop",
+        "launch": "Launch of the new version"
+      },
+      "cta": "Talk about my redesign",
+      "before": "Before",
+      "after": "After",
+      "picture": "Illustration: a cluttered old website, then its clearer new version."
     }
   }
 }
