@@ -1165,5 +1165,59 @@
         "invalid": "Certaines informations ont été refusées. Rechargez la page, puis réessayez."
       }
     }
+  },
+  "legal": {
+    "link": "Mentions légales",
+    "more": "En savoir plus",
+    "title": "Mentions légales",
+    "publisher": "Éditeur du site",
+    "host": "Hébergeur",
+    "soleTrader": "entrepreneur individuel",
+    "fields": {
+      "name": "Nom",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "director": "Directeur de la publication"
+    },
+    "data": {
+      "title": "Vos données personnelles",
+      "controller": "{{name}} est responsable des données que vous envoyez depuis les formulaires de ce site.",
+      "what": {
+        "label": "Données demandées",
+        "text": "Vos nom et coordonnées, votre entreprise et votre métier selon le formulaire, et le contenu de votre message ou de votre commande."
+      },
+      "why": {
+        "label": "Utilisation",
+        "text": "Répondre à votre demande, préparer un devis ou suivre une commande. Elles ne sont ni vendues ni utilisées pour de la publicité."
+      },
+      "basis": {
+        "label": "Base légale",
+        "text": "Les échanges préalables à un contrat ou son exécution, et l’intérêt légitime à répondre aux messages reçus."
+      },
+      "who": {
+        "label": "Destinataires",
+        "text": "L’éditeur du site et ses prestataires techniques : Web3Forms (transmission des formulaires par e-mail), Google (messagerie Gmail et enregistrement des commandes avec Firebase) et PayPal si vous réglez une facture par ce moyen."
+      },
+      "where": {
+        "label": "Hors de l’Union européenne",
+        "text": "Certains de ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis."
+      },
+      "long": {
+        "label": "Durée de conservation",
+        "text": "Au maximum 3 ans après notre dernier échange. Les factures sont conservées pendant la durée imposée par la loi."
+      },
+      "rights": "Vous pouvez demander à consulter, corriger ou supprimer vos données, en limiter l’utilisation, vous y opposer ou en recevoir une copie, en écrivant à",
+      "complaint": "Si la réponse ne vous convient pas, vous pouvez adresser une réclamation à la CNIL :"
+    },
+    "cookies": {
+      "title": "Cookies et services externes",
+      "local": "Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Votre navigateur garde seulement ce qui sert au fonctionnement : le thème, la langue, le panier, les succès du site, la position de la mascotte et une copie temporaire de la liste des vidéos.",
+      "third": "Votre adresse IP est transmise à GitHub, qui héberge le site, à Google pour charger les contenus et les vidéos, et à PayPal si un paiement en ligne est proposé."
+    },
+    "content": {
+      "title": "Contenus du site",
+      "text": "Sauf indication contraire, les textes, les visuels et les créations présentés sur ce site appartiennent à {{name}}. Toute réutilisation nécessite son accord. Les marques citées appartiennent à leurs propriétaires."
+    }
   }
 }

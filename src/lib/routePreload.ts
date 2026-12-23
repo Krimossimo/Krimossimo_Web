@@ -24,6 +24,7 @@ export const ContactPage = page(() => import('../pages/ContactPage'))
 export const CartPage = page(() => import('../pages/CartPage'))
 export const CheckoutPage = page(() => import('../pages/CheckoutPage'))
 export const AutomationPage = page(() => import('../pages/AutomationPage'))
+export const LegalPage = page(() => import('../pages/LegalPage'))
 export const NotFoundPage = page(() => import('../pages/NotFoundPage'))
 
 /** Page correspondant à un chemin interne (sans le préfixe du site). */
@@ -44,6 +45,8 @@ function pageFor(path: string): PreloadablePage | null {
       return ContactPage
     case 'automatisation':
       return AutomationPage
+    case 'mentions-legales':
+      return LegalPage
     case 'cart':
       return CartPage
     case 'checkout':

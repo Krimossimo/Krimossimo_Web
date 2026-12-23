@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../config/site'
-import { automationHref, visibleNavItems } from '../../lib/proMode'
+import { automationHref, legalHref, visibleNavItems } from '../../lib/proMode'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ButtonLink } from '../ui/ButtonLink'
 import { MailIcon, SocialIcon } from '../ui/Icons'
@@ -82,6 +82,9 @@ export function Footer() {
             © {year} Krimossimo. {t('footer.rights')}{' '}
             <a href={automationHref} className="ml-2 inline-block underline-offset-4 transition-colors hover:text-ink hover:underline">
               {t('automation.link')}
+            </a>{' '}
+            <a href={legalHref} className="ml-2 inline-block underline-offset-4 transition-colors hover:text-ink hover:underline">
+              {t('legal.link')}
             </a>
           </p>
           <AchievementChip />

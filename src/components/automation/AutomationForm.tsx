@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '../../hooks/useLocale'
+import { legalHref } from '../../lib/proMode'
 import {
   AutomationSendError,
   automationFields,
@@ -179,7 +180,12 @@ export function AutomationForm() {
         >
           {t(status === 'sending' ? 'automation.form.sending' : 'automation.form.submit')}
         </button>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{t('automation.form.privacy')}</p>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+          {t('automation.form.privacy')}{' '}
+          <a href={`${legalHref}#donnees`} className="underline underline-offset-4 hover:text-ink">
+            {t('legal.more')}
+          </a>
+        </p>
       </div>
     </form>
   )

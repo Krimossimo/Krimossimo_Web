@@ -10,6 +10,7 @@ import {
   CartPage,
   CheckoutPage,
   ContactPage,
+  LegalPage,
   NotFoundPage,
   ProjectDetailPage,
   ProjectsPage,
@@ -61,6 +62,14 @@ export default function App() {
           element={
             <Suspense fallback={null}>
               <AutomationPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="mentions-legales"
+          element={
+            <Suspense fallback={null}>
+              <LegalPage />
             </Suspense>
           }
         />

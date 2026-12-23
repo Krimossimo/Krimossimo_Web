@@ -28,6 +28,20 @@ export const cvFile: string | null = null
  */
 export const automationVideo: { src: string; poster?: string } | null = null
 
+/**
+ * Mentions légales (/mentions-legales). Un champ à null n'est pas affiché.
+ * Pour une offre professionnelle, l'adresse et le téléphone sont obligatoires, ainsi que le SIRET
+ * une fois l'entreprise immatriculée (la mention « entrepreneur individuel » s'ajoute alors toute seule).
+ * Ces informations sont PUBLIQUES.
+ */
+export const legalInfo: { name: string; email: string; address: string | null; phone: string | null; siret: string | null } = {
+  name: 'Karim Saïd',
+  email: 'krimossimo.contact@gmail.com',
+  address: null,
+  phone: null,
+  siret: null,
+}
+
 /** Profils officiels de la marque (liste fournie par Krimossimo). */
 export const socials: ReadonlyArray<{ id: string; icon: SocialIcon; label: string; url: string }> = [
   { id: 'youtube', icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Krimossimo' },

@@ -35,6 +35,12 @@ if (!automation.includes(`<title>${title}</title>`) || !automation.includes('og:
 }
 mkdirSync(resolve(dist, 'automatisation'), { recursive: true })
 writeFileSync(resolve(dist, 'automatisation', 'index.html'), automation)
+// Mentions légales : réponse directe, avec leur titre.
+mkdirSync(resolve(dist, 'mentions-legales'), { recursive: true })
+writeFileSync(
+  resolve(dist, 'mentions-legales', 'index.html'),
+  readFileSync(index, 'utf8').replace(/<title>.*?<\/title>/, '<title>Mentions légales | Karim Saïd</title>'),
+)
 // Empêche GitHub Pages d’appliquer Jekyll (qui ignore les fichiers commençant par "_").
 writeFileSync(resolve(dist, '.nojekyll'), '')
-console.log('spa-fallback: 404.html, pro/index.html, automatisation/index.html et .nojekyll créés.')
+console.log('spa-fallback: 404.html, pro/index.html, automatisation/index.html, mentions-legales/index.html et .nojekyll créés.')

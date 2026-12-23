@@ -1165,5 +1165,59 @@
         "invalid": "Some information was rejected. Reload the page, then try again."
       }
     }
+  },
+  "legal": {
+    "link": "Legal notice",
+    "more": "Learn more",
+    "title": "Legal notice",
+    "publisher": "Site publisher",
+    "host": "Hosting provider",
+    "soleTrader": "sole trader (entrepreneur individuel)",
+    "fields": {
+      "name": "Name",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "director": "Publication director"
+    },
+    "data": {
+      "title": "Your personal data",
+      "controller": "{{name}} is responsible for the data you send through the forms on this site.",
+      "what": {
+        "label": "Data requested",
+        "text": "Your name and contact details, your company and trade depending on the form, and the content of your message or order."
+      },
+      "why": {
+        "label": "Use",
+        "text": "To answer your request, prepare a quote or follow up an order. It is neither sold nor used for advertising."
+      },
+      "basis": {
+        "label": "Legal basis",
+        "text": "Steps taken before or under a contract, and the legitimate interest in answering messages received."
+      },
+      "who": {
+        "label": "Recipients",
+        "text": "The site publisher and its technical providers: Web3Forms (sends forms by email), Google (Gmail and order storage with Firebase) and PayPal if you pay an invoice that way."
+      },
+      "where": {
+        "label": "Outside the European Union",
+        "text": "Some of these providers may process data outside the European Union, in particular in the United States."
+      },
+      "long": {
+        "label": "Retention",
+        "text": "At most 3 years after our last exchange. Invoices are kept for the period required by law."
+      },
+      "rights": "You can ask to access, correct or delete your data, restrict or object to its use, or receive a copy, by writing to",
+      "complaint": "If you are not satisfied with the reply, you can complain to the CNIL, the French data protection authority:"
+    },
+    "cookies": {
+      "title": "Cookies and external services",
+      "local": "This site uses no advertising cookies and no audience measurement tool. Your browser only keeps what the site needs to work: theme, language, cart, site achievements, mascot position and a temporary copy of the video list.",
+      "third": "Your IP address is sent to GitHub, which hosts the site, to Google to load content and videos, and to PayPal if online payment is offered."
+    },
+    "content": {
+      "title": "Site content",
+      "text": "Unless stated otherwise, the texts, visuals and creations shown on this site belong to {{name}}. Any reuse requires permission. Trademarks mentioned belong to their owners."
+    }
   }
 }

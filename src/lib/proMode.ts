@@ -27,6 +27,9 @@ export const routerBase = isProMode ? proBase : siteBase
  */
 export const automationHref = `${siteBase}/automatisation`
 
+/** Mentions légales : une seule adresse, commune à tout le site. */
+export const legalHref = `${siteBase}/mentions-legales`
+
 /** Pages de la navigation (sans Vidéos en mode pro). */
 export const visibleNavItems = isProMode ? navItems.filter((item) => item.key !== 'activities') : navItems
 
