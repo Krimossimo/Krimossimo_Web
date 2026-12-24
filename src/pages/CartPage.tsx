@@ -18,7 +18,7 @@ export default function CartPage() {
   const { t } = useTranslation()
   useDocumentTitle(t('cart.title'))
   const cart = useCart()
-  const offers = useContent(contentService.offers)
+  const offers = useContent(contentService.liveOffers)
 
   if (cart.state.lines.length === 0) {
     return (

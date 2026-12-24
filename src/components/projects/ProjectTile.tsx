@@ -18,7 +18,7 @@ export function ProjectTile({ project, index, headingLevel = 'h3' }: { project: 
   const meta = [t(`categories.${project.category}`), yearOf(project.createdAt)].join(' · ')
 
   return (
-    <li className="shelf-slot" style={{ '--i': index, '--col': index % 4 } as CSSProperties}>
+    <li className="shelf-slot" style={{ '--i': index, '--col': index % 4, '--vt': `tile-${project.id}` } as CSSProperties}>
       <div className="shelf-book">
         <Link
           to={`/projects/${project.id}`}
@@ -28,8 +28,10 @@ export function ProjectTile({ project, index, headingLevel = 'h3' }: { project: 
             src={project.cover?.src}
             alt={project.cover ? pick(project.cover.alt, locale) : ''}
             seed={project.id}
+            shared={`project-${project.id}`}
             className="absolute inset-0 size-full"
             markClassName="size-20 sm:size-24"
+            eager={index < 4}
           />
           <span aria-hidden="true" className="tile-shade pointer-events-none absolute inset-0" />
           {project.isDemo && <DemoBadge className="absolute right-2.5 top-2.5" />}

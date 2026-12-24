@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { languages, type Language } from '../../i18n'
+import { languages, switchLanguage, type Language } from '../../i18n'
 
 /** Sélecteur FR/EN sous forme de commutateur segmenté. */
 export function LanguageSwitcher({ className = 'inline-flex' }: { className?: string }) {
@@ -20,7 +20,7 @@ export function LanguageSwitcher({ className = 'inline-flex' }: { className?: st
             type="button"
             lang={lng}
             aria-pressed={active}
-            onClick={() => void i18n.changeLanguage(lng)}
+            onClick={() => void switchLanguage(lng)}
             className={`h-full min-w-9 rounded-md px-1.5 font-nav text-[0.85rem] font-semibold transition-colors duration-150 ${
               active ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
             }`}

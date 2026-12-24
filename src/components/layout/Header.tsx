@@ -1,20 +1,72 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { visibleNavItems } from '../../lib/proMode'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { LanguageToggle } from '../ui/LanguageToggle'
-import { CloseIcon, MailIcon, MenuIcon } from '../ui/Icons'
+import { MailIcon } from '../ui/Icons'
 import { buttonClass } from '../ui/buttonStyles'
 import { MobileMenu } from './MobileMenu'
 import { NavRoll } from './NavRoll'
 import { CartLink } from '../cart/CartLink'
 import { useGame } from '../../game/game-context'
 import { pixelBurst, prefersReducedMotion } from '../../motion/effects'
+import { LEAVE_EVENT, type LeaveDetail } from '../../motion/pageEvents'
+
+/**
+ * Trait sous la page en cours : il glisse d'un lien à l'autre dès le clic, sans attendre la page.
+ * Position et largeur sont mesurées sur le lien (langue, taille de l'écran, barre resserrée).
+ */
+function useNavInk() {
+  const { pathname } = useLocation()
+  const { i18n } = useTranslation()
+  const listRef = useRef<HTMLUListElement>(null)
+  const [target, setTarget] = useState(pathname)
+
+  useEffect(() => {
+    setTarget(pathname)
+    const onLeave = (e: Event) => setTarget((e as CustomEvent<LeaveDetail>).detail.to)
+    window.addEventListener(LEAVE_EVENT, onLeave)
+    return () => window.removeEventListener(LEAVE_EVENT, onLeave)
+  }, [pathname])
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const place = () => {
+      const link = list.querySelector<HTMLElement>(`[data-nav="/${target.split('/')[1]}"]`)
+      const set = (x: number, width: number) => {
+        list.style.setProperty('--ink-x', `${x}px`)
+        list.style.setProperty('--ink-w', String(width))
+      }
+      if (!link || link.offsetWidth === 0) {
+        delete list.dataset.ink
+        return
+      }
+      const padding = parseFloat(getComputedStyle(link).paddingLeft)
+      const x = link.offsetLeft + padding
+      const width = link.offsetWidth - padding * 2
+      if (list.dataset.ink !== 'on') {
+        // Première apparition : le trait se dessine depuis le milieu du lien, au lieu de traverser la barre.
+        set(x + width / 2, 0)
+        void list.offsetWidth
+        list.dataset.ink = 'on'
+      }
+      set(x, width)
+    }
+    place()
+    const observer = new ResizeObserver(place)
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [target, i18n.resolvedLanguage])
+
+  return listRef
+}
 
 export function Header() {
   const { t } = useTranslation()
+  const navRef = useNavInk()
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -64,7 +116,7 @@ export function Header() {
   const floating = scrolled && !open
 
   return (
-    <header className="sticky top-0 z-40 h-[4.5rem]">
+    <header className="site-header sticky top-0 z-40 h-[4.5rem]">
       <div className={`nav-shell isolate mx-auto ${floating ? 'is-floating' : ''} ${open ? 'is-open' : ''}`}>
         {/* Fond de la barre : transparent en haut de page, vitré en capsule. Calque séparé : un flou
             posé sur la barre elle-même deviendrait le repère des éléments fixes (menu mobile). */}
@@ -103,12 +155,13 @@ export function Header() {
           {/* À droite : les pages du site (menu sous 1280 px). */}
           <div className="flex items-center justify-self-end">
             <nav aria-label={t('a11y.mainNav')} className="hidden xl:block">
-              <ul className="nav-links flex items-center gap-0.5">
+              <ul ref={navRef} className="nav-links relative flex items-center gap-0.5">
                 {visibleNavItems.map((item) =>
                   item.key === 'contact' ? null : (
                     <li key={item.key}>
                       <NavLink
                         to={item.path}
+                        data-nav={item.path}
                         data-burst=""
                         className={({ isActive }) =>
                           `nav-link relative inline-flex h-11 items-center whitespace-nowrap rounded-lg px-3 font-nav text-[0.98rem] font-medium transition-colors duration-150 ${
@@ -119,14 +172,15 @@ export function Header() {
                         {({ isActive }) => (
                           <>
                             <NavRoll label={t(`nav.${item.key}`)} />
-                            {/* Barre de pixels : se dessine au survol, pleine sur la page en cours. */}
-                            <span aria-hidden="true" className={`nav-bar ${isActive ? 'is-on' : ''}`} />
+                            {/* Trait au survol ; la page en cours a le sien (.nav-ink). */}
+                            {!isActive && <span aria-hidden="true" className="nav-bar" />}
                           </>
                         )}
                       </NavLink>
                     </li>
                   ),
                 )}
+                <li aria-hidden="true" className="nav-ink" />
               </ul>
             </nav>
 
@@ -139,7 +193,12 @@ export function Header() {
               aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <CloseIcon /> : <MenuIcon />}
+              {/* Les trois traits se croisent pour former la croix. */}
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className="burger">
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
             </button>
           </div>
         </div>

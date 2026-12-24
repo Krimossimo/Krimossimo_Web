@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
+import { ScrollManager } from './components/layout/ScrollManager'
 import HomePage from './pages/HomePage'
 // Pages secondaires : chargées à la demande et préchargées à l'avance (voir lib/routePreload.ts).
 import {
@@ -41,6 +42,7 @@ const basename = routerBase || '/'
 export default function App() {
   return (
     <BrowserRouter basename={basename}>
+      <ScrollManager />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />

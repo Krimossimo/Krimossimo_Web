@@ -1211,7 +1211,7 @@
     },
     "cookies": {
       "title": "Cookies and external services",
-      "local": "This site uses no advertising cookies and no audience measurement tool. Your browser only keeps what the site needs to work: theme, language, cart, site achievements, mascot position and a temporary copy of the video list.",
+      "local": "This site uses no advertising cookies and no audience measurement tool. Your browser only keeps what the site needs to work: theme, language, cart, site achievements, mascot position and a temporary copy of public content (projects, software, videos).",
       "third": "Your IP address is sent to GitHub, which hosts the site, to Google to load content and videos, and to PayPal if online payment is offered."
     },
     "content": {

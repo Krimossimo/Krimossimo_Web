@@ -35,11 +35,9 @@ export default function AutomationPage() {
     document.title = `${t('automation.link')} | ${legalInfo.name}`
   }, [t])
 
-  // Arrivée en haut de page, ou directement sur le formulaire avec #contact.
+  // Arrivée directement sur le formulaire avec #contact.
   useEffect(() => {
-    const target = window.location.hash === '#contact' ? document.getElementById('contact') : null
-    if (target) target.scrollIntoView({ behavior: 'instant' })
-    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (window.location.hash === '#contact') document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   return (

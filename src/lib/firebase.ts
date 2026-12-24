@@ -32,6 +32,13 @@ export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId &&
 export const usesEmulators = Boolean(env.DEV) && env.VITE_FIREBASE_EMULATORS === 'true'
 const EMULATOR_HOST = '127.0.0.1'
 
+/** Lecture publique des contenus par l'API REST (src/content/firebaseAdapter.ts), sans télécharger le SDK. */
+export const firestoreRestConfig = {
+  projectId: config.projectId ?? '',
+  apiKey: config.apiKey ?? '',
+  ...(usesEmulators ? { origin: `http://${EMULATOR_HOST}:8080` } : {}),
+}
+
 let appPromise: Promise<FirebaseApp> | undefined
 let authPromise: Promise<Auth> | undefined
 let dbPromise: Promise<Firestore> | undefined
@@ -74,8 +81,8 @@ export function getDb(): Promise<Firestore> {
 
 /**
  * Firestore « lite » (requêtes REST simples, sans connexion temps réel) : environ trois fois
- * plus léger que le SDK complet. Utilisé pour les lectures publiques et les demandes de
- * commande ; l'administration garde le SDK complet (getDb).
+ * plus léger que le SDK complet. Utilisé pour les demandes de commande ; les lectures publiques
+ * passent par l'API REST et l'administration garde le SDK complet (getDb).
  */
 export function getLiteDb(): Promise<LiteFirestore> {
   liteDbPromise ??= Promise.all([getFirebaseApp(), import('firebase/firestore/lite')]).then(

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
@@ -20,6 +20,7 @@ import { buttonClass } from '../components/ui/buttonStyles'
 import { PageHeader, PageSection } from '../components/ui/PageHeader'
 import { useContent } from '../hooks/useContent'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { withTransition } from '../motion/viewTransition'
 
 export default function ProjectsPage() {
   const { t } = useTranslation()
@@ -29,7 +30,7 @@ export default function ProjectsPage() {
   return (
     <PageSection>
       <PageHeader title={t('projectsPage.title')} lead={t('projectsPage.lead')} />
-      {state.status === 'loading' && <ContentLoading className="mt-12" />}
+      {state.status === 'loading' && <ContentLoading layout="shelf" className="mt-12" />}
       {state.status === 'error' && (
         <div className="mt-12">
           <ContentError onRetry={state.retry} />
@@ -51,8 +52,24 @@ function ProjectGallery({ projects, games }: { projects: Project[]; games: React
   // un ancien lien vers une catégorie vide affiche donc tous les projets.
   const counts = countProjectsByCategory(projects)
   const active: ProjectFilter = isProjectFilter(raw) && (raw === 'all' || counts[raw] > 0) ? raw : 'all'
-  const setFilter = (filter: ProjectFilter) =>
-    setParams(filter === 'all' ? {} : { category: filter }, { replace: true, preventScrollReset: true })
+  // Les tuiles qui restent glissent à leur nouvelle place (voir `data-vt='shelf'` dans index.css).
+  const sorted = useRef<(() => void) | null>(null)
+  useLayoutEffect(() => {
+    sorted.current?.()
+    sorted.current = null
+  }, [active])
+  const setFilter = (filter: ProjectFilter) => {
+    if (filter === active) return
+    void withTransition(
+      'shelf',
+      () =>
+        new Promise((resolve) => {
+          sorted.current = resolve
+          setParams(filter === 'all' ? {} : { category: filter }, { replace: true, preventScrollReset: true })
+          window.setTimeout(resolve, 500)
+        }),
+    )
+  }
 
   if (projects.length === 0) {
     return (

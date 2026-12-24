@@ -42,7 +42,7 @@ export default function CheckoutPage() {
   useDocumentTitle(t('checkout.title'))
   const locale = useLocale()
   const cart = useCart()
-  const offers = useContent(contentService.offers)
+  const offers = useContent(contentService.liveOffers)
   const [phase, setPhase] = useState<Phase>({ kind: 'form' })
   // La saisie reste en mémoire (jamais dans le stockage du navigateur) : elle survit à un nouvel essai.
   const [values, setValues] = useState<CheckoutValues>(emptyCheckout)

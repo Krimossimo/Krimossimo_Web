@@ -1,7 +1,8 @@
-import { useCallback } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { contentService } from '../content'
+import { sharedCover } from '../motion/sharedCover'
 import type { Project } from '../types/content'
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { ContentError, DemoNotice } from '../components/ui/ContentStates'
@@ -18,7 +19,7 @@ export default function ProjectDetailPage() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { id = '' } = useParams()
-  const load = useCallback((fresh: boolean) => contentService.project(id, fresh), [id])
+  const load = useMemo(() => contentService.project(id), [id])
   const state = useContent(load)
 
   const project = state.status === 'ready' ? state.data : null
@@ -80,7 +81,7 @@ function DetailLoading() {
   const { t } = useTranslation()
   const visible = useDelayedFlag(true)
   return (
-    <div role="status" className="mt-6">
+    <div role="status" className="mt-6 min-h-svh">
       <span className="sr-only">{t('content.loading')}</span>
       {visible && (
         <div aria-hidden="true">
@@ -96,6 +97,7 @@ function DetailLoading() {
 function ProjectDetail({ project }: { project: Project }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const [placeholder] = useState(() => sharedCover.src)
   const paragraphs = pick(project.description, locale).split(/\n\s*\n/)
   const facts = [
     ...(project.kind === 'client'
@@ -122,6 +124,9 @@ function ProjectDetail({ project }: { project: Project }) {
             src={project.cover?.src}
             alt={project.cover ? pick(project.cover.alt, locale) : ''}
             seed={project.id}
+            shared={`project-${project.id}`}
+            sharedMain
+            placeholder={placeholder}
             className="book-cover aspect-[16/10]"
             markClassName="size-28 sm:size-40"
             sizes="(min-width: 1024px) 40rem, 100vw"

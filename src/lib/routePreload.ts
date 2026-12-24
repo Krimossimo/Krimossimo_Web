@@ -33,7 +33,8 @@ function pageFor(path: string): PreloadablePage | null {
   const [first, second] = path.split(/[?#]/)[0].split('/').filter(Boolean)
   switch (first) {
     case undefined:
-      return null // accueil : déjà dans le premier chargement
+    case 'admin':
+      return null // accueil : déjà dans le premier chargement ; administration : chargée par App.tsx
     case 'about':
       return AboutPage
     case 'projects':

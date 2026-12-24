@@ -3,21 +3,36 @@ import { useDelayedFlag } from '../../hooks/useContent'
 import { buttonClass } from './buttonStyles'
 import { AlertIcon, InfoIcon } from './Icons'
 
+const skeletons = {
+  /** Cartes (vidéos, accueil). */
+  cards: { list: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3', count: 3 },
+  /** Tuiles carrées de la page Projets. */
+  shelf: { list: 'mt-32 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4', count: 8 },
+  /** Une rangée par logiciel. */
+  rows: { list: 'grid gap-6', count: 2 },
+} as const
+
 /**
- * Chargement : cartes fantômes statiques (aucune animation, aucun indicateur
- * circulaire), affichées seulement si l'attente dépasse un court délai.
+ * Chargement : formes fantômes à la place exacte du contenu, statiques (ni animation, ni indicateur
+ * circulaire), affichées seulement si l'attente dépasse un court délai. Le bloc occupe un écran
+ * entier : le bas de page ne saute pas quand le contenu arrive.
  * Les lecteurs d'écran reçoivent un message texte.
  */
-export function ContentLoading({ count = 3, className = '' }: { count?: number; className?: string }) {
+export function ContentLoading({ layout = 'cards', count = skeletons[layout].count, className = '' }: { layout?: keyof typeof skeletons; count?: number; className?: string }) {
   const { t } = useTranslation()
   const visible = useDelayedFlag(true)
 
   return (
-    <div role="status" className={className}>
+    <div role="status" className={`min-h-svh ${className}`}>
       <span className="sr-only">{t('content.loading')}</span>
       {visible && (
-        <ul aria-hidden="true" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: count }, (_, i) => (
+        <ul aria-hidden="true" className={`swap-in ${skeletons[layout].list}`}>
+          {Array.from({ length: count }, (_, i) =>
+            layout === 'shelf' ? (
+              <li key={i} className="aspect-square rounded-[var(--r-md)] border border-line bg-raised" />
+            ) : layout === 'rows' ? (
+              <li key={i} className="h-80 rounded-[var(--r-lg)] border border-line bg-raised" />
+            ) : (
             <li key={i} className="rounded-[var(--r-lg)] border border-line bg-raised p-3">
               <div className="aspect-[16/10] rounded-[var(--r-md)] bg-surface" />
               <div className="space-y-3 px-2 pb-3 pt-5">
@@ -27,7 +42,8 @@ export function ContentLoading({ count = 3, className = '' }: { count?: number; 
                 <div className="h-3 w-4/5 rounded-full bg-surface" />
               </div>
             </li>
-          ))}
+            ),
+          )}
         </ul>
       )}
     </div>

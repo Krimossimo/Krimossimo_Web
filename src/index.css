@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Nom « Krimossimo » du logo : Unbounded 600 réduite à ses 7 lettres (1 Ko au lieu de 50, licence OFL à côté).
+   Pour écrire autre chose avec cette police, il faut refaire le fichier. */
+@font-face {
+  font-family: 'Unbounded Krimossimo';
+  font-weight: 600;
+  font-display: block;
+  src: url('./assets/fonts/unbounded-krimossimo.woff2') format('woff2');
+}
+
 /* Le mode sombre suit la classe .dark posée sur <html> (voir index.html et ThemeProvider). */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -81,7 +90,7 @@
 @theme {
   /* Titres : Geist, serré et net. Unbounded reste réservé au nom « Krimossimo » (logo). */
   --font-display: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-brand: 'Unbounded Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: 'Unbounded Krimossimo', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* Barre de navigation et menu mobile. */
   --font-nav: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -92,6 +101,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
+    /* La place de la barre de défilement est toujours réservée : rien ne bouge sur les côtés d'une page à l'autre. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -294,6 +305,22 @@
   transform: none;
 }
 
+/* Image de couverture : apparaît en fondu une fois chargée, et s'approche un peu au survol. */
+.cover-img {
+  opacity: 0;
+  transition:
+    opacity 450ms ease,
+    transform 700ms var(--ease-snap);
+}
+.cover-img.is-loaded {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .group:hover .cover-img {
+    transform: scale(1.03);
+  }
+}
+
 /* Transition entre les pages : fondu discret, le fond galaxie reste toujours visible. */
 .page-enter {
   animation: k-page 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -315,6 +342,77 @@ html[data-page='leaving'] .page-enter {
   transition:
     opacity 140ms ease-in,
     transform 140ms ease-in;
+}
+
+/* ------------------------------------------------------------------
+   Transitions natives (motion/viewTransition.ts). `data-vt` sur <html> dit laquelle est en cours.
+   Le navigateur anime deux photos de l'écran sur la carte graphique : la page ne travaille pas.
+   ------------------------------------------------------------------ */
+/* D'un projet à sa fiche : la couverture se déplace et change de taille, le reste se fond. */
+/* Durée quasi nulle plutôt que « none » : l'entrée ne se rejoue pas une fois la transition finie. */
+html[data-vt='cover'] .page-enter {
+  animation-duration: 1ms;
+}
+html[data-vt='cover'] .site-header {
+  view-transition-name: k-header;
+}
+html[data-vt='cover']::view-transition-group(k-cover) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+html[data-vt='cover']::view-transition-image-pair(k-cover) {
+  overflow: clip;
+  border-radius: var(--r-md);
+}
+html[data-vt='cover']::view-transition-old(k-cover),
+html[data-vt='cover']::view-transition-new(k-cover) {
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  object-position: 50% 0;
+  animation-duration: 320ms;
+}
+html[data-vt='cover']::view-transition-old(root),
+html[data-vt='cover']::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+/* Thème : le nouveau s'ouvre en cercle depuis le bouton. Les couleurs changent d'un coup dessous. */
+html[data-vt='theme'],
+html[data-vt='theme'] *,
+html[data-vt='theme'] *::before,
+html[data-vt='theme'] *::after {
+  transition: none !important;
+}
+html[data-vt='theme']::view-transition-old(root),
+html[data-vt='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt='theme']::view-transition-new(root) {
+  animation: k-vt-iris 620ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes k-vt-iris {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* Filtres de la page Projets : chaque tuile qui reste glisse à sa nouvelle place. */
+html[data-vt='shelf'] .shelf-slot {
+  view-transition-name: var(--vt);
+}
+html[data-vt='shelf']::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-snap);
+}
+html[data-vt='text']::view-transition-old(root),
+html[data-vt='text']::view-transition-new(root) {
+  animation-duration: 200ms;
 }
 
 /* Pixels du pixel-mark qui s'assemblent un par un. */
@@ -401,6 +499,9 @@ html[data-page='leaving'] .page-enter {
 /* Bandeau défilant (rôles). */
 .marquee {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* Hors de l'écran, le bandeau s'arrête. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4rem;
 }
 .marquee-track {
   display: flex;
@@ -637,11 +738,27 @@ html[data-page='leaving'] .page-enter {
   overflow: hidden;
   pointer-events: none;
 }
+/* Trois lumières peintes sur un seul calque opaque : la carte graphique n'a qu'une surface à afficher
+   derrière la page, au lieu de trois grands halos transparents superposés. */
 .k-ambient-inner {
+  --r1: max(31vw, 17rem);
+  --r2: max(28vw, 15rem);
+  --r3: max(26vw, 14rem);
   position: absolute;
   inset: 0 0 -70vh 0;
+  background:
+    radial-gradient(circle var(--r1) at calc(var(--r1) - 18vw) calc(var(--r1) - 22vh), var(--k-amb-1), transparent),
+    radial-gradient(circle var(--r2) at calc(120vw - var(--r2)) calc(var(--r2) + 38vh), var(--k-amb-2), transparent),
+    radial-gradient(circle var(--r3) at calc(var(--r3) + 4vw) calc(var(--r3) + 95vh), var(--k-amb-3), transparent),
+    var(--k-bg);
+  transition: opacity 700ms ease;
 }
-/* Galaxie : seulement en haut de la page (premier écran), fondue vers le bas, elle défile avec la page. */
+/* Accueil, premier écran (« Créons ensemble ») : pas de nébuleuses, seulement la galaxie. */
+html[data-hero='on'] .k-ambient-inner {
+  opacity: 0;
+}
+/* Galaxie : seulement en haut de la page (premier écran), elle défile avec la page. Son fondu vers le bas
+   est dessiné dans l'image elle-même (galaxy/engine.ts). */
 .galaxy-top {
   position: absolute;
   inset: 0 0 auto 0;
@@ -649,59 +766,14 @@ html[data-page='leaving'] .page-enter {
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
-/* Accueil, premier écran (« Créons ensemble ») : pas de nébuleuses, seulement la galaxie. */
-.k-ambient-inner > span {
-  transition: opacity 700ms ease;
-}
-html[data-hero='on'] .k-ambient-inner > span {
+/* La galaxie s'allume une fois sa première image prête. */
+.galaxy-canvas {
   opacity: 0;
+  transition: opacity 900ms ease;
 }
-.k-ambient-inner > span {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.k-ambient-inner > span:nth-child(1) {
-  left: -18vw;
-  top: -22vh;
-  width: max(62vw, 34rem);
-  height: max(62vw, 34rem);
-  background: radial-gradient(closest-side, var(--k-amb-1), transparent);
-  animation: k-amb-a 26s ease-in-out infinite alternate;
-}
-.k-ambient-inner > span:nth-child(2) {
-  right: -20vw;
-  top: 38vh;
-  width: max(56vw, 30rem);
-  height: max(56vw, 30rem);
-  background: radial-gradient(closest-side, var(--k-amb-2), transparent);
-  animation: k-amb-b 32s ease-in-out infinite alternate;
-}
-.k-ambient-inner > span:nth-child(3) {
-  left: 4vw;
-  top: 95vh;
-  width: max(52vw, 28rem);
-  height: max(52vw, 28rem);
-  background: radial-gradient(closest-side, var(--k-amb-3), transparent);
-  animation: k-amb-c 29s ease-in-out infinite alternate;
-}
-@keyframes k-amb-a {
-  to {
-    transform: translate(14vw, 10vh) scale(1.12);
-  }
-}
-@keyframes k-amb-b {
-  to {
-    transform: translate(-12vw, -8vh) scale(0.9);
-  }
-}
-@keyframes k-amb-c {
-  to {
-    transform: translate(18vw, -12vh) scale(1.15);
-  }
+.galaxy-canvas.is-ready {
+  opacity: 1;
 }
 
 /* ------------------------------------------------------------------
@@ -710,6 +782,8 @@ html[data-hero='on'] .k-ambient-inner > span {
    ------------------------------------------------------------------ */
 .nav-shell {
   position: relative;
+  /* La barre se resserre sans que le navigateur ait à recalculer le reste de la page. */
+  contain: layout style;
   display: flex;
   align-items: center;
   height: 4.5rem;
@@ -873,9 +947,9 @@ html[data-hero='on'] .k-ambient-inner > span {
 }
 .buddy-blink {
   transform-origin: 50px 45px;
-  animation: k-blink 4.6s infinite;
+  animation: k-buddy-blink 4.6s infinite;
 }
-@keyframes k-blink {
+@keyframes k-buddy-blink {
   0%,
   93%,
   100% {
@@ -900,7 +974,8 @@ html[data-hero='on'] .k-ambient-inner > span {
 }
 .buddy-flame path {
   transform-origin: 50px 100px;
-  animation: k-flicker 0.16s ease-in-out infinite alternate;
+  /* Trois positions franches, comme un sprite : l'image n'est redessinée qu'une dizaine de fois par seconde. */
+  animation: k-flicker 0.3s steps(3, jump-none) infinite alternate;
 }
 @keyframes k-flicker {
   to {
@@ -1289,10 +1364,11 @@ html[data-kosmo='depart'] .buddy-bubble {
 
 /* Bande « Un projet, une collaboration ou une idée ? » : dégradé du logo (bleu nuit → indigo). */
 .contact-band {
-  background:
-    radial-gradient(70% 90% at 85% 0%, rgb(52 97 232 / 0.35), transparent 65%),
-    radial-gradient(60% 80% at 0% 100%, rgb(52 97 232 / 0.12), transparent 60%),
-    #070912;
+  --flare: max(72.5vw, 145svh);
+  --flare-light: #1c3694 0, #111d52 20%, #0a0f26 46%, #070912 72%;
+  /* Le rai de lumière sur la ligne d'horizon. */
+  --flare-ray: linear-gradient(90deg, transparent 22%, rgb(150 180 255 / 0.85) 50%, transparent 78%);
+  background: var(--flare-ray) 50% 0 / calc(var(--flare) * 2) 1px no-repeat, radial-gradient(circle var(--flare) at 50% 0, var(--flare-light)) #070912;
 }
 
 /* ------------------------------------------------------------------
@@ -1403,13 +1479,66 @@ html[data-kosmo='depart'] .buddy-bubble {
   clip-path: inset(0 50% 0 50%);
   transition: clip-path 400ms var(--ease-snap), opacity 200ms ease;
 }
-.nav-bar.is-on {
-  opacity: 1;
-  clip-path: inset(0);
-}
 .nav-link:hover .nav-bar,
 .nav-link:focus-visible .nav-bar {
   clip-path: inset(0);
+}
+
+/* Trait de la page en cours : glisse d'un lien à l'autre (position mesurée dans Header.tsx). */
+.nav-ink {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  background: var(--k-ink);
+  transform: translateX(var(--ink-x, 0)) scaleX(var(--ink-w, 0));
+  transform-origin: 0 50%;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.nav-links[data-ink='on'] .nav-ink {
+  opacity: 1;
+  transition:
+    transform 520ms var(--ease-snap),
+    opacity 200ms ease;
+}
+
+/* Bouton du menu mobile : les trois traits se croisent en croix. */
+.burger path {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 320ms var(--ease-snap),
+    opacity 160ms ease;
+}
+[aria-expanded='true'] > .burger path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+[aria-expanded='true'] > .burger path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+[aria-expanded='true'] > .burger path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+/* Menu mobile : s'ouvre et se referme (l'attribut hidden attend la fin de la fermeture). */
+.mobile-menu {
+  transition:
+    opacity 220ms ease,
+    transform 320ms var(--ease-snap),
+    display 320ms allow-discrete;
+}
+.mobile-menu[hidden] {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+@starting-style {
+  .mobile-menu:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 /* Menu mobile : les liens arrivent en cascade. */
@@ -1453,22 +1582,19 @@ html[data-kosmo='depart'] .buddy-bubble {
       animation-range: exit 0% exit 55%;
     }
 
-    /* Toutes les pages : chaque bloc monte en arrivant, puis s'efface (flou, recul)
-       en passant sous la barre de navigation (inset de 5,5rem en haut). */
+    /* Toutes les pages : chaque bloc monte en place en arrivant par le bas. La distance est la même
+       pour tous (15rem), quelle que soit leur hauteur : le rythme est régulier. Une fois arrivé, un
+       bloc ne s'efface plus : un bouton à moitié transparent aurait l'air désactivé. */
     main [data-reveal]:not(#_) {
       clip-path: none;
       transition: none;
-      animation:
-        k-sd-in linear both,
-        k-sd-out linear forwards;
-      animation-timeline: view(block 5.5rem 0px), view(block 5.5rem 0px);
-      animation-range:
-        entry 0% cover 24%,
-        exit 20% exit 100%;
+      --step: min(var(--i, 0) * 1.25rem, 3.75rem);
+      animation: k-sd-in cubic-bezier(0.2, 0.6, 0.35, 1) both;
+      animation-timeline: view(block);
+      animation-range: entry var(--step) entry calc(15rem + var(--step));
     }
-    /* Les cartes basculent en place et repartent en basculant vers l'arrière. */
     main li[data-reveal]:not(#_) {
-      animation-name: k-sd-card-in, k-sd-card-out;
+      animation-name: k-sd-card-in;
     }
 
     /* Accueil : chaque partie a sa propre mise en scène, voir pages/home-scenes.css. */
@@ -1501,14 +1627,6 @@ html[data-kosmo='depart'] .buddy-bubble {
     transform: none;
   }
 }
-@keyframes k-sd-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.15;
-  }
-}
 @keyframes k-sd-card-in {
   from {
     opacity: 0;
@@ -1517,14 +1635,6 @@ html[data-kosmo='depart'] .buddy-bubble {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes k-sd-card-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.15;
   }
 }
 /* ------------------------------------------------------------------
@@ -2199,10 +2309,13 @@ html:not(.dark) .cartridge-grip {
   }
 }
 
+/* L'interlettrage serré rend la ligne plus étroite que sa dernière lettre, et l'ombre du texte dépasse
+   de la ligne : un masque « overflow: hidden » rognait les deux. Celui-ci laisse de la marge sur les
+   côtés, puis s'ouvre en haut et en bas pendant que le titre monte. */
 .rise-line {
   display: block;
-  overflow: hidden;
   padding-bottom: 0.08em;
+  animation: k-hero-unmask 900ms var(--ease-snap) both;
 }
 
 .rise-line > span {
@@ -2211,13 +2324,6 @@ html:not(.dark) .cartridge-grip {
 }
 .rise-line:nth-child(2) > span {
   animation-delay: 90ms;
-}
-/* Titre de l'accueil : l'interlettrage serré rend la ligne plus étroite que sa dernière lettre, et
-   l'ombre du texte dépasse de la ligne. Un masque « overflow: hidden » rognait les deux. Ici, le masque
-   laisse de la marge sur les côtés, puis s'ouvre en haut et en bas pendant que le titre monte. */
-.hero-title .rise-line {
-  overflow: visible;
-  animation: k-hero-unmask 900ms var(--ease-snap) both;
 }
 @keyframes k-hero-unmask {
   from {
@@ -2270,7 +2376,6 @@ html:not(.dark) .cartridge-grip {
   .blink,
   .glitch::before,
   .glitch::after,
-  .k-ambient-inner > span,
   .back-top-arrow,
   .premium-frame::after,
   .premium-panel::before,

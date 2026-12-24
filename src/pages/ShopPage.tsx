@@ -40,7 +40,7 @@ export default function ShopPage() {
     <PageSection>
       <PageHeader title={t('shop.title')} lead={t('shop.lead')} />
 
-      {state.status === 'loading' && <ContentLoading className="mt-12" />}
+      {state.status === 'loading' && <ContentLoading layout="rows" count={2} className="mt-10" />}
       {state.status === 'error' && (
         <div className="mt-12">
           <ContentError onRetry={state.retry} />

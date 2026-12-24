@@ -11,7 +11,7 @@ Frontend 100 % statique, hébergé sur GitHub Pages ; les opérations sensibles 
 | Style | Tailwind CSS 4 (jetons de couleur dans `src/index.css`) |
 | Navigation | React Router 7 (`BrowserRouter` + `404.html` pour GitHub Pages) |
 | Langues | i18next + react-i18next (FR par défaut, EN), détection navigateur |
-| Polices | Unbounded (titres) et Geist (texte), auto-hébergées via Fontsource |
+| Polices | Geist (titres et texte), auto-hébergée via Fontsource ; Unbounded réduite aux lettres du logo (`src/assets/fonts/`) |
 | Backend | Firebase Auth, Firestore, Storage (chargés à la demande) — voir [docs/firebase.md](docs/firebase.md) |
 | Serveur | Firebase Cloud Functions (`functions/`) : commandes, PayPal, contact, administration |
 | Administration | `/admin` (chargée à la demande) : compte autorisé par custom claim `admin` |

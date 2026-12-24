@@ -1,16 +1,18 @@
-import { Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { BackToTop } from './BackToTop'
 import { GalaxyBackground } from './GalaxyBackground'
-import { SpaceBuddy } from './SpaceBuddy'
 import { PageTransition } from './PageTransition'
 import { GameProvider } from '../../game/GameProvider'
 import { AchievementToasts } from '../game/AchievementToasts'
 import { useMotionEffects } from '../../motion/useMotionEffects'
 import { preloadWhenIdle } from '../../lib/routePreload'
+
+// Kosmo arrive après le reste de la page : son code ne retarde pas le premier affichage.
+const SpaceBuddy = lazy(() => import('./SpaceBuddy').then((m) => ({ default: m.SpaceBuddy })))
 
 export function Layout() {
   const { t } = useTranslation()
@@ -22,20 +24,11 @@ export function Layout() {
     preloadWhenIdle()
   }, [])
 
-  // Remonte en haut de page à chaque navigation.
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname])
-
   return (
     <GameProvider>
       {/* Fond : nébuleuses floues sur toute la page… */}
       <div aria-hidden="true" className="k-ambient">
-        <div className="k-ambient-inner">
-          <span />
-          <span />
-          <span />
-        </div>
+        <div className="k-ambient-inner" />
       </div>
       <div className="relative flex min-h-dvh flex-col">
         {/* …et la galaxie animée, uniquement en haut de la page. */}
@@ -51,7 +44,8 @@ export function Layout() {
         <Header />
         <main id="main" tabIndex={-1} data-glow className="flex-1 outline-none">
           {/* La clé rejoue l'entrée de page à chaque navigation. */}
-          <Suspense fallback={null}>
+          {/* L'attente occupe un écran entier : le bas de page ne saute pas quand la page arrive. */}
+          <Suspense fallback={<div className="min-h-svh" />}>
             <div key={pathname} className="page-enter">
               <Outlet />
             </div>
@@ -60,7 +54,11 @@ export function Layout() {
         <Footer />
       </div>
       {/* Kosmo n'accompagne que l'accueil (celui du site et celui de la version /pro). */}
-      {pathname === '/' && <SpaceBuddy />}
+      {pathname === '/' && (
+        <Suspense fallback={null}>
+          <SpaceBuddy />
+        </Suspense>
+      )}
       <BackToTop />
       <AchievementToasts />
       <PageTransition />

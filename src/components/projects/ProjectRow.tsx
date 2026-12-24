@@ -24,6 +24,7 @@ export function ProjectRow({ project }: { project: Project }) {
         src={project.cover?.src}
         alt={project.cover ? pick(project.cover.alt, locale) : ''}
         seed={project.id}
+        shared={`project-${project.id}`}
         className="aspect-[4/3] w-24 shrink-0 rounded-xl sm:w-28"
         markClassName="size-10"
         sizes="7rem"

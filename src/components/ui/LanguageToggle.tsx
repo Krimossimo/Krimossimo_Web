@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { switchLanguage } from '../../i18n'
 import { GlobeIcon } from './Icons'
 
 /**
@@ -18,7 +19,7 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
       lang={next}
       onClick={() => {
         setTurns((n) => n + 1)
-        void i18n.changeLanguage(next)
+        void switchLanguage(next)
       }}
       aria-label={label}
       title={label}

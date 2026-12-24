@@ -1211,7 +1211,7 @@
     },
     "cookies": {
       "title": "Cookies et services externes",
-      "local": "Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Votre navigateur garde seulement ce qui sert au fonctionnement : le thème, la langue, le panier, les succès du site, la position de la mascotte et une copie temporaire de la liste des vidéos.",
+      "local": "Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Votre navigateur garde seulement ce qui sert au fonctionnement : le thème, la langue, le panier, les succès du site, la position de la mascotte et une copie temporaire des contenus publics (projets, logiciels, vidéos).",
       "third": "Votre adresse IP est transmise à GitHub, qui héberge le site, à Google pour charger les contenus et les vidéos, et à PayPal si un paiement en ligne est proposé."
     },
     "content": {

@@ -64,17 +64,21 @@ function FeaturedProject({ project, index, last }: { project: Project; index: nu
   const locale = useLocale()
   const to = `/projects/${project.id}`
   return (
-    <li className="project-act" data-first={index === 0 || undefined} data-last={last || undefined} style={{ '--i': index } as CSSProperties}>
-      <Link to={to} tabIndex={-1} aria-hidden="true" className="project-window group">
+    <li className="project-act" data-shared-scope="" data-first={index === 0 || undefined} data-last={last || undefined} style={{ '--i': index } as CSSProperties}>
+      {/* Fenêtre fixe, image qui glisse dedans : tout se fait en déplacements, sans jamais redessiner l'image. */}
+      <div className="project-window">
+      <Link to={to} tabIndex={-1} aria-hidden="true" className="project-slide group">
         <CoverImage
           src={project.cover?.src}
           alt=""
           seed={project.id}
+          shared={`project-${project.id}`}
           sizes="(min-width: 1024px) 75vw, 100vw"
           className="project-window-img"
           markClassName="size-28"
         />
       </Link>
+      </div>
       <div className="project-caption">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-x-3 text-[1rem] font-medium text-muted">

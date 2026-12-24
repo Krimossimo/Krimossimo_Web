@@ -41,9 +41,7 @@ export default function LegalPage() {
   }, [t, name])
 
   useEffect(() => {
-    const target = window.location.hash === '#donnees' ? document.getElementById('donnees') : null
-    if (target) target.scrollIntoView({ behavior: 'instant' })
-    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (window.location.hash === '#donnees') document.getElementById('donnees')?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   const mail = (
